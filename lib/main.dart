@@ -1,0 +1,85 @@
+import 'package:market_stall_manager/model/product.dart';
+import 'package:market_stall_manager/model/sale.dart';
+import 'package:market_stall_manager/service/inventory_service.dart';
+import 'package:market_stall_manager/service/sales_service.dart';
+
+void main() {
+  final InventoryService inventory = InventoryService();
+  final SalesService sales = SalesService(inventory);
+  final DateTime today = DateTime(2026, 11, 16, 9, 0);
+  final DateTime tomorrow = DateTime(2026, 11, 17, 10, 30);
+
+  print('=== 1. Adding Products ===');
+  inventory.addProduct(
+    id: 'P1',
+    name: 'Coca-Cola Can',
+    price: 1.50,
+    lowStockThreshold: 5,
+  );
+  inventory.addProduct(
+    id: 'P2',
+    name: 'Lays Chips',
+    price: 2.00,
+    lowStockThreshold: 3,
+  );
+  inventory.addProduct(
+    id: 'P3',
+    name: 'Water Bottle',
+    price: 1.00,
+    lowStockThreshold: 5,
+  );
+  for (final Product p in inventory.products) {
+    print('Added: ${p.id} - ${p.name} (\$${p.price.toStringAsFixed(2)})');
+  }
+
+  print('\n=== 2. Restocking ===');
+  inventory.restock(productId: 'P1', quantity: 10, day: today);
+  inventory.restock(productId: 'P2', quantity: 5, day: today);
+  inventory.restock(productId: 'P3', quantity: 4, day: today);
+  for (final Product p in inventory.products) {
+    print('${p.name}: ${p.stock.quantity} in stock '
+        '(${p.restocks.length} restock(s))');
+  }
+
+  print('\n=== 3. Making Sales ===');
+  final Sale s1 = sales.sell(productId: 'P1', quantity: 6, day: today);
+  print('Sold ${s1.quantity}x P1 @ \$${s1.unitPrice.toStringAsFixed(2)} '
+      '= \$${s1.total.toStringAsFixed(2)}');
+
+  final Sale s2 = sales.sell(productId: 'P2', quantity: 2, day: today);
+  print('Sold ${s2.quantity}x P2 @ \$${s2.unitPrice.toStringAsFixed(2)} '
+      '= \$${s2.total.toStringAsFixed(2)}');
+
+  print('\n=== 4. Changing Price & Selling Again ===');
+  inventory.changePrice(productId: 'P1', newPrice: 2.00);
+  final Sale s3 = sales.sell(productId: 'P1', quantity: 1, day: tomorrow);
+  print('Sold ${s3.quantity}x P1 @ \$${s3.unitPrice.toStringAsFixed(2)} '
+      '= \$${s3.total.toStringAsFixed(2)}');
+
+  print('\n=== 5. Day Totals ===');
+  print('Today total: \$${sales.dayTotal(today).toStringAsFixed(2)}');
+  print('Tomorrow total: \$${sales.dayTotal(tomorrow).toStringAsFixed(2)}');
+
+  print('\n=== 6. Low Stock Products ===');
+  for (final Product p in inventory.lowStockProducts()) {
+    print('LOW STOCK: ${p.name} '
+        '(${p.stock.quantity}/${p.stock.lowStockThreshold})');
+  }
+
+  print('\n=== 7. Error Handling Checks ===');
+  try {
+    sales.sell(productId: 'P1', quantity: 99, day: today);
+  } catch (e) {
+    print('Caught expected error: $e');
+  }
+  try {
+    inventory.addProduct(
+      id: 'P4',
+      name: 'coca-cola can',
+      price: 1.50,
+      lowStockThreshold: 5,
+    );
+  } catch (e) {
+    print('Caught expected error: $e');
+  }
+}

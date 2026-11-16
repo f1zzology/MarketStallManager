@@ -1,0 +1,9 @@
+name: market_stall_manager
+description: Offline inventory and daily-sales manager for a small market stall.
+publish_to: "none"
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dev_dependencies:
+  test: ^1.33.0

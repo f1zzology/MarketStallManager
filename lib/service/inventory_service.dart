@@ -32,8 +32,8 @@ class InventoryService {
       throw Exception('A product named "$name" already exists');
     }
 
-    Product product = Product(id, name.trim(), price,
-        StockItem(lowStockThreshold));
+    Product product =
+        Product(id, name.trim(), price, StockItem(lowStockThreshold));
     _products.add(product);
     return product;
   }
@@ -85,6 +85,10 @@ class InventoryService {
         oldProduct.withStock(oldProduct.stock.withQuantity(newQuantity));
     _products[index] = newProduct;
     return newProduct;
+  }
+  Product deleteProduct({required String productId}) {
+    int index = indexOf(productId);
+    return _products.removeAt(index);
   }
 
   List<Product> lowStockProducts() {

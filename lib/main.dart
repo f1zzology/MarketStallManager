@@ -66,7 +66,12 @@ void main() {
         '(${p.stock.quantity}/${p.stock.lowStockThreshold})');
   }
 
-  print('\n=== 7. Error Handling Checks ===');
+  print('\n=== 7. Deleting a Product ===');
+  inventory.deleteProduct(productId: 'P3');
+  print(
+      'Deleted P3. Remaining: ${inventory.products.map((p) => p.id).join(', ')}');
+
+  print('\n=== 8. Error Handling Checks ===');
   try {
     sales.sell(productId: 'P1', quantity: 99, day: today);
   } catch (e) {

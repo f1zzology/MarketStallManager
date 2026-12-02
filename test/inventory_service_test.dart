@@ -146,8 +146,7 @@ void main() {
     test('updates the price of an existing product', () {
       InventoryService inventory = serviceWithCoke();
 
-      Product updated = inventory.changePrice(
-          productId: 'P1', newPrice: 1.00);
+      Product updated = inventory.changePrice(productId: 'P1', newPrice: 1.00);
 
       expect(updated.id, 'P1');
       expect(updated.price, 1.00);
@@ -237,6 +236,43 @@ void main() {
     });
   });
 
+  group('deleteProduct', () {
+    test('removes the product from the inventory', () {
+      InventoryService inventory = serviceWithCoke();
+
+      Product removed = inventory.deleteProduct(productId: 'P1');
+
+      expect(removed.id, 'P1');
+      expect(inventory.products.length, 0);
+      expect(inventory.findById('P1'), null);
+    });
+
+    test('rejects an unknown product and keeps the list unchanged', () {
+      InventoryService inventory = serviceWithCoke();
+
+      expect(
+        () => inventory.deleteProduct(productId: 'P99'),
+        throwsException,
+      );
+      expect(inventory.products.length, 1);
+      expect(inventory.findById('P1'), isNotNull);
+    });
+
+    test('frees the id and name for a new product', () {
+      InventoryService inventory = serviceWithCoke();
+      inventory.deleteProduct(productId: 'P1');
+
+      inventory.addProduct(
+        id: 'P1',
+        name: 'Coca-Cola Can',
+        price: 0.75,
+        lowStockThreshold: 5,
+      );
+
+      expect(inventory.products.length, 1);
+    });
+  });
+
   group('lowStockProducts', () {
     test('includes products at or below the threshold', () {
       InventoryService inventory = InventoryService();
@@ -245,7 +281,10 @@ void main() {
       inventory.addProduct(
           id: 'AT', name: 'At threshold', price: 1.00, lowStockThreshold: 5);
       inventory.addProduct(
-          id: 'ABOVE', name: 'Above threshold', price: 1.00, lowStockThreshold: 5);
+          id: 'ABOVE',
+          name: 'Above threshold',
+          price: 1.00,
+          lowStockThreshold: 5);
       inventory.restock(productId: 'AT', quantity: 5, day: day);
       inventory.restock(productId: 'ABOVE', quantity: 6, day: day);
 

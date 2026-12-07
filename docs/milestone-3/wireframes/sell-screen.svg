@@ -3,51 +3,37 @@
   <text x="16" y="20" font-size="10" fill="#333">9:41</text>
   <rect x="300" y="12" width="18" height="8" rx="2" fill="none" stroke="#333"/>
   <line x1="0" y1="30" x2="360" y2="30" stroke="#ddd"/>
-
   <line x1="16" y1="52" x2="28" y2="44" stroke="#333" stroke-width="2"/>
   <line x1="16" y1="52" x2="28" y2="60" stroke="#333" stroke-width="2"/>
   <text x="40" y="57" font-size="15" font-weight="bold" fill="#333">Record sale</text>
   <line x1="0" y1="74" x2="360" y2="74" stroke="#ddd"/>
-
-  <!-- product picker -->
   <text x="16" y="102" font-size="10" font-weight="bold" fill="#555">PRODUCT</text>
   <rect x="16" y="110" width="328" height="44" rx="4" fill="#fff" stroke="#333"/>
   <text x="28" y="137" font-size="12" fill="#333">Coca-Cola Can</text>
   <text x="332" y="137" font-size="12" text-anchor="end" fill="#777">v</text>
-  <text x="16" y="170" font-size="9" fill="#777">In stock: 3  ·  $1.50 each</text>
-
-  <!-- quantity -->
+  <text x="16" y="170" font-size="9" fill="#777">On shelf: 8  ·  $1.50 each</text>
   <text x="16" y="202" font-size="10" font-weight="bold" fill="#555">QUANTITY</text>
   <rect x="16" y="210" width="328" height="38" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
   <text x="28" y="234" font-size="12" fill="#333">99</text>
-  <text x="16" y="264" font-size="9" fill="#333">Not enough stock for "Coca-Cola Can":</text>
-  <text x="16" y="278" font-size="9" fill="#333">99 requested, 3 on hand</text>
-
-  <!-- stepper -->
+  <text x="16" y="266" font-size="9" fill="#333">Not enough stock for "Coca-Cola Can":</text>
+  <text x="16" y="279" font-size="9" fill="#333">99 requested, 8 on hand</text>
   <rect x="16" y="292" width="40" height="32" rx="4" fill="#fff" stroke="#333"/>
-  <text x="36" y="313" font-size="15" text-anchor="middle" fill="#333">-</text>
+  <text x="36" y="312" font-size="15" text-anchor="middle" fill="#333">-</text>
   <rect x="66" y="292" width="40" height="32" rx="4" fill="#fff" stroke="#333"/>
-  <text x="86" y="313" font-size="15" text-anchor="middle" fill="#333">+</text>
-
-  <!-- date -->
+  <text x="86" y="312" font-size="15" text-anchor="middle" fill="#333">+</text>
   <text x="16" y="352" font-size="10" font-weight="bold" fill="#555">SALE DATE</text>
   <rect x="16" y="360" width="328" height="38" rx="4" fill="#fff" stroke="#333"/>
   <text x="28" y="384" font-size="12" fill="#333">16 Nov 2026</text>
   <rect x="292" y="368" width="20" height="20" fill="none" stroke="#777"/>
   <line x1="292" y1="374" x2="312" y2="374" stroke="#777"/>
-
-  <!-- total preview -->
   <rect x="16" y="416" width="328" height="54" rx="5" fill="#fff" stroke="#333"/>
   <text x="28" y="438" font-size="10" fill="#777">TOTAL</text>
   <text x="28" y="460" font-size="18" font-weight="bold" fill="#333">$148.50</text>
   <text x="332" y="460" font-size="10" text-anchor="end" fill="#777">99 x $1.50</text>
-
-  <!-- actions -->
   <rect x="16" y="492" width="328" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="2"/>
   <text x="180" y="517" font-size="12" font-weight="bold" text-anchor="middle" fill="#333">Confirm sale</text>
-
   <rect x="16" y="542" width="328" height="36" rx="5" fill="#fff" stroke="#333"/>
   <text x="180" y="565" font-size="12" text-anchor="middle" fill="#333">Cancel</text>
-
   <text x="16" y="600" font-size="9" font-style="italic" fill="#777">Shown with the oversell error</text>
+
 </svg>

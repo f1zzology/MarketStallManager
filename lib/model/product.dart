@@ -1,5 +1,5 @@
 import 'restock.dart';
-import 'stock_item.dart';
+import 'stockItem.dart';
 
 class Product {
   final String _id;

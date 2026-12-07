@@ -9,9 +9,10 @@ from the screen folders (`lib/ui/screens/…`) and their screen-specific widgets
 |---|---|---|
 | `AppButton` | `ProductListScreen`, `ProductDetailScreen`, `ProductFormScreen`, `DeleteProductDialog`, `RestockScreen`, `LowStockScreen`, `SellScreen`, `DailySalesScreen` | `label`, `onPressed`, `variant`, `isEnabled` |
 | `AppTextField` | `ProductListScreen`, `ProductFormScreen`, `RestockScreen`, `SellScreen` | `label`, `controller`, `errorText`, `keyboardType`, `isEnabled` |
-| `ProductTile` | `ProductListScreen`, `LowStockScreen`, `SellScreen` | `name`, `price`, `quantity`, `isLowStock`, `productId`, `onTap`, `trailing` |
+| `ProductTile` | `ProductListScreen`, `LowStockScreen`, `SellScreen` | `name`, `price`, `quantity`, `capacity`, `isLowStock`, `onTap`, `trailing` |
 | `ErrorBanner` | `ProductFormScreen`, `RestockScreen`, `SellScreen`, `DeleteProductDialog` | `message` |
 | `AppBottomNavigation` | `ProductListScreen`, `DailySalesScreen`, `LowStockScreen` | `currentIndex`, `onTap` |
+| `StockLevelBar` | `ProductListScreen`, `LowStockScreen`, `ProductDetailScreen` | `quantity`, `capacity`, `height` |
 
 ## Folder layout
 
@@ -68,7 +69,7 @@ search. Shows its own validation message under the field.
 
 |            |                                                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Used in    | `ProductListScreen` (search), `ProductFormScreen` (four fields), `RestockScreen` (quantity), `SellScreen` (quantity)                                            |
+| Used in    | `ProductListScreen` (search), `ProductFormScreen` (three fields, two locked in edit mode), `RestockScreen` (quantity), `SellScreen` (quantity) |
 | Parameters | `label` (String), `controller` (TextEditingController), `errorText` (String?), `keyboardType` (TextInputType, default text), `isEnabled` (bool, default true) |
 
 ### ProductTile
@@ -79,7 +80,22 @@ list, the low-stock list and the product picker.
 |            |                                                                                                                                                                                                           |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Used in    | `ProductListScreen`, `LowStockScreen`, `SellScreen` (picker rows)                                                                                                                                   |
-| Parameters | `productId` (String), `name` (String), `price` (double), `quantity` (int), `isLowStock` (bool), `onTap` (VoidCallback?), `trailing` (Widget? — the restock button on the low-stock screen) |
+| Parameters | `name` (String), `price` (double), `quantity` (int), `capacity` (int), `isLowStock` (bool), `onTap` (VoidCallback?), `trailing` (Widget? — the restock button on the low-stock screen) |
+
+The row shows `8 of 40 on shelf · 20%` rather than a bare quantity, because a
+quantity alone does not say whether it is a lot. The id is not shown: it is a
+UUID.
+
+### StockLevelBar
+
+The proportional bar on a product row: width = `quantity / capacity`, clamped
+at 100%. Shared by `ProductTile`, `LowStockTile` and the detail screen's stock
+card, so "how full is the shelf" looks the same everywhere.
+
+|            |                                                          |
+| ---------- | -------------------------------------------------------- |
+| Used in    | `ProductListScreen`, `LowStockScreen`, `ProductDetailScreen` |
+| Parameters | `quantity` (int), `capacity` (int), `height` (double, default 6) |
 
 ### ErrorBanner
 

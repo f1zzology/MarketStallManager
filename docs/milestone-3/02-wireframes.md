@@ -7,48 +7,93 @@ styling.
 Each wireframe is labeled with the same screen name used in
 [01-user-flows.md](01-user-flows.md).
 
+## Screen list
+
 | Screen | File | Story | Shown with |
 |---|---|---|---|
-| `ProductListScreen` | [product-list-screen.svg](wireframes/product-list-screen.svg) | US-1, US-2 | low-stock badges |
-| `ProductDetailScreen` | [product-detail-screen.svg](wireframes/product-detail-screen.svg) | US-1, US-2 | restock history |
-| `ProductFormScreen` | [product-form-screen.svg](wireframes/product-form-screen.svg) | US-1 | duplicate-name error |
+| `ProductListScreen` | [product-list-screen.svg](wireframes/product-list-screen.svg) | US-1, US-2 | three products, two low |
+| `ProductFormScreen` (add) | [product-form-screen.svg](wireframes/product-form-screen.svg) | US-1 | duplicate-name error |
+| `ProductFormScreen` (edit) | [product-form-edit-screen.svg](wireframes/product-form-edit-screen.svg) | US-1 | zero-price error |
+| `ProductDetailScreen` | [product-detail-screen.svg](wireframes/product-detail-screen.svg) | US-1, US-2 | stock against capacity |
 | `DeleteProductDialog` | [delete-product-dialog.svg](wireframes/delete-product-dialog.svg) | US-1 | confirmation |
-| `RestockScreen` | [restock-screen.svg](wireframes/restock-screen.svg) | US-2 | zero-quantity error |
-| `LowStockScreen` | [low-stock-screen.svg](wireframes/low-stock-screen.svg) | US-2 | three items needing restock |
+| `RestockScreen` | [restock-screen.svg](wireframes/restock-screen.svg) | US-2 | over-capacity error |
+| `LowStockScreen` | [low-stock-screen.svg](wireframes/low-stock-screen.svg) | US-2 | two items needing restock |
 | `SellScreen` | [sell-screen.svg](wireframes/sell-screen.svg) | US-3 | oversell error |
 | `DailySalesScreen` | [daily-sales-screen.svg](wireframes/daily-sales-screen.svg) | US-3 | a day with two sales |
 
+The add and edit variants of `ProductFormScreen` are two files because they
+show different fields and different errors. It is still one screen: the same
+widget, with `initialProduct` deciding which mode to draw.
+
+## Sample data used in every wireframe
+
+The numbers match `lib/main.dart` so a reviewer can compare a screen with the
+console output.
+
+| Product | Price | On shelf | Capacity | Warn line (30%) | State |
+|---|---|---|---|---|---|
+| Coca-Cola Can | $1.50 | 8 | 40 | 12 | LOW STOCK (20%) |
+| Lays Chips | $2.00 | 2 | 24 | 8 | LOW STOCK (8%) |
+| Water Bottle | $1.00 | 19 | 30 | 9 | OK (63%) |
+
+The warn line is `ceil(capacity × 30 / 100)`, so a 24-item shelf warns at 8 and
+a 30-item shelf warns at 9. Nobody types those numbers; they follow capacity.
+
 ## Screen notes
 
-**`ProductListScreen`** — entry point and the only screen reachable from the
-bottom navigation in three directions. Each `ProductTile` carries name, price
-and quantity; a `LOW STOCK` badge appears when quantity ≤ threshold. Tapping a
-tile opens the detail screen, tapping a badge's row goes to low stock.
+**`ProductListScreen`** — entry point and one of three tabs. Each `ProductTile`
+shows name, price, `8 of 40 on shelf · 20%` and a proportional bar, plus a
+`LOW STOCK` badge when quantity ≤ the warn line. There is no product id: it is
+a UUID and would be unreadable in a row.
 
-**`ProductDetailScreen`** — one product: price with a change-price action,
-stock with its minimum and a restock action, the delivery history from
-`Product.restocks`, and the edit/delete actions.
+**`ProductFormScreen` (add)** — name, price and shelf capacity. Two numbers the
+owner might expect are deliberately absent:
 
-**`ProductFormScreen`** — the same screen serves add and edit. ID is editable
-only when adding (it is the key `findById` uses). The error banner sits above
-the form and the offending field gets a bold outline plus a message underneath,
-matching the two places an error can appear.
+- **No id field.** `InventoryService.addProduct` generates a UUID. An id the
+  owner invents is a key the owner can duplicate or mistype.
+- **No threshold field.** The dashed panel under capacity previews the warn
+  line that capacity produces, so the consequence is visible without being
+  editable.
+
+**`ProductFormScreen` (edit)** — name and capacity are read-only, price is
+editable. `changePrice` is the only edit the service supports in this
+milestone, and showing a locked field is honest about that.
+
+**`ProductDetailScreen`** — price with a change-price action; stock as
+`8 of 40 shelf capacity` with a bar, the warn line and the badge; the delivery
+history from `Product.restocks`; and the edit/delete actions.
 
 **`DeleteProductDialog`** — modal over the detail screen, so it appears on its
 own sheet here. Cancel returns to detail; Delete removes the product and
-returns to the list.
+returns to the list. It states that past sales and revenue are kept, which is
+what `deleteProduct` actually does.
 
-**`RestockScreen`** — quantity, optional quick amounts, delivery date and a
-live preview of the resulting stock. Shows the zero-quantity error.
+**`RestockScreen`** — quantity, quick amounts where `fill shelf` is computed
+as `capacity - quantity`, delivery date, and a live preview of the resulting
+stock. Shows the over-capacity error, since that is the rule a real owner will
+hit.
 
-**`LowStockScreen`** — the result of `lowStockProducts()`, each row showing
-quantity against the minimum with a small bar; every row has a direct restock
-action.
+**`LowStockScreen`** — the result of `lowStockProducts()`. Each row shows
+`8 of 40 · 20% · warns at 12` with a bar, so the owner can see how far below
+the line a product is, not just that it is below.
 
 **`SellScreen`** — product picker, quantity with stepper, sale date and a live
 total of quantity × unit price. Shows the oversell error from `takeFromStock`.
 
-**`DailySalesScreen`** — day picker, the total from `dayTotal`, three small
-summary figures and the day's individual sales.
+**`DailySalesScreen`** — day picker, the total from `dayTotal`, three summary
+figures and the day's individual sales.
 
 All screens are drawn at 360 × 640 logical pixels, a typical phone viewport.
+
+## How these files are produced
+
+`wireframes/*.svg` and `flows/*.svg` are generated by two scripts so a screen
+can never be drawn twice with different numbers:
+
+```text
+node tools/wireframes.js       # docs/milestone-3/wireframes/*.svg
+node tools/flow-diagrams.js    # docs/milestone-3/flows/*.svg
+```
+
+Sample data and the warn-line formula live at the top of `tools/wireframes.js`.
+Change a price there, rerun both scripts, and every diagram follows.

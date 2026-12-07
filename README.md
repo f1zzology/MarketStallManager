@@ -22,6 +22,8 @@ MarketStallManager/
 │   └── service/
 │       ├── inventory_service.dart   # Product CRUD, restocking, stock deduction, low-stock queries
 │       └── sales_service.dart       # Recording sales and computing daily totals
+├── docs/
+│   └── model.md                     # Plain-English explanation of every class
 ├── test/
 │   ├── inventory_service_test.dart
 │   └── sales_service_test.dart

@@ -1,16 +1,16 @@
 import '../model/product.dart';
-import '../model/sale.dart';
+import '../model/saleRecord.dart';
 import 'inventory_service.dart';
 
 class SalesService {
   final InventoryService inventory;
-  final List<Sale> _sales = [];
+  final List<Salerecord> _sales = [];
 
   SalesService(this.inventory);
 
-  List<Sale> get sales => _sales;
+  List<Salerecord> get sales => _sales;
 
-  Sale sell({
+  Salerecord sell({
     required String productId,
     required int quantity,
     required DateTime day,
@@ -25,14 +25,14 @@ class SalesService {
     double priceAtSale = product.price;
 
     inventory.takeFromStock(productId: productId, quantity: quantity);
-    Sale sale = Sale(day, productId, quantity, priceAtSale);
+    Salerecord sale = Salerecord(day, productId, quantity, priceAtSale);
     _sales.add(sale);
     return sale;
   }
 
   double dayTotal(DateTime day) {
     double total = 0;
-    for (Sale sale in _sales) {
+    for (Salerecord sale in _sales) {
       if (isSameDay(sale.day, day)) {
         total += sale.total;
       }

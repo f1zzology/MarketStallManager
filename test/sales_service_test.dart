@@ -1,4 +1,4 @@
-import 'package:market_stall_manager/model/sale.dart';
+import 'package:market_stall_manager/model/saleRecord.dart';
 import 'package:market_stall_manager/service/inventory_service.dart';
 import 'package:market_stall_manager/service/sales_service.dart';
 import 'package:test/test.dart';
@@ -33,7 +33,7 @@ void main() {
     test('reduces stock and records the price at sale time', () {
       SalesService sales = stall();
 
-      Sale sale = sales.sell(productId: idAt(sales, 0), quantity: 3, day: day);
+      Salerecord sale = sales.sell(productId: idAt(sales, 0), quantity: 3, day: day);
 
       expect(sale.quantity, 3);
       expect(sale.unitPrice, 1.50);
@@ -46,7 +46,7 @@ void main() {
     test('can sell exactly the remaining stock', () {
       SalesService sales = stall(stock: 2);
 
-      Sale sale = sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
+      Salerecord sale = sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
 
       expect(sale.quantity, 2);
       expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 0);
@@ -158,9 +158,9 @@ void main() {
     test('uses the price charged at each sale, not the current price', () {
       SalesService sales = stall();
 
-      Sale first = sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
+      Salerecord first = sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
       sales.inventory.changePrice(productId: idAt(sales, 0), newPrice: 2.00);
-      Sale second =
+      Salerecord second =
           sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
 
       expect(first.unitPrice, 1.50);

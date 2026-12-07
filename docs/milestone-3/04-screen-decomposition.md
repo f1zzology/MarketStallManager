@@ -19,7 +19,9 @@ ProductListScreen
 ├── ProductSearchField                        SHARED (AppTextField)
 ├── Expanded → ListView
 │   └── ProductTile (repeated)                SHARED
-│       ├── name, price, quantity
+│       ├── name, price
+│       ├── "8 of 40 on shelf · 20%"
+│       ├── StockLevelBar
 │       └── LowStockBadge (only when isLowStock)
 ├── AddProductButton (AppButton, outlined)    SHARED
 └── AppBottomNavigation                       SHARED
@@ -32,16 +34,18 @@ ProductDetailScreen
 ├── AppBar
 │   ├── BackButton
 │   ├── Title (product name)
-│   └── ProductIdLabel
+│   └── ProductIdLabel (short form, monospace)
 ├── ListView
 │   ├── PriceCard
 │   │   ├── Label ("Selling price")
 │   │   ├── PriceText
 │   │   └── AppButton ("Change price")        SHARED
 │   ├── StockCard
-│   │   ├── Label ("Stock")
-│   │   ├── StockQuantityText
-│   │   ├── ThresholdBar
+│   │   ├── Label ("On shelf")
+│   │   ├── StockQuantityText ("8")
+│   │   ├── CapacityText ("of 40 shelf capacity")
+│   │   ├── StockLevelBar (quantity / capacity)
+│   │   ├── ThresholdText ("Warns at 12 or fewer")
 │   │   ├── LowStockBadge (conditional)
 │   │   └── AppButton ("Restock")             SHARED
 │   ├── SectionHeader ("Restock history")
@@ -52,21 +56,48 @@ ProductDetailScreen
     └── AppButton ("Delete product")          SHARED
 ```
 
-## ProductFormScreen
+## ProductFormScreen (add)
 
-One screen for add and edit; `initialProduct` decides which.
+One screen for add and edit; `initialProduct` decides which. In add mode the
+name is editable and the warn line is previewed from capacity.
 
 ```text
 ProductFormScreen
 ├── AppBar
 │   ├── BackButton
-│   └── Title ("Add product" / "Edit product")
+│   └── Title ("Add product")
 ├── Form
 │   ├── ErrorBanner (conditional)             SHARED
-│   ├── AppTextField ("Product id")           SHARED
 │   ├── AppTextField ("Product name")         SHARED
 │   ├── AppTextField ("Price ($)", numeric)   SHARED
-│   └── AppTextField ("Low-stock threshold")  SHARED
+│   ├── AppTextField ("Shelf capacity", numeric)  SHARED
+│   └── ThresholdPreview (dashed, read-only)
+│       ├── Label ("Low-stock warning")
+│       └── ThresholdText ("12 units or fewer")
+└── FormActionBar
+    ├── AppButton ("Save")                    SHARED
+    └── AppButton ("Cancel", secondary)       SHARED
+```
+
+There is no product id field: `addProduct` generates a UUID. There is no
+threshold field: it is derived from capacity.
+
+## ProductFormScreen (edit)
+
+Same widget with `initialProduct` set. Name and capacity are locked because no
+service method changes them yet.
+
+```text
+ProductFormScreen
+├── AppBar
+│   ├── BackButton
+│   └── Title ("Edit product")
+├── Form
+│   ├── ReadOnlyField ("Product name")        SHARED (AppTextField, disabled)
+│   ├── ReadOnlyField ("Shelf capacity")      SHARED (AppTextField, disabled)
+│   ├── ErrorBanner (conditional)             SHARED
+│   ├── AppTextField ("Price ($)", numeric)   SHARED
+│   └── ThresholdPreview (dashed, read-only)
 └── FormActionBar
     ├── AppButton ("Save")                    SHARED
     └── AppButton ("Cancel", secondary)       SHARED
@@ -95,9 +126,9 @@ RestockScreen
 │   ├── ErrorBanner (conditional)             SHARED
 │   ├── AppTextField ("Quantity received")    SHARED
 │   ├── QuickAmountBar
-│   │   └── AppButton ("+6" / "+12" / "+24")  SHARED
+│   │   └── AppButton ("+12" / "fill shelf" / "+24")  SHARED
 │   ├── DateField ("Delivery date")           SHARED
-│   └── NewStockPreview
+│   └── NewStockPreview (new stock vs capacity)
 └── FormActionBar
     ├── AppButton ("Confirm restock")         SHARED
     └── AppButton ("Cancel", secondary)       SHARED
@@ -113,8 +144,9 @@ LowStockScreen
 ├── SummaryBanner (how many products need restocking)
 ├── Expanded → ListView
 │   └── LowStockTile (repeated)               SHARED (ProductTile variant)
-│       ├── name, product id
-│       ├── StockLevelBar (quantity vs minimum)
+│       ├── name
+│       ├── "8 of 40 · 20% · warns at 12"
+│       ├── StockLevelBar
 │       └── AppButton ("Restock")             SHARED
 └── AppBottomNavigation                       SHARED
 ```
@@ -128,7 +160,7 @@ SellScreen
 │   └── Title ("Record sale")
 ├── Form
 │   ├── ProductPickerField (dropdown)         SHARED (AppTextField style)
-│   ├── StockHint ("In stock: 3 · $1.50 each")
+│   ├── StockHint ("On shelf: 8 · $1.50 each")
 │   ├── ErrorBanner (conditional)             SHARED
 │   ├── QuantityField
 │   │   └── QuantityStepper (- / +)

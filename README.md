@@ -4,7 +4,7 @@ Offline inventory and daily-sales manager for a small market stall, written in D
 
 ## Features
 
-- **Product & Stock Management**: Add products with unique IDs/names, update prices, restock inventory with delivery history, and detect low-stock items.
+- **Product & Stock Management**: Add products with unique IDs/names, update prices, delete products, restock inventory with delivery history, and detect low-stock items.
 - **Sales Tracking**: Record sales, automatically deduct stock, preserve the unit price at the time of sale, and calculate daily revenue totals.
 - **Validation**: Rejects invalid inputs (empty names/IDs, non-positive prices or quantities, duplicate products, and overselling).
 

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Stall Manager — Demo</title>
+<style>
+  :root { --ink:#222; --line:#ccc; --muted:#777; --bg:#f6f6f4;
+          --low:#b26a00; --crit:#b00020; --ok:#2e7d32; --over:#1565c0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+         background:var(--bg); color:var(--ink); }
+  header { padding:14px 18px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:16px; }
+  header p { margin:2px 0 0; color:var(--muted); font-size:12px; }
+  main { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:14px; max-width:1180px; margin:0 auto; }
+  @media (max-width:880px) { main { grid-template-columns:1fr; } }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:#555; margin:0 0 10px; }
+  label { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+          color:#555; margin:8px 0 3px; }
+  input, select { width:100%; padding:7px 8px; border:1px solid var(--line);
+                  border-radius:5px; font:inherit; background:#fff; }
+  input:focus, select:focus { outline:2px solid #999; outline-offset:1px; }
+  button { font:inherit; padding:7px 12px; border:1px solid var(--ink); border-radius:5px;
+           background:var(--ink); color:#fff; cursor:pointer; }
+  button.sec { background:#fff; color:var(--ink); }
+  button.danger { background:#fff; color:var(--crit); border-color:var(--crit); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; }
+  .banner { border:1px solid var(--crit); color:var(--crit); background:#fff5f5;
+            border-radius:5px; padding:7px 9px; font-size:12px; margin-bottom:10px; }
+  .banner.hide { display:none; }
+  .product { border:1px solid var(--line); border-radius:7px; padding:9px 10px; margin-bottom:8px; }
+  .product .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .product .name { font-weight:600; }
+  .product .price { font-variant-numeric:tabular-nums; }
+  .meta { font-size:12px; color:var(--muted); margin-top:2px; }
+  .badge { font-size:10px; font-weight:700; letter-spacing:.05em; padding:2px 6px;
+           border-radius:3px; border:1px solid currentColor; }
+  .badge.low { color:var(--low); } .badge.crit { color:var(--crit); }
+  .badge.over { color:var(--over); }
+  .bar { height:5px; background:#eee; border-radius:3px; margin:7px 0 8px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--ok); }
+  .bar.low > i { background:var(--low); } .bar.crit > i { background:var(--crit); }
+  .bar.over > i { background:var(--over); }
+  .acts { display:flex; gap:6px; flex-wrap:wrap; }
+  .acts input { width:70px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:5px 4px; border-bottom:1px solid #eee; }
+  th { color:#555; font-size:10px; text-transform:uppercase; letter-spacing:.05em; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .empty { color:var(--muted); font-size:12px; font-style:italic; padding:6px 0; }
+  .board { display:flex; gap:6px; margin-bottom:8px; }
+  .board button { padding:4px 10px; font-size:12px; }
+  .board button.on { background:var(--ink); color:#fff; }
+  .board button:not(.on) { background:#fff; color:var(--ink); }
+  .top-period { border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin-bottom:8px; }
+  .top-period .k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .top-period .v { font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .foot { padding:0 14px 20px; max-width:1180px; margin:0 auto; color:var(--muted); font-size:11px; }
+  .dash { max-width:1180px; margin:14px auto 0; padding:0 14px; }
+  .dash h2 { margin-bottom:8px; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+  @media (max-width:880px) { .kpis { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .kpi .k { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .kpi .v { font-size:19px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px; }
+  .kpi .s { font-size:11px; color:var(--muted); margin-top:1px; }
+  .kpi.alert .v { color:var(--crit); }
+  .dash table { margin-top:4px; }
+  .share { height:4px; background:#eee; border-radius:2px; overflow:hidden; min-width:60px; }
+  .share > i { display:block; height:100%; background:var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Market Stall Manager</h1>
+  <p>Offline demo · capacity-based stock warnings · sales history · best day / month / year</p>
+</header>
+
+<main>
+  <!-- ============ TOP: dashboard ============ -->
+  <div class="dash" style="grid-column:1 / -1">
+    <h2>Dashboard</h2>
+    <div class="kpis" id="kpis"></div>
+    <h2 style="margin-top:16px">What sells most</h2>
+    <table>
+      <thead><tr><th>Product</th><th class="n">Units</th><th class="n">Revenue</th><th>Share</th></tr></thead>
+      <tbody id="topProducts"></tbody>
+    </table>
+  </div>
+</main>
+
+<main>
+  <!-- ============ LEFT: inventory ============ -->
+  <section>
+    <h2>Add product</h2>
+    <div id="addError" class="banner hide"></div>
+    <label for="fId">Product id</label>
+    <input id="fId" placeholder="P1" autocomplete="off">
+    <label for="fName">Product name</label>
+    <input id="fName" placeholder="Coca-Cola Can" autocomplete="off">
+    <label for="fPrice">Price ($)</label>
+    <input id="fPrice" type="number" step="0.01" min="0" placeholder="1.50">
+    <label for="fCap">Shelf capacity</label>
+    <input id="fCap" type="number" step="1" min="1" placeholder="40">
+    <div class="row" style="margin-top:10px">
+      <button id="addBtn">Add product</button>
+      <button id="seedBtn" class="sec">Load sample data</button>
+      <button id="resetBtn" class="danger">Clear all</button>
+    </div>
+
+    <h2 style="margin-top:18px">Products</h2>
+    <div id="productList"></div>
+  </section>
+
+  <!-- ============ RIGHT: history + board ============ -->
+  <section>
+    <h2>Sales board</h2>
+    <div class="board" id="boardTabs">
+      <button data-p="day" class="on">Day</button>
+      <button data-p="month">Month</button>
+      <button data-p="year">Year</button>
+    </div>
+    <div id="topPeriod"></div>
+    <table>
+      <thead><tr><th>Period</th><th class="n">Revenue</th><th class="n">Units</th><th class="n">Sales</th></tr></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+
+    <h2 style="margin-top:18px">Sales history</h2>
+    <div class="row" style="margin-bottom:8px">
+      <select id="histFilter" style="width:auto"></select>
+    </div>
+    <table>
+      <thead><tr><th>When</th><th>Product</th><th class="n">Qty</th><th class="n">Unit</th><th class="n">Total</th></tr></thead>
+      <tbody id="histBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<div class="foot">
+  Data is kept in this browser only (localStorage). No network, no accounts.
+  Prices are frozen at the moment of sale, so changing a price never rewrites old revenue.
+</div>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------ state */
+const KEY = "market-stall-demo-v1";
+let products = [];   // {id, name, price, capacity, stock}
+let sales = [];      // {day, productId, qty, unitPrice}
+let boardPeriod = "day";
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ products, sales })); }
+  catch { /* storage blocked (file://, private mode) — demo still works this session */ }
+}
+function load() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
+    products = raw.products || [];
+    sales = raw.sales || [];
+  } catch { products = []; sales = []; }
+}
+
+/* ------------------------------------------------------- business helpers */
+const pct = p => p.capacity > 0 ? (p.stock / p.capacity) * 100 : 0;
+
+// 20% -> low, 10% -> critical, above capacity -> overstocked.
+function level(p) {
+  const v = pct(p);
+  if (v > 100) return "over";
+  if (v <= 10) return "crit";
+  if (v <= 20) return "low";
+  return "ok";
+}
+
+function findById(id) { return products.find(p => p.id === id) || null; }
+function findByName(name) {
+  const want = name.trim().toLowerCase();
+  return products.find(p => p.name.toLowerCase() === want) || null;
+}
+function requireProduct(id) {
+  const p = findById(id);
+  if (!p) throw new Error(`Product with id "${id}" not found`);
+  return p;
+}
+
+/* ------------------------------------------------------------------- ops */
+function addProduct(id, name, price, capacity) {
+  if (id.trim() === "") throw new Error("Product id must not be empty");
+  if (name.trim() === "") throw new Error("Product name must not be empty");
+  if (!(price > 0)) throw new Error("Product price must be greater than zero");
+  if (!(capacity > 0)) throw new Error("Shelf capacity must be greater than zero");
+  if (findById(id.trim())) throw new Error(`Product with id "${id.trim()}" already exists`);
+  if (findByName(name)) throw new Error(`A product named "${name.trim()}" already exists`);
+  const p = { id: id.trim(), name: name.trim(), price, capacity, stock: 0 };
+  products.push(p);
+  return p;
+}
+
+function restock(id, qty) {
+  if (!(qty > 0)) throw new Error("Restock quantity must be greater than zero");
+  const p = requireProduct(id);
+  p.stock += qty;
+  return p;
+}
+
+function sell(id, qty, day) {
+  if (!(qty > 0)) throw new Error("Sale quantity must be greater than zero");
+  const p = requireProduct(id);
+  if (qty > p.stock) {
+    throw new Error(`Not enough stock for "${p.name}": ${qty} requested, ${p.stock} on hand`);
+  }
+  const unitPrice = p.price;            // frozen at sale time
+  p.stock -= qty;                       // deduct first
+  sales.push({ day: day || new Date().toISOString(), productId: p.id, qty, unitPrice });
+}
+
+function changePrice(id, price) {
+  if (!(price > 0)) throw new Error("Product price must be greater than zero");
+  requireProduct(id).price = price;
+}
+
+function changeCapacity(id, cap) {
+  const p = requireProduct(id);
+  if (!(cap > 0)) throw new Error("Shelf capacity must be greater than zero");
+  if (cap < p.stock) throw new Error(`Capacity cannot be below stock on hand (${p.stock})`);
+  p.capacity = cap;
+}
+
+function deleteProduct(id) {
+  const p = requireProduct(id);
+  products = products.filter(x => x.id !== p.id);
+  // past sales stay: revenue already earned is not rewritten
+}
+
+/* ------------------------------------------------------- history + board */
+function filterHistory(productId) {
+  return sales.filter(s => !productId || s.productId === productId);
+}
+
+function keyOf(iso, period) {
+  const d = new Date(iso);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  if (period === "year") return String(y);
+  if (period === "month") return `${y}-${m}`;
+  return `${y}-${m}-${day}`;
+}
+
+function revenueBy(period, list) {
+  const map = new Map();
+  for (const s of (list || sales)) {
+    const k = keyOf(s.day, period);
+    const row = map.get(k) || { revenue: 0, units: 0, count: 0 };
+    row.revenue += s.qty * s.unitPrice;
+    row.units += s.qty;
+    row.count += 1;
+    map.set(k, row);
+  }
+  return map;
+}
+
+function topPeriod(period) {
+  let best = null;
+  for (const [k, v] of revenueBy(period)) {
+    if (!best || v.revenue > best.v.revenue) best = { k, v };
+  }
+  return best;
+}
+
+/* ------------------------------------------------------------- rendering */
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toFixed(2);
+
+function renderProducts() {
+  const host = $("productList");
+  $("histFilter").innerHTML =
+    `<option value="">All products</option>` +
+    products.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+
+  if (!products.length) {
+    host.innerHTML = `<div class="empty">No products yet. Add one above, or load the sample data.</div>`;
+    return;
+  }
+
+  host.innerHTML = products.map(p => {
+    const lv = level(p);
+    const label = { crit: "CRITICAL", low: "LOW STOCK", over: "OVERSTOCKED", ok: "" }[lv];
+    const badge = lv === "ok" ? "" : `<span class="badge ${lv}">${label}</span>`;
+    return `
+      <div class="product">
+        <div class="top">
+          <span class="name">${esc(p.name)}</span>
+          <span class="price">${money(p.price)}</span>
+        </div>
+        <div class="meta">${esc(p.id)} · ${p.stock} of ${p.capacity} · ${pct(p).toFixed(0)}% ${badge}</div>
+        <div class="bar ${lv}"><i style="width:${Math.min(100, pct(p))}%"></i></div>
+        <div class="acts">
+          <input type="number" min="1" step="1" placeholder="qty" data-qty="${p.id}">
+          <button class="sec" data-restock="${p.id}">Restock</button>
+          <button data-sell="${p.id}">Sell</button>
+          <input type="number" min="0.01" step="0.01" placeholder="$" data-price="${p.id}" style="width:66px">
+          <button class="sec" data-setprice="${p.id}">Set price</button>
+          <button class="danger" data-del="${p.id}">Delete</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderBoard() {
+  const map = revenueBy(boardPeriod);
+  const top = topPeriod(boardPeriod);
+  $("topPeriod").innerHTML = top
+    ? `<div class="top-period"><div class="k">Best ${boardPeriod}</div>
+         <div class="v">${money(top.v.revenue)}</div>
+         <div class="meta">${top.k} · ${top.v.units} units · ${top.v.count} sales</div></div>`
+    : `<div class="top-period"><div class="k">Best ${boardPeriod}</div>
+         <div class="v">—</div><div class="meta">No sales yet</div></div>`;
+
+  const rows = [...map.entries()].sort((a, b) => b[1].revenue - a[1].revenue);
+  $("boardBody").innerHTML = rows.length
+    ? rows.map(([k, v]) => `<tr><td>${k}</td><td class="n">${money(v.revenue)}</td>
+        <td class="n">${v.units}</td><td class="n">${v.count}</td></tr>`).join("")
+    : `<tr><td colspan="4" class="empty">No sales recorded.</td></tr>`;
+}
+
+function renderHistory() {
+  const pid = $("histFilter").value;
+  const rows = filterHistory(pid).slice().reverse();
+  $("histBody").innerHTML = rows.length
+    ? rows.map(s => {
+        const p = findById(s.productId);
+        const name = p ? p.name : s.productId + " (deleted)";
+        return `<tr><td>${new Date(s.day).toLocaleString()}</td><td>${esc(name)}</td>
+          <td class="n">${s.qty}</td><td class="n">${money(s.unitPrice)}</td>
+          <td class="n">${money(s.qty * s.unitPrice)}</td></tr>`;
+      }).join("")
+    : `<tr><td colspan="5" class="empty">No sales for this filter.</td></tr>`;
+}
+
+function renderAll() { renderDashboard(); renderProducts(); renderBoard(); renderHistory(); }
+function renderDashboard() {
+  let revenue = 0, units = 0;
+  for (const s of sales) { revenue += s.qty * s.unitPrice; units += s.qty; }
+
+  // Overstock is not "needs attention": the shelf is full, nothing to buy.
+  const needAttention = products.filter(p => ["low", "crit"].includes(level(p))).length;
+  const best = topPeriod("day");
+
+  const card = (k, v, s, cls) =>
+    `<div class="kpi ${cls || ""}"><div class="k">${k}</div><div class="v">${v}</div>
+     <div class="s">${s || "&nbsp;"}</div></div>`;
+
+  $("kpis").innerHTML =
+    card("Revenue", money(revenue), `${sales.length} sales`) +
+    card("Units sold", String(units), `${products.length} products`) +
+    card("Needs attention", String(needAttention),
+         needAttention ? "low or critical" : "all healthy",
+         needAttention ? "alert" : "") +
+    card("Best day", best ? money(best.v.revenue) : "—",
+         best ? best.k : "no sales yet") +
+    card("Stock value", money(products.reduce((t, p) => t + p.stock * p.price, 0)),
+         "at current prices");
+
+  const byProduct = new Map();
+  for (const s of sales) {
+    const row = byProduct.get(s.productId) || { units: 0, revenue: 0 };
+    row.units += s.qty;
+    row.revenue += s.qty * s.unitPrice;
+    byProduct.set(s.productId, row);
+  }
+
+  const rows = [...byProduct.entries()].sort((a, b) => b[1].revenue - a[1].revenue);
+  const maxRev = rows.length ? rows[0][1].revenue : 0;
+
+  $("topProducts").innerHTML = rows.length
+    ? rows.map(([id, v]) => {
+        const p = findById(id);
+        const name = p ? p.name : id + " (deleted)";
+        const share = revenue > 0 ? (v.revenue / revenue) * 100 : 0;
+        return `<tr><td>${esc(name)}</td><td class="n">${v.units}</td>
+          <td class="n">${money(v.revenue)}</td>
+          <td><div class="share"><i style="width:${maxRev ? (v.revenue / maxRev) * 100 : 0}%"></i></div>
+            <span class="meta">${share.toFixed(0)}%</span></td></tr>`;
+      }).join("")
+    : `<tr><td colspan="4" class="empty">No sales yet.</td></tr>`;
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+/* ---------------------------------------------------------------- errors */
+function showError(el, msg) {
+  el.textContent = msg;
+  el.classList.remove("hide");
+}
+function clearError(el) { el.classList.add("hide"); el.textContent = ""; }
+
+/* ---------------------------------------------------------------- events */
+$("addBtn").addEventListener("click", () => {
+  const box = $("addError");
+  try {
+    addProduct($("fId").value, $("fName").value,
+               parseFloat($("fPrice").value), parseInt($("fCap").value, 10));
+    clearError(box);
+    ["fId","fName","fPrice","fCap"].forEach(k => $(k).value = "");
+    renderAll(); save();
+  } catch (e) { showError(box, e.message); }
+});
+
+$("productList").addEventListener("click", ev => {
+  const t = ev.target;
+  try {
+    if (t.dataset.restock) {
+      const id = t.dataset.restock;
+      const qty = parseInt(document.querySelector(`[data-qty="${id}"]`).value, 10);
+      restock(id, qty);
+    } else if (t.dataset.sell) {
+      const id = t.dataset.sell;
+      const qty = parseInt(document.querySelector(`[data-qty="${id}"]`).value, 10);
+      sell(id, qty);
+    } else if (t.dataset.setprice) {
+      const id = t.dataset.setprice;
+      const price = parseFloat(document.querySelector(`[data-price="${id}"]`).value);
+      changePrice(id, price);
+    } else if (t.dataset.del) {
+      const id = t.dataset.del;
+      const p = findById(id);
+      if (confirm(`Delete "${p.name}"?\n\nPast sales are kept — revenue is not rewritten.`)) {
+        deleteProduct(id);
+      }
+    } else { return; }
+    clearError($("addError"));
+    renderAll(); save();
+  } catch (e) { showError($("addError"), e.message); }
+});
+
+$("boardTabs").addEventListener("click", ev => {
+  const p = ev.target.dataset.p;
+  if (!p) return;
+  boardPeriod = p;
+  [...$("boardTabs").children].forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  renderBoard();
+});
+
+$("histFilter").addEventListener("change", renderHistory);
+
+$("seedBtn").addEventListener("click", () => {
+  try {
+    products = []; sales = [];
+    addProduct("P1", "Coca-Cola Can", 1.50, 40);
+    addProduct("P2", "Lays Chips", 2.00, 24);
+    addProduct("P3", "Water Bottle", 1.00, 30);
+    // stocked to leave one healthy, one low, one critical after the sales below
+    restock("P1", 39); restock("P2", 12); restock("P3", 24);
+
+    // three weeks of sales so the board and dashboard have something to show
+    const base = new Date();
+    const at = (dAgo, hh) => {
+      const d = new Date(base);
+      d.setDate(d.getDate() - dAgo);
+      d.setHours(hh, 0, 0, 0);
+      return d.toISOString();
+    };
+    sell("P1", 6, at(21, 9));  sell("P2", 3, at(21, 11));
+    sell("P1", 9, at(14, 9));  sell("P3", 2, at(14, 10));
+    sell("P1", 12, at(7, 9));  sell("P2", 5, at(7, 12));
+    sell("P1", 4, at(0, 9));   sell("P3", 3, at(0, 10));
+    sell("P2", 2, at(0, 11));
+
+    clearError($("addError"));
+    renderAll(); save();
+  } catch (e) { showError($("addError"), "Sample data failed: " + e.message); }
+});
+
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("Clear all products and sales?")) return;
+  products = []; sales = [];
+  renderAll(); save();
+});
+
+/* ------------------------------------------------------------------ boot */
+load();
+renderAll();
+</script>
+</body>
+</html>

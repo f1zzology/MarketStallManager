@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="1120" viewBox="0 0 980 1120" font-family="Helvetica, Arial, sans-serif">
+<rect width="980" height="1120" fill="#fff"/>
+<defs>
+ <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+   markerHeight="7" orient="auto-start-reverse">
+   <path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/>
+ </marker>
+</defs>
+<text x="24" y="30" font-size="16" font-weight="bold" fill="#111">US-3 — Record sales and daily revenue</text>
+<text x="24" y="50" font-size="11" fill="#555">Arrows are labeled with the user action that triggers the navigation. Error screens are included.</text>
+<g transform="translate(30,90) scale(0.56)">
+  <rect x="0.5" y="0.5" width="359" height="639" rx="8" fill="#fff" stroke="#333"/>
+  <!-- status bar -->
+  <text x="16" y="20" font-size="10" fill="#333">9:41</text>
+  <rect x="300" y="12" width="18" height="8" rx="2" fill="none" stroke="#333"/>
+  <line x1="0" y1="30" x2="360" y2="30" stroke="#ddd"/>
+
+  <!-- header -->
+  <text x="16" y="56" font-size="17" font-weight="bold" fill="#333">Products</text>
+  <rect x="268" y="40" width="76" height="26" rx="4" fill="#fff" stroke="#333"/>
+  <text x="284" y="57" font-size="12" fill="#333">Sell</text>
+
+  <!-- search -->
+  <rect x="16" y="78" width="328" height="30" rx="4" fill="#fff" stroke="#333"/>
+  <circle cx="32" cy="93" r="5" fill="none" stroke="#777"/>
+  <line x1="36" y1="97" x2="40" y2="101" stroke="#777"/>
+  <text x="48" y="97" font-size="11" fill="#777">Search products</text>
+
+  <!-- section label -->
+  <text x="16" y="130" font-size="11" font-weight="bold" fill="#555">ALL PRODUCTS (3)</text>
+
+  <!-- tile 1 -->
+  <g>
+    <rect x="16" y="140" width="328" height="58" rx="5" fill="#fff" stroke="#333"/>
+    <text x="28" y="162" font-size="12" font-weight="bold" fill="#333">Coca-Cola Can</text>
+    <text x="332" y="162" font-size="12" text-anchor="end" fill="#333">$1.50</text>
+    <text x="28" y="182" font-size="10" fill="#777">Stock: 3</text>
+    <rect x="252" y="171" width="76" height="18" rx="3" fill="none" stroke="#333"/>
+    <text x="290" y="184" font-size="9" text-anchor="middle" fill="#333">LOW STOCK</text>
+    <line x1="240" y1="152" x2="240" y2="186" stroke="#ddd"/>
+  </g>
+
+  <!-- tile 2 -->
+  <g>
+    <rect x="16" y="208" width="328" height="58" rx="5" fill="#fff" stroke="#333"/>
+    <text x="28" y="230" font-size="12" font-weight="bold" fill="#333">Lays Chips</text>
+    <text x="332" y="230" font-size="12" text-anchor="end" fill="#333">$2.00</text>
+    <text x="28" y="250" font-size="10" fill="#777">Stock: 3</text>
+    <rect x="252" y="239" width="76" height="18" rx="3" fill="none" stroke="#333"/>
+    <text x="290" y="252" font-size="9" text-anchor="middle" fill="#333">LOW STOCK</text>
+    <line x1="240" y1="220" x2="240" y2="254" stroke="#ddd"/>
+  </g>
+
+  <!-- tile 3 -->
+  <g>
+    <rect x="16" y="276" width="328" height="58" rx="5" fill="#fff" stroke="#333"/>
+    <text x="28" y="298" font-size="12" font-weight="bold" fill="#333">Water Bottle</text>
+    <text x="332" y="298" font-size="12" text-anchor="end" fill="#333">$1.00</text>
+    <text x="28" y="318" font-size="10" fill="#777">Stock: 4</text>
+    <rect x="252" y="307" width="76" height="18" rx="3" fill="none" stroke="#333"/>
+    <text x="290" y="320" font-size="9" text-anchor="middle" fill="#333">LOW STOCK</text>
+    <line x1="240" y1="288" x2="240" y2="322" stroke="#ddd"/>
+  </g>
+
+  <text x="16" y="356" font-size="10" font-style="italic" fill="#777">Tap a product to view details</text>
+
+  <!-- add button -->
+  <rect x="16" y="374" width="328" height="36" rx="5" fill="#fff" stroke="#333" stroke-dasharray="4 3"/>
+  <text x="180" y="397" font-size="12" text-anchor="middle" fill="#333">+  Add product</text>
+
+  <!-- bottom navigation -->
+  <line x1="0" y1="570" x2="360" y2="570" stroke="#ddd"/>
+  <g fill="#333" font-size="10">
+    <circle cx="60" cy="596" r="6" fill="#333"/>
+    <text x="60" y="620" text-anchor="middle">Products</text>
+    <circle cx="180" cy="596" r="6" fill="none" stroke="#777"/>
+    <text x="180" y="620" text-anchor="middle" fill="#777">Sales</text>
+    <circle cx="300" cy="596" r="6" fill="none" stroke="#777"/>
+    <text x="300" y="620" text-anchor="middle" fill="#777">Low stock</text>
+  </g>
+</g>
+<text x="130.8" y="466.40000000000003" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">ProductListScreen</text>
+<g transform="translate(380,90) scale(0.56)">
+  <rect x="0.5" y="0.5" width="359" height="639" rx="8" fill="#fff" stroke="#333"/>
+  <text x="16" y="20" font-size="10" fill="#333">9:41</text>
+  <rect x="300" y="12" width="18" height="8" rx="2" fill="none" stroke="#333"/>
+  <line x1="0" y1="30" x2="360" y2="30" stroke="#ddd"/>
+
+  <line x1="16" y1="52" x2="28" y2="44" stroke="#333" stroke-width="2"/>
+  <line x1="16" y1="52" x2="28" y2="60" stroke="#333" stroke-width="2"/>
+  <text x="40" y="57" font-size="15" font-weight="bold" fill="#333">Record sale</text>
+  <line x1="0" y1="74" x2="360" y2="74" stroke="#ddd"/>
+
+  <!-- product picker -->
+  <text x="16" y="102" font-size="10" font-weight="bold" fill="#555">PRODUCT</text>
+  <rect x="16" y="110" width="328" height="44" rx="4" fill="#fff" stroke="#333"/>
+  <text x="28" y="137" font-size="12" fill="#333">Coca-Cola Can</text>
+  <text x="332" y="137" font-size="12" text-anchor="end" fill="#777">v</text>
+  <text x="16" y="170" font-size="9" fill="#777">In stock: 3  ·  $1.50 each</text>
+
+  <!-- quantity -->
+  <text x="16" y="202" font-size="10" font-weight="bold" fill="#555">QUANTITY</text>
+  <rect x="16" y="210" width="328" height="38" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="28" y="234" font-size="12" fill="#333">99</text>
+  <text x="16" y="264" font-size="9" fill="#333">Not enough stock for "Coca-Cola Can":</text>
+  <text x="16" y="278" font-size="9" fill="#333">99 requested, 3 on hand</text>
+
+  <!-- stepper -->
+  <rect x="16" y="292" width="40" height="32" rx="4" fill="#fff" stroke="#333"/>
+  <text x="36" y="313" font-size="15" text-anchor="middle" fill="#333">-</text>
+  <rect x="66" y="292" width="40" height="32" rx="4" fill="#fff" stroke="#333"/>
+  <text x="86" y="313" font-size="15" text-anchor="middle" fill="#333">+</text>
+
+  <!-- date -->
+  <text x="16" y="352" font-size="10" font-weight="bold" fill="#555">SALE DATE</text>
+  <rect x="16" y="360" width="328" height="38" rx="4" fill="#fff" stroke="#333"/>
+  <text x="28" y="384" font-size="12" fill="#333">16 Nov 2026</text>
+  <rect x="292" y="368" width="20" height="20" fill="none" stroke="#777"/>
+  <line x1="292" y1="374" x2="312" y2="374" stroke="#777"/>
+
+  <!-- total preview -->
+  <rect x="16" y="416" width="328" height="54" rx="5" fill="#fff" stroke="#333"/>
+  <text x="28" y="438" font-size="10" fill="#777">TOTAL</text>
+  <text x="28" y="460" font-size="18" font-weight="bold" fill="#333">$148.50</text>
+  <text x="332" y="460" font-size="10" text-anchor="end" fill="#777">99 x $1.50</text>
+
+  <!-- actions -->
+  <rect x="16" y="492" width="328" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="180" y="517" font-size="12" font-weight="bold" text-anchor="middle" fill="#333">Confirm sale</text>
+
+  <rect x="16" y="542" width="328" height="36" rx="5" fill="#fff" stroke="#333"/>
+  <text x="180" y="565" font-size="12" text-anchor="middle" fill="#333">Cancel</text>
+
+  <text x="16" y="600" font-size="9" font-style="italic" fill="#777">Shown with the oversell error</text>
+</g>
+<text x="480.8" y="466.40000000000003" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">SellScreen</text>
+<g transform="translate(730,90) scale(0.56)">
+  <rect x="0.5" y="0.5" width="359" height="639" rx="8" fill="#fff" stroke="#333"/>
+  <text x="16" y="20" font-size="10" fill="#333">9:41</text>
+  <rect x="300" y="12" width="18" height="8" rx="2" fill="none" stroke="#333"/>
+  <line x1="0" y1="30" x2="360" y2="30" stroke="#ddd"/>
+
+  <text x="16" y="56" font-size="17" font-weight="bold" fill="#333">Daily sales</text>
+  <line x1="0" y1="74" x2="360" y2="74" stroke="#ddd"/>
+
+  <!-- day picker -->
+  <rect x="16" y="88" width="328" height="40" rx="4" fill="#fff" stroke="#333"/>
+  <line x1="40" y1="108" x2="52" y2="98" stroke="#333" stroke-width="2"/>
+  <line x1="40" y1="108" x2="28" y2="98" stroke="#333" stroke-width="2"/>
+  <text x="180" y="113" font-size="12" text-anchor="middle" fill="#333">16 Nov 2026</text>
+  <line x1="308" y1="108" x2="320" y2="98" stroke="#333" stroke-width="2"/>
+  <line x1="308" y1="108" x2="332" y2="98" stroke="#333" stroke-width="2"/>
+
+  <!-- total -->
+  <rect x="16" y="142" width="328" height="86" rx="5" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="28" y="166" font-size="10" fill="#777">TOTAL REVENUE</text>
+  <text x="28" y="200" font-size="28" font-weight="bold" fill="#333">$5.00</text>
+  <text x="332" y="200" font-size="10" text-anchor="end" fill="#777">2 sales</text>
+
+  <!-- summary -->
+  <rect x="16" y="240" width="100" height="52" rx="4" fill="#fff" stroke="#333"/>
+  <text x="66" y="260" font-size="9" text-anchor="middle" fill="#777">ITEMS SOLD</text>
+  <text x="66" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">3</text>
+
+  <rect x="128" y="240" width="100" height="52" rx="4" fill="#fff" stroke="#333"/>
+  <text x="178" y="260" font-size="9" text-anchor="middle" fill="#777">PRODUCTS</text>
+  <text x="178" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">2</text>
+
+  <rect x="240" y="240" width="104" height="52" rx="4" fill="#fff" stroke="#333"/>
+  <text x="292" y="260" font-size="9" text-anchor="middle" fill="#777">AVG. SALE</text>
+  <text x="292" y="280" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">$2.50</text>
+
+  <!-- sale rows -->
+  <text x="16" y="326" font-size="10" font-weight="bold" fill="#555">SALES TODAY</text>
+
+  <g>
+    <rect x="16" y="336" width="328" height="54" rx="5" fill="#fff" stroke="#333"/>
+    <text x="28" y="357" font-size="12" font-weight="bold" fill="#333">Coca-Cola Can</text>
+    <text x="332" y="357" font-size="12" text-anchor="end" fill="#333">$3.00</text>
+    <text x="28" y="375" font-size="10" fill="#777">2 x $1.50  ·  09:15</text>
+  </g>
+
+  <g>
+    <rect x="16" y="400" width="328" height="54" rx="5" fill="#fff" stroke="#333"/>
+    <text x="28" y="421" font-size="12" font-weight="bold" fill="#333">Lays Chips</text>
+    <text x="332" y="421" font-size="12" text-anchor="end" fill="#333">$2.50</text>
+    <text x="28" y="439" font-size="10" fill="#777">1 x $2.50  ·  11:40</text>
+  </g>
+
+  <line x1="0" y1="570" x2="360" y2="570" stroke="#ddd"/>
+  <g fill="#333" font-size="10">
+    <circle cx="60" cy="596" r="6" fill="none" stroke="#777"/>
+    <text x="60" y="620" text-anchor="middle" fill="#777">Products</text>
+    <circle cx="180" cy="596" r="6" fill="#333"/>
+    <text x="180" y="620" text-anchor="middle">Sales</text>
+    <circle cx="300" cy="596" r="6" fill="none" stroke="#777"/>
+    <text x="300" y="620" text-anchor="middle" fill="#777">Low stock</text>
+  </g>
+</g>
+<text x="830.8" y="466.40000000000003" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">DailySalesScreen</text>
+<g transform="translate(380,590) scale(0.56)">
+  <rect x="0.5" y="0.5" width="359" height="639" rx="8" fill="#fff" stroke="#333"/>
+  <text x="16" y="20" font-size="10" fill="#333">9:41</text>
+  <rect x="300" y="12" width="18" height="8" rx="2" fill="none" stroke="#333"/>
+  <line x1="0" y1="30" x2="360" y2="30" stroke="#ddd"/>
+
+  <line x1="16" y1="52" x2="28" y2="44" stroke="#333" stroke-width="2"/>
+  <line x1="16" y1="52" x2="28" y2="60" stroke="#333" stroke-width="2"/>
+  <text x="40" y="57" font-size="15" font-weight="bold" fill="#333">Record sale</text>
+  <line x1="0" y1="74" x2="360" y2="74" stroke="#ddd"/>
+
+  <!-- product picker -->
+  <text x="16" y="102" font-size="10" font-weight="bold" fill="#555">PRODUCT</text>
+  <rect x="16" y="110" width="328" height="44" rx="4" fill="#fff" stroke="#333"/>
+  <text x="28" y="137" font-size="12" fill="#333">Coca-Cola Can</text>
+  <text x="332" y="137" font-size="12" text-anchor="end" fill="#777">v</text>
+  <text x="16" y="170" font-size="9" fill="#777">In stock: 3  ·  $1.50 each</text>
+
+  <!-- quantity -->
+  <text x="16" y="202" font-size="10" font-weight="bold" fill="#555">QUANTITY</text>
+  <rect x="16" y="210" width="328" height="38" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="28" y="234" font-size="12" fill="#333">99</text>
+  <text x="16" y="264" font-size="9" fill="#333">Not enough stock for "Coca-Cola Can":</text>
+  <text x="16" y="278" font-size="9" fill="#333">99 requested, 3 on hand</text>
+
+  <!-- stepper -->
+  <rect x="16" y="292" width="40" height="32" rx="4" fill="#fff" stroke="#333"/>
+  <text x="36" y="313" font-size="15" text-anchor="middle" fill="#333">-</text>
+  <rect x="66" y="292" width="40" height="32" rx="4" fill="#fff" stroke="#333"/>
+  <text x="86" y="313" font-size="15" text-anchor="middle" fill="#333">+</text>
+
+  <!-- date -->
+  <text x="16" y="352" font-size="10" font-weight="bold" fill="#555">SALE DATE</text>
+  <rect x="16" y="360" width="328" height="38" rx="4" fill="#fff" stroke="#333"/>
+  <text x="28" y="384" font-size="12" fill="#333">16 Nov 2026</text>
+  <rect x="292" y="368" width="20" height="20" fill="none" stroke="#777"/>
+  <line x1="292" y1="374" x2="312" y2="374" stroke="#777"/>
+
+  <!-- total preview -->
+  <rect x="16" y="416" width="328" height="54" rx="5" fill="#fff" stroke="#333"/>
+  <text x="28" y="438" font-size="10" fill="#777">TOTAL</text>
+  <text x="28" y="460" font-size="18" font-weight="bold" fill="#333">$148.50</text>
+  <text x="332" y="460" font-size="10" text-anchor="end" fill="#777">99 x $1.50</text>
+
+  <!-- actions -->
+  <rect x="16" y="492" width="328" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="180" y="517" font-size="12" font-weight="bold" text-anchor="middle" fill="#333">Confirm sale</text>
+
+  <rect x="16" y="542" width="328" height="36" rx="5" fill="#fff" stroke="#333"/>
+  <text x="180" y="565" font-size="12" text-anchor="middle" fill="#333">Cancel</text>
+
+  <text x="16" y="600" font-size="9" font-style="italic" fill="#777">Shown with the oversell error</text>
+</g>
+<text x="480.8" y="966.4000000000001" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">SellScreen (confirmed)</text>
+<rect x="380" y="1028.4" width="201" height="52" rx="26.0" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="480.5" y="1058.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">END · sale recorded</text>
+<path d="M 235.60000000000002 269.20000000000005 L 374 269.20000000000005" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="243.60000000000002" y="260.20000000000005" font-size="11" fill="#111" text-anchor="start">tap "Sell"</text>
+<path d="M 495.12 448.40000000000003 L 495.12 478.40000000000003 C 495.12 530.4000000000001, 547.12 530.4000000000001, 547.12 478.40000000000003 L 547.12 448.40000000000003" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="521.12" y="566.4000000000001" font-size="11" text-anchor="middle" fill="#111">quantity 0 or too high: error shown, fix and retry</text>
+<path d="M 585.6 269.20000000000005 L 724 269.20000000000005" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="593.6" y="260.20000000000005" font-size="11" fill="#111" text-anchor="start">tap "Sales"</text>
+<path d="M 430.4 474.40000000000003 L 430.4 582" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="440.4" y="498.40000000000003" font-size="11" fill="#111" text-anchor="start">tap "Confirm sale" (valid)</text>
+<path d="M 585.6 769.2 L 830.8 769.2 L 830.8 474.40000000000003" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="593.6" y="760.2" font-size="11" fill="#111" text-anchor="start">sale recorded: tap "View sales"</text>
+<path d="M 480.8 974.4000000000001 L 480.8 1022.4000000000001" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="490.8" y="1000.4000000000001" font-size="11" fill="#111" text-anchor="start">stock reduced, revenue added</text>
+</svg>

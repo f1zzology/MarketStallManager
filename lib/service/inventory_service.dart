@@ -1,39 +1,44 @@
+import 'package:uuid/uuid.dart';
+
 import '../model/product.dart';
 import '../model/restock.dart';
 import '../model/stock_item.dart';
 
 class InventoryService {
   final List<Product> _products = [];
+  final Uuid _uuid = const Uuid();
 
   List<Product> get products => _products;
 
   Product addProduct({
-    required String id,
     required String name,
     required double price,
-    required int lowStockThreshold,
+    required int shelfCapacity,
+    int lowStockPercentage = 30,
   }) {
-    if (id.trim().isEmpty) {
-      throw Exception('Product id must not be empty');
-    }
     if (name.trim().isEmpty) {
       throw Exception('Product name must not be empty');
     }
     if (price <= 0) {
       throw Exception('Product price must be greater than zero');
     }
-    if (lowStockThreshold < 0) {
-      throw Exception('Low-stock threshold must not be negative');
+    if (shelfCapacity <= 0) {
+      throw Exception('Shelf capacity must be greater than zero');
     }
-    if (findById(id) != null) {
-      throw Exception('Product with id "$id" already exists');
+    if (lowStockPercentage < 0 || lowStockPercentage > 100) {
+      throw Exception('Low-stock percentage must be between 0 and 100');
     }
     if (findByName(name) != null) {
       throw Exception('A product named "$name" already exists');
     }
 
-    Product product =
-        Product(id, name.trim(), price, StockItem(lowStockThreshold));
+    String id = _uuid.v4();
+    Product product = Product(
+      id,
+      name.trim(),
+      price,
+      StockItem(shelfCapacity, lowStockPercentage: lowStockPercentage),
+    );
     _products.add(product);
     return product;
   }
@@ -59,9 +64,13 @@ class InventoryService {
     }
     int index = indexOf(productId);
     Product oldProduct = _products[index];
+    int newQuantity = oldProduct.stock.quantity + quantity;
+    if (newQuantity > oldProduct.stock.capacity) {
+      throw Exception('Restocking would exceed shelf capacity of '
+          '${oldProduct.stock.capacity} for "${oldProduct.name}"');
+    }
     Restock restock = Restock(day, quantity);
 
-    int newQuantity = oldProduct.stock.quantity + quantity;
     Product newProduct = oldProduct
         .withStock(oldProduct.stock.withQuantity(newQuantity))
         .withRestock(restock);
@@ -86,6 +95,7 @@ class InventoryService {
     _products[index] = newProduct;
     return newProduct;
   }
+
   Product deleteProduct({required String productId}) {
     int index = indexOf(productId);
     return _products.removeAt(index);

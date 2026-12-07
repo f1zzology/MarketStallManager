@@ -10,50 +10,50 @@ void main() {
   final DateTime tomorrow = DateTime(2026, 11, 17, 10, 30);
 
   print('=== 1. Adding Products ===');
-  inventory.addProduct(
-    id: 'P1',
+  final Product coke = inventory.addProduct(
     name: 'Coca-Cola Can',
     price: 1.50,
-    lowStockThreshold: 5,
+    shelfCapacity: 40,
   );
-  inventory.addProduct(
-    id: 'P2',
+  final Product chips = inventory.addProduct(
     name: 'Lays Chips',
     price: 2.00,
-    lowStockThreshold: 3,
+    shelfCapacity: 20,
   );
-  inventory.addProduct(
-    id: 'P3',
+  final Product water = inventory.addProduct(
     name: 'Water Bottle',
     price: 1.00,
-    lowStockThreshold: 5,
+    shelfCapacity: 10,
   );
   for (final Product p in inventory.products) {
     print('Added: ${p.id} - ${p.name} (\$${p.price.toStringAsFixed(2)})');
   }
 
   print('\n=== 2. Restocking ===');
-  inventory.restock(productId: 'P1', quantity: 10, day: today);
-  inventory.restock(productId: 'P2', quantity: 5, day: today);
-  inventory.restock(productId: 'P3', quantity: 4, day: today);
+  inventory.restock(productId: coke.id, quantity: 10, day: today);
+  inventory.restock(productId: chips.id, quantity: 5, day: today);
+  inventory.restock(productId: water.id, quantity: 4, day: today);
   for (final Product p in inventory.products) {
     print('${p.name}: ${p.stock.quantity} in stock '
         '(${p.restocks.length} restock(s))');
   }
 
   print('\n=== 3. Making Sales ===');
-  final Sale s1 = sales.sell(productId: 'P1', quantity: 6, day: today);
-  print('Sold ${s1.quantity}x P1 @ \$${s1.unitPrice.toStringAsFixed(2)} '
+  final Sale s1 = sales.sell(productId: coke.id, quantity: 6, day: today);
+  print(
+      'Sold ${s1.quantity}x ${coke.id} @ \$${s1.unitPrice.toStringAsFixed(2)} '
       '= \$${s1.total.toStringAsFixed(2)}');
 
-  final Sale s2 = sales.sell(productId: 'P2', quantity: 2, day: today);
-  print('Sold ${s2.quantity}x P2 @ \$${s2.unitPrice.toStringAsFixed(2)} '
+  final Sale s2 = sales.sell(productId: chips.id, quantity: 2, day: today);
+  print(
+      'Sold ${s2.quantity}x ${chips.id} @ \$${s2.unitPrice.toStringAsFixed(2)} '
       '= \$${s2.total.toStringAsFixed(2)}');
 
   print('\n=== 4. Changing Price & Selling Again ===');
-  inventory.changePrice(productId: 'P1', newPrice: 2.00);
-  final Sale s3 = sales.sell(productId: 'P1', quantity: 1, day: tomorrow);
-  print('Sold ${s3.quantity}x P1 @ \$${s3.unitPrice.toStringAsFixed(2)} '
+  inventory.changePrice(productId: coke.id, newPrice: 2.00);
+  final Sale s3 = sales.sell(productId: coke.id, quantity: 1, day: tomorrow);
+  print(
+      'Sold ${s3.quantity}x ${coke.id} @ \$${s3.unitPrice.toStringAsFixed(2)} '
       '= \$${s3.total.toStringAsFixed(2)}');
 
   print('\n=== 5. Day Totals ===');
@@ -63,26 +63,27 @@ void main() {
   print('\n=== 6. Low Stock Products ===');
   for (final Product p in inventory.lowStockProducts()) {
     print('LOW STOCK: ${p.name} '
-        '(${p.stock.quantity}/${p.stock.lowStockThreshold})');
+        '(${p.stock.quantity}/${p.stock.capacity}; '
+        'threshold ${p.stock.lowStockThreshold} '
+        'at ${p.stock.lowStockPercentage}%)');
   }
 
   print('\n=== 7. Deleting a Product ===');
-  inventory.deleteProduct(productId: 'P3');
-  print(
-      'Deleted P3. Remaining: ${inventory.products.map((p) => p.id).join(', ')}');
+  inventory.deleteProduct(productId: water.id);
+  print('Deleted ${water.id}. Remaining: '
+      '${inventory.products.map((p) => p.id).join(', ')}');
 
   print('\n=== 8. Error Handling Checks ===');
   try {
-    sales.sell(productId: 'P1', quantity: 99, day: today);
+    sales.sell(productId: coke.id, quantity: 99, day: today);
   } catch (e) {
     print('Caught expected error: $e');
   }
   try {
     inventory.addProduct(
-      id: 'P4',
       name: 'coca-cola can',
       price: 1.50,
-      lowStockThreshold: 5,
+      shelfCapacity: 40,
     );
   } catch (e) {
     print('Caught expected error: $e');

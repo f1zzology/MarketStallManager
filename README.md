@@ -18,7 +18,7 @@ MarketStallManager/
 │   │   ├── product.dart             # Product entity (id, name, price, stock, restocks)
 │   │   ├── restock.dart             # Restock delivery record (day, quantity)
 │   │   ├── sale.dart                # Sale record (day, productId, quantity, unitPrice)
-│   │   └── stock_item.dart          # Stock quantity and low-stock threshold
+│   │   └── stock_item.dart          # Stock quantity, capacity, and low-stock threshold
 │   └── service/
 │       ├── inventory_service.dart   # Product CRUD, restocking, stock deduction, low-stock queries
 │       └── sales_service.dart       # Recording sales and computing daily totals
@@ -64,9 +64,14 @@ import 'package:market_stall_manager/service/sales_service.dart';
 final inventory = InventoryService();
 final sales = SalesService(inventory);
 
-inventory.addProduct(id: 'P1', name: 'Coca-Cola Can', price: 1.50, lowStockThreshold: 5);
-inventory.restock(productId: 'P1', quantity: 10, day: DateTime(2026, 11, 16));
+final product = inventory.addProduct(name: 'Coca-Cola Can', price: 1.50, shelfCapacity: 40);
+inventory.restock(productId: product.id, quantity: 10, day: DateTime(2026, 11, 16));
 
-final sale = sales.sell(productId: 'P1', quantity: 3, day: DateTime(2026, 11, 16));
+final sale = sales.sell(productId: product.id, quantity: 3, day: DateTime(2026, 11, 16));
 print(sales.dayTotal(DateTime(2026, 11, 16))); // 4.50
 ```
+
+New products start with zero stock. Their low-stock threshold is calculated as
+30% of shelf capacity by default, rounded up to the next whole item. Pass
+`lowStockPercentage` to `addProduct` to use a different percentage. Restocking
+cannot increase stock beyond the shelf capacity.

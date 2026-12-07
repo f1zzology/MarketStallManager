@@ -7,22 +7,25 @@ void main() {
   final day = DateTime(2026, 11, 9, 9);
   final nextDay = DateTime(2026, 11, 10, 9);
 
+  String idAt(SalesService sales, int index) =>
+      sales.inventory.products[index].id;
+
   SalesService stall({int stock = 10}) {
     InventoryService inventory = InventoryService();
     inventory.addProduct(
-      id: 'P1',
       name: 'Coca-Cola Can',
       price: 1.50,
-      lowStockThreshold: 5,
+      shelfCapacity: 40,
     );
     inventory.addProduct(
-      id: 'P2',
       name: 'Lays Chips',
       price: 2.00,
-      lowStockThreshold: 5,
+      shelfCapacity: 40,
     );
-    inventory.restock(productId: 'P1', quantity: stock, day: day);
-    inventory.restock(productId: 'P2', quantity: stock, day: day);
+    inventory.restock(
+        productId: inventory.products[0].id, quantity: stock, day: day);
+    inventory.restock(
+        productId: inventory.products[1].id, quantity: stock, day: day);
     return SalesService(inventory);
   }
 
@@ -30,56 +33,56 @@ void main() {
     test('reduces stock and records the price at sale time', () {
       SalesService sales = stall();
 
-      Sale sale = sales.sell(productId: 'P1', quantity: 3, day: day);
+      Sale sale = sales.sell(productId: idAt(sales, 0), quantity: 3, day: day);
 
       expect(sale.quantity, 3);
       expect(sale.unitPrice, 1.50);
       expect(sale.total, 4.50);
       expect(sales.sales.length, 1);
-      expect(sales.inventory.findById('P1')!.stock.quantity, 7);
+      expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 7);
       expect(sales.dayTotal(day), 4.50);
     });
 
     test('can sell exactly the remaining stock', () {
       SalesService sales = stall(stock: 2);
 
-      Sale sale = sales.sell(productId: 'P1', quantity: 2, day: day);
+      Sale sale = sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
 
       expect(sale.quantity, 2);
-      expect(sales.inventory.findById('P1')!.stock.quantity, 0);
+      expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 0);
     });
 
     test('rejects selling more than the stock on hand', () {
       SalesService sales = stall(stock: 2);
 
       expect(
-        () => sales.sell(productId: 'P1', quantity: 3, day: day),
+        () => sales.sell(productId: idAt(sales, 0), quantity: 3, day: day),
         throwsException,
       );
-      expect(sales.inventory.findById('P1')!.stock.quantity, 2);
+      expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 2);
       expect(sales.sales.length, 0);
       expect(sales.dayTotal(day), 0);
     });
 
     test('rejects a product with no stock left', () {
       SalesService sales = stall(stock: 1);
-      sales.sell(productId: 'P1', quantity: 1, day: day);
+      sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
 
       expect(
-        () => sales.sell(productId: 'P1', quantity: 1, day: day),
+        () => sales.sell(productId: idAt(sales, 0), quantity: 1, day: day),
         throwsException,
       );
-      expect(sales.inventory.findById('P1')!.stock.quantity, 0);
+      expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 0);
     });
 
     test('rejects a zero quantity', () {
       SalesService sales = stall();
 
       expect(
-        () => sales.sell(productId: 'P1', quantity: 0, day: day),
+        () => sales.sell(productId: idAt(sales, 0), quantity: 0, day: day),
         throwsException,
       );
-      expect(sales.inventory.findById('P1')!.stock.quantity, 10);
+      expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 10);
       expect(sales.sales.length, 0);
     });
 
@@ -87,10 +90,10 @@ void main() {
       SalesService sales = stall();
 
       expect(
-        () => sales.sell(productId: 'P1', quantity: -1, day: day),
+        () => sales.sell(productId: idAt(sales, 0), quantity: -1, day: day),
         throwsException,
       );
-      expect(sales.inventory.findById('P1')!.stock.quantity, 10);
+      expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 10);
       expect(sales.sales.length, 0);
     });
 
@@ -106,11 +109,11 @@ void main() {
 
     test('a failed sale does not change the day total', () {
       SalesService sales = stall(stock: 5);
-      sales.sell(productId: 'P1', quantity: 2, day: day);
+      sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
       double before = sales.dayTotal(day);
 
       expect(
-        () => sales.sell(productId: 'P1', quantity: 99, day: day),
+        () => sales.sell(productId: idAt(sales, 0), quantity: 99, day: day),
         throwsException,
       );
 
@@ -122,8 +125,8 @@ void main() {
   group('dayTotal', () {
     test('only counts sales from that day', () {
       SalesService sales = stall();
-      sales.sell(productId: 'P1', quantity: 1, day: day);
-      sales.sell(productId: 'P2', quantity: 2, day: nextDay);
+      sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
+      sales.sell(productId: idAt(sales, 1), quantity: 2, day: nextDay);
 
       expect(sales.dayTotal(day), 1.50);
       expect(sales.dayTotal(nextDay), 4.00);
@@ -131,17 +134,20 @@ void main() {
 
     test('sums sales of different products on the same day', () {
       SalesService sales = stall();
-      sales.sell(productId: 'P1', quantity: 2, day: day);
-      sales.sell(productId: 'P2', quantity: 1, day: day);
+      sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
+      sales.sell(productId: idAt(sales, 1), quantity: 1, day: day);
 
       expect(sales.dayTotal(day), 5.00);
     });
 
     test('counts sales at any time of the same day together', () {
       SalesService sales = stall();
-      sales.sell(productId: 'P1', quantity: 1, day: DateTime(2026, 11, 9, 7));
       sales.sell(
-        productId: 'P1',
+          productId: idAt(sales, 0),
+          quantity: 1,
+          day: DateTime(2026, 11, 9, 7));
+      sales.sell(
+        productId: idAt(sales, 0),
         quantity: 1,
         day: DateTime(2026, 11, 9, 18, 45),
       );
@@ -152,9 +158,10 @@ void main() {
     test('uses the price charged at each sale, not the current price', () {
       SalesService sales = stall();
 
-      Sale first = sales.sell(productId: 'P1', quantity: 1, day: day);
-      sales.inventory.changePrice(productId: 'P1', newPrice: 2.00);
-      Sale second = sales.sell(productId: 'P1', quantity: 1, day: day);
+      Sale first = sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
+      sales.inventory.changePrice(productId: idAt(sales, 0), newPrice: 2.00);
+      Sale second =
+          sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
 
       expect(first.unitPrice, 1.50);
       expect(second.unitPrice, 2.00);

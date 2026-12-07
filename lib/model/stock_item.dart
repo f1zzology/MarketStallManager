@@ -1,15 +1,27 @@
 class StockItem {
+  final int _capacity;
   final int _quantity;
-  final int _lowStockThreshold;
+  final int _lowStockPercentage;
 
-  StockItem(this._lowStockThreshold, [this._quantity = 0]);
+  StockItem(
+    this._capacity, {
+    int quantity = 0,
+    int lowStockPercentage = 30,
+  })  : _quantity = quantity,
+        _lowStockPercentage = lowStockPercentage;
 
+  int get capacity => _capacity;
   int get quantity => _quantity;
-  int get lowStockThreshold => _lowStockThreshold;
+  int get lowStockPercentage => _lowStockPercentage;
+  int get lowStockThreshold => (_capacity * _lowStockPercentage / 100).ceil();
 
-  bool get isLowStock => _quantity <= _lowStockThreshold;
+  bool get isLowStock => _quantity <= lowStockThreshold;
 
   StockItem withQuantity(int newQuantity) {
-    return StockItem(_lowStockThreshold, newQuantity);
+    return StockItem(
+      _capacity,
+      quantity: newQuantity,
+      lowStockPercentage: _lowStockPercentage,
+    );
   }
 }

@@ -26,7 +26,7 @@ The code is split into two folders, and the difference matters:
 
 | Folder | Classes | Job | Analogy |
 |--------|---------|-----|---------|
-| `lib/model/` | `Product`, `StockItem`, `Restock`, `Sale` | **Hold data.** They store facts and answer simple questions about themselves. They never decide anything and never touch other objects. | A paper form that has already been filled in. |
+| `lib/model/` | `Product`, `StockItem`, `Restock`, `SaleRecord` | **Hold data.** They store facts and answer simple questions about themselves. They never decide anything and never touch other objects. | A paper form that has already been filled in. |
 | `lib/service/` | `InventoryService`, `SalesService` | **Enforce the rules.** They keep the list of products and sales, check the input, and decide whether an action is allowed. | The stall owner reading and stamping the forms. |
 
 Rule of thumb: a **model** can only answer "what am I?", a **service** decides "are you allowed
@@ -114,7 +114,7 @@ which is the question the owner actually asks.
 
 ---
 
-## 6. `Sale` — one sale, written down
+## 6. `SaleRecord` — one sale, written down
 
 > "On 16 November, 3 cans were sold at $1.50 each."
 
@@ -147,7 +147,7 @@ which is the question the owner actually asks.
 | `changePrice()` | Rejects a non-positive price. Returns a new product; old sales keep their old price. |
 | `restock()` | Rejects zero/negative quantities and any delivery that would push stock **above shelf capacity**. |
 | `takeFromStock()` | Rejects selling more than is on hand (no negative stock). |
-| `deleteProduct()` | Removes the product and returns it. Sales are **not** touched. |
+| `deleteProduct()` | Removes the product and returns it. SaleRecords are **not** touched. |
 | `lowStockProducts()` | The shopping list: every product where `isLowStock` is true. |
 | `findById()` / `findByName()` / `indexOf()` | Lookups. `indexOf` throws when the id does not exist, so every caller gets the same error message. |
 
@@ -161,7 +161,7 @@ full list.
 
 > "Ring up a sale, and tell me what today made."
 
-**Holds:** `List<Sale> sales`, and a reference to the `InventoryService`.
+**Holds:** `List<SaleRecord> sales`, and a reference to the `InventoryService`.
 
 **What it does:**
 
@@ -201,13 +201,13 @@ Follow a single Coca-Cola can through the whole system.
 4. sales.sell(productId: "a3f…", quantity: 3, day: 2026-11-16)
        -> SalesService reads price = 1.50  (a snapshot)
        -> InventoryService.takeFromStock(3)  -> quantity 7
-       -> Sale(2026-11-16, "a3f…", 3, 1.50)
+       -> SaleRecord(2026-11-16, "a3f…", 3, 1.50)
 
 5. sales.dayTotal(2026-11-16)
        -> 3 * 1.50 = 4.50
 
 6. changePrice(newPrice: 1.75)
-       -> a new Product with price 1.75; the Sale from step 4 still says 1.50
+       -> a new Product with price 1.75; the SaleRecord from step 4 still says 1.50
        -> dayTotal for 16 Nov is still 4.50
 ```
 
@@ -234,8 +234,8 @@ classDiagram
 
     class SalesService {
         -InventoryService inventory
-        -List~Sale~ sales
-        +sell(productId, quantity, day) Sale
+        -List~SaleRecord~ sales
+        +sell(productId, quantity, day) SaleRecord
         +dayTotal(day) double
         +isSameDay(a, b) bool
     }
@@ -265,7 +265,7 @@ classDiagram
         +int quantity
     }
 
-    class Sale {
+    class SaleRecord {
         +DateTime day
         +String productId
         +int quantity
@@ -274,7 +274,7 @@ classDiagram
     }
 
     InventoryService "1" o-- "0..*" Product : keeps
-    SalesService "1" o-- "0..*" Sale : keeps
+    SalesService "1" o-- "0..*" SaleRecord : keeps
     SalesService --> InventoryService : uses to deduct stock
     Product *-- "1" StockItem : owns
     Product *-- "0..*" Restock : history of
@@ -297,8 +297,8 @@ window. So `product.price` works, `product.price = 2` does not compile. Prices c
 Because changing shared objects is how one screen quietly breaks another. Copy-on-write costs
 one extra line per change and removes a whole class of bugs.
 
-**Why does `Product` hold `Restock`s but `Sale`s live in the till?**
-Restocks belong to one product and are never shared. Sales are queried across *all* products
+**Why does `Product` hold `Restock`s but `SaleRecord`s live in the till?**
+Restocks belong to one product and are never shared. SaleRecords are queried across *all* products
 ("what did the stall make today?"), so they live in one list in `SalesService`.
 
 **What stops stock going negative or above the shelf?**
@@ -318,6 +318,6 @@ Milestone 4 and does not change any class on this page.
 | `Product` | `lib/model/product.dart` |
 | `StockItem` | `lib/model/stock_item.dart` |
 | `Restock` | `lib/model/restock.dart` |
-| `Sale` | `lib/model/sale.dart` |
+| `SaleRecord` | `lib/model/sale_record.dart` |
 | `InventoryService` | `lib/service/inventory_service.dart` |
 | `SalesService` | `lib/service/sales_service.dart` |

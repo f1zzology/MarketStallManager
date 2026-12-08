@@ -17,7 +17,7 @@ MarketStallManager/
 │   ├── model/
 │   │   ├── product.dart             # Product entity (id, name, price, stock, restocks)
 │   │   ├── restock.dart             # Restock delivery record (day, quantity)
-│   │   ├── sale.dart                # Sale record (day, productId, quantity, unitPrice)
+│   │   ├── sale_record.dart         # SaleRecord (day, productId, quantity, unitPrice)
 │   │   └── stock_item.dart          # Stock quantity, capacity, and low-stock threshold
 │   └── service/
 │       ├── inventory_service.dart   # Product CRUD, restocking, stock deduction, low-stock queries

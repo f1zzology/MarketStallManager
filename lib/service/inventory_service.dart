@@ -2,7 +2,7 @@ import 'package:uuid/uuid.dart';
 
 import '../model/product.dart';
 import '../model/restock.dart';
-import '../model/stockItem.dart';
+import '../model/stock_item.dart';
 
 class InventoryService {
   final List<Product> _products = [];

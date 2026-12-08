@@ -1,5 +1,5 @@
 import 'restock.dart';
-import 'stockItem.dart';
+import 'stock_item.dart';
 
 class Product {
   final String _id;
@@ -8,14 +8,14 @@ class Product {
   final StockItem _stock;
   final List<Restock> _restocks;
 
-  Product(this._id, this._name, this._price, this._stock, [this._restocks = const []]);
+  Product(this._id, this._name, this._price, this._stock,
+      [this._restocks = const []]);
 
   String get id => _id;
   String get name => _name;
   double get price => _price;
   StockItem get stock => _stock;
   List<Restock> get restocks => _restocks;
-
 
   Product._copy({
     required String id,

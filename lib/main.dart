@@ -1,5 +1,5 @@
 import 'package:market_stall_manager/model/product.dart';
-import 'package:market_stall_manager/model/saleRecord.dart';
+import 'package:market_stall_manager/model/sale_record.dart';
 import 'package:market_stall_manager/service/inventory_service.dart';
 import 'package:market_stall_manager/service/sales_service.dart';
 
@@ -39,19 +39,21 @@ void main() {
   }
 
   print('\n=== 3. Making Sales ===');
-  final Salerecord s1 = sales.sell(productId: coke.id, quantity: 6, day: today);
+  final SaleRecord s1 = sales.sell(productId: coke.id, quantity: 6, day: today);
   print(
       'Sold ${s1.quantity}x ${coke.id} @ \$${s1.unitPrice.toStringAsFixed(2)} '
       '= \$${s1.total.toStringAsFixed(2)}');
 
-  final Salerecord s2 = sales.sell(productId: chips.id, quantity: 2, day: today);
+  final SaleRecord s2 =
+      sales.sell(productId: chips.id, quantity: 2, day: today);
   print(
       'Sold ${s2.quantity}x ${chips.id} @ \$${s2.unitPrice.toStringAsFixed(2)} '
       '= \$${s2.total.toStringAsFixed(2)}');
 
   print('\n=== 4. Changing Price & Selling Again ===');
   inventory.changePrice(productId: coke.id, newPrice: 2.00);
-  final Salerecord s3 = sales.sell(productId: coke.id, quantity: 1, day: tomorrow);
+  final SaleRecord s3 =
+      sales.sell(productId: coke.id, quantity: 1, day: tomorrow);
   print(
       'Sold ${s3.quantity}x ${coke.id} @ \$${s3.unitPrice.toStringAsFixed(2)} '
       '= \$${s3.total.toStringAsFixed(2)}');

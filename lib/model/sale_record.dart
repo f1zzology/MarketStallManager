@@ -1,10 +1,10 @@
-class Salerecord {
+class SaleRecord {
   final DateTime _day;
   final String _productId;
   final int _quantity;
   final double _unitPrice;
 
-  Salerecord(this._day, this._productId, this._quantity, this._unitPrice);
+  SaleRecord(this._day, this._productId, this._quantity, this._unitPrice);
 
   DateTime get day => _day;
   String get productId => _productId;

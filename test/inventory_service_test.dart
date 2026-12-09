@@ -135,6 +135,22 @@ void main() {
       expect(inventory.products.length, 0);
     });
 
+    test('rejects a price that is not a finite number', () {
+      InventoryService inventory = InventoryService();
+
+      for (double price in [double.nan, double.infinity]) {
+        expect(
+          () => inventory.addProduct(
+            name: 'Coca-Cola Can',
+            price: price,
+            shelfCapacity: 40,
+          ),
+          throwsException,
+        );
+      }
+      expect(inventory.products.length, 0);
+    });
+
     test('rejects an empty name', () {
       InventoryService inventory = InventoryService();
 
@@ -223,6 +239,19 @@ void main() {
         throwsException,
       );
       expect(inventory.findById(productId)!.price, 0.75);
+    });
+
+    test('rejects a non-finite price and keeps the old one', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      for (double price in [double.nan, double.infinity]) {
+        expect(
+          () => inventory.changePrice(productId: productId, newPrice: price),
+          throwsException,
+        );
+        expect(inventory.findById(productId)!.price, 0.75);
+      }
     });
   });
 

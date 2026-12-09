@@ -19,7 +19,7 @@ class InventoryService {
     if (name.trim().isEmpty) {
       throw Exception('Product name must not be empty');
     }
-    if (price <= 0) {
+    if (!price.isFinite || price <= 0) {
       throw Exception('Product price must be greater than zero');
     }
     if (shelfCapacity <= 0) {
@@ -44,7 +44,7 @@ class InventoryService {
   }
 
   Product changePrice({required String productId, required double newPrice}) {
-    if (newPrice <= 0) {
+    if (!newPrice.isFinite || newPrice <= 0) {
       throw Exception('Product price must be greater than zero');
     }
     int index = indexOf(productId);

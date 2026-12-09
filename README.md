@@ -1,79 +1,102 @@
 # Market Stall Manager
 
-Offline inventory and daily-sales manager for a small market stall, written in Dart.
+A small offline tool for a market stall, written in Dart. It keeps a product
+catalogue, stock levels, delivery history and daily sales in memory. Nothing
+uses the network: the only package is `uuid`, which makes product ids locally.
 
-## Features
+The repository has three parts:
 
-- **Product & Stock Management**: Add products with unique IDs/names, update prices, delete products, restock inventory with delivery history, and detect low-stock items.
-- **Sales Tracking**: Record sales, automatically deduct stock, preserve the unit price at the time of sale, and calculate daily revenue totals.
-- **Validation**: Rejects invalid inputs (empty names/IDs, non-positive prices or quantities, duplicate products, and overselling).
+| Part                    | Where                 | State                                    |
+| ----------------------- | --------------------- | ---------------------------------------- |
+| Dart model and services | `lib/`, `test/`   | Working code, 41 tests                   |
+| UI specification        | `docs/milestone-3/` | Markdown and SVG only — no Flutter code |
+| Clickable demo          | `demo/index.html`   | Standalone HTML, opens without a server  |
 
-## Project Structure
+## Quick start
+
+Requires Dart `>=3.0.0 <4.0.0` (tested with Dart 3.13.2).
+
+```bash
+dart pub get          # install the two packages
+dart run lib/main.dart # run the console demo: 8 numbered sections
+dart test             # run the 41 tests
+dart analyze          # static checks
+```
+
+## Project layout
 
 ```text
 MarketStallManager/
 ├── lib/
-│   ├── main.dart                    # Demo CLI script exercising inventory & sales flows
+│   ├── main.dart                    # Console demo of the whole flow
 │   ├── model/
-│   │   ├── product.dart             # Product entity (id, name, price, stock, restocks)
-│   │   ├── restock.dart             # Restock delivery record (day, quantity)
-│   │   ├── sale_record.dart         # SaleRecord (day, productId, quantity, unitPrice)
-│   │   └── stock_item.dart          # Stock quantity, capacity, and low-stock threshold
+│   │   ├── product.dart             # Product: id, name, price, stock, deliveries
+│   │   ├── stock_item.dart          # Capacity, quantity, derived warn line
+│   │   ├── restock.dart             # One delivery: date and quantity
+│   │   └── sale_record.dart         # One sale: date, product, quantity, price
 │   └── service/
-│       ├── inventory_service.dart   # Product CRUD, restocking, stock deduction, low-stock queries
-│       └── sales_service.dart       # Recording sales and computing daily totals
+│       ├── inventory_service.dart   # Products, restocking, stock deduction
+│       └── sales_service.dart       # Sales and daily revenue
+├── test/                             # 41 unit tests
 ├── docs/
-│   └── model.md                     # Plain-English explanation of every class
-├── test/
-│   ├── inventory_service_test.dart
-│   └── sales_service_test.dart
-├── pubspec.yaml
-└── README.md
+│   ├── model.md                      # Every class explained in plain English
+│   ├── milestone-3/                  # UI spec, wireframes and flow sheets
+│   └── MILLESTONE-*.docx / *.pdf      # Submitted milestone reports
+├── demo/index.html                   # Offline browser demo
+├── tools/                            # Scripts that generate the SVGs
+└── pubspec.yaml
 ```
 
-## Getting Started
-
-### Prerequisites
-
-- Dart SDK `>=3.0.0 <4.0.0`
-
-### Install Dependencies
-
-```bash
-dart pub get
-```
-
-### Run the Demo
-
-The demo lives in `lib/main.dart` (it imports the package, so it must stay under `lib/`):
-
-```bash
-dart run lib/main.dart
-```
-
-### Run Tests
-
-```bash
-dart test
-```
-
-## Usage
+## Using the services
 
 ```dart
+import 'package:market_stall_manager/model/sale_record.dart';
 import 'package:market_stall_manager/service/inventory_service.dart';
 import 'package:market_stall_manager/service/sales_service.dart';
 
 final inventory = InventoryService();
 final sales = SalesService(inventory);
+final day = DateTime(2026, 11, 16);
 
-final product = inventory.addProduct(name: 'Coca-Cola Can', price: 1.50, shelfCapacity: 40);
-inventory.restock(productId: product.id, quantity: 10, day: DateTime(2026, 11, 16));
+final product = inventory.addProduct(
+  name: 'Coca-Cola Can', price: 1.50, shelfCapacity: 40,
+);
+inventory.restock(productId: product.id, quantity: 10, day: day);
 
-final sale = sales.sell(productId: product.id, quantity: 3, day: DateTime(2026, 11, 16));
-print(sales.dayTotal(DateTime(2026, 11, 16))); // 4.50
+final SaleRecord sale = sales.sell(
+  productId: product.id, quantity: 3, day: day,
+);
+print(sale.total);            // 4.50
+print(sales.dayTotal(day));   // 4.50
 ```
 
-New products start with zero stock. Their low-stock threshold is calculated as
-30% of shelf capacity by default, rounded up to the next whole item. Pass
-`lowStockPercentage` to `addProduct` to use a different percentage. Restocking
-cannot increase stock beyond the shelf capacity.
+`addProduct` makes the id itself, so the caller never supplies one. New products
+start with zero stock.
+
+## Business rules
+
+- Names are trimmed, have runs of spaces collapsed, and are compared without
+  regard to case. Duplicates are rejected.
+- Price, capacity and quantities must be positive. Price must also be a finite
+  number — `NaN` and `Infinity` are rejected.
+- The low-stock warn line is `ceil(capacity × lowStockPercentage / 100)`,
+  default 30%. A shelf of 40 warns at 12 or fewer. It is calculated, never typed.
+- A restock cannot take stock above the shelf capacity.
+- A sale cannot take more than the stock on hand. The price and product name are
+  copied into the sale, so later changes or a deletion do not rewrite history.
+- Deleting a product leaves its past sales, and their revenue, in the till.
+- `dayTotal` counts sales on the same calendar day, whatever the time of day.
+
+## Documents and diagrams
+
+`docs/model.md` explains each class, with a class diagram and a worked example.
+
+`docs/milestone-3/README.md` is the index for the UI specification: three user
+flows, nine screen wireframes, three annotated flow sheets, a widget tree per
+screen and a list of shared widgets. The SVGs are generated, not hand-drawn.
+Node.js is only needed if you change a screen and want the diagrams regenerated:
+
+```bash
+node tools/wireframes.js       # docs/milestone-3/wireframes/*.svg
+node tools/flow-diagrams.js    # docs/milestone-3/flows/*.svg
+```

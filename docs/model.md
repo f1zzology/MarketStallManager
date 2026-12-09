@@ -118,15 +118,17 @@ which is the question the owner actually asks.
 
 > "On 16 November, 3 cans were sold at $1.50 each."
 
-**Holds:** `day`, `productId`, `quantity`, `unitPrice`.
+**Holds:** `day`, `productId`, `productName`, `quantity`, `unitPrice`.
 
 `total` is a shortcut: `quantity × unitPrice`.
 
 **Two details that look odd but are on purpose:**
 
-1. **It stores `productId`, not a `Product`.** If it held the product itself, deleting a product
-   would delete its sales history too — and the day's revenue would silently drop. An id is
-   just a label, so the sale survives.
+1. **It stores `productId` and `productName`, not a `Product`.** If it held the product itself,
+   deleting a product would delete its sales history too — and the day's revenue would silently drop.
+   An id is just a label, so the sale survives. The name is copied at sale time for the same reason
+   the price is: after a delete, the id no longer resolves to anything, and the receipt still has to
+   say what was sold.
 2. **It stores `unitPrice` at the moment of sale.** If the owner raises the price tomorrow,
    yesterday's revenue must not change. This is why `SalesService.sell()` copies
    `product.price` *before* deducting stock.
@@ -199,9 +201,9 @@ Follow a single Coca-Cola can through the whole system.
        -> the Coca-Cola can appears on the shopping list, even though stock went UP
 
 4. sales.sell(productId: "a3f…", quantity: 3, day: 2026-11-16)
-       -> SalesService reads price = 1.50  (a snapshot)
+       -> SalesService reads price = 1.50 and name = "Coca-Cola Can"  (snapshots)
        -> InventoryService.takeFromStock(3)  -> quantity 7
-       -> SaleRecord(2026-11-16, "a3f…", 3, 1.50)
+       -> SaleRecord(2026-11-16, "a3f…", "Coca-Cola Can", 3, 1.50)
 
 5. sales.dayTotal(2026-11-16)
        -> 3 * 1.50 = 4.50
@@ -268,6 +270,7 @@ classDiagram
     class SaleRecord {
         +DateTime day
         +String productId
+        +String productName
         +int quantity
         +double unitPrice
         +double total

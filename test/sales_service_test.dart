@@ -39,8 +39,22 @@ void main() {
       expect(sale.quantity, 3);
       expect(sale.unitPrice, 1.50);
       expect(sale.total, 4.50);
+      expect(sale.productName, 'Coca-Cola Can');
       expect(sales.sales.length, 1);
       expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 7);
+      expect(sales.dayTotal(day), 4.50);
+    });
+
+    test('keeps the product name after the product is deleted', () {
+      SalesService sales = stall();
+      String id = idAt(sales, 0);
+
+      SaleRecord sale = sales.sell(productId: id, quantity: 3, day: day);
+      sales.inventory.deleteProduct(productId: id);
+
+      expect(sales.inventory.findById(id), isNull);
+      expect(sale.productName, 'Coca-Cola Can');
+      expect(sales.sales.single.productName, 'Coca-Cola Can');
       expect(sales.dayTotal(day), 4.50);
     });
 

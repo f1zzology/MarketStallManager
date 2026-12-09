@@ -23,9 +23,11 @@ class SalesService {
       throw Exception('Product with id "$productId" not found');
     }
     double priceAtSale = product.price;
+    String nameAtSale = product.name;
 
     inventory.takeFromStock(productId: productId, quantity: quantity);
-    SaleRecord sale = SaleRecord(day, productId, quantity, priceAtSale);
+    SaleRecord sale =
+        SaleRecord(day, productId, nameAtSale, quantity, priceAtSale);
     _sales.add(sale);
     return sale;
   }

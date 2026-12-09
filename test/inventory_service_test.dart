@@ -90,6 +90,26 @@ void main() {
       expect(inventory.products.length, 1);
     });
 
+    test('rejects a duplicate name with extra spaces inside', () {
+      InventoryService inventory = InventoryService();
+      inventory.addProduct(
+        name: 'Coca Cola',
+        price: 0.75,
+        shelfCapacity: 40,
+      );
+
+      expect(
+        () => inventory.addProduct(
+          name: 'Coca  Cola',
+          price: 0.75,
+          shelfCapacity: 40,
+        ),
+        throwsException,
+      );
+      expect(inventory.products.length, 1);
+      expect(inventory.products.single.name, 'Coca Cola');
+    });
+
     test('creates a different UUID for each product', () {
       InventoryService inventory = serviceWithCoke();
       String firstId = inventory.products.single.id;

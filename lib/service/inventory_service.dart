@@ -35,7 +35,7 @@ class InventoryService {
     String id = _uuid.v4();
     Product product = Product(
       id,
-      name.trim(),
+      _cleanName(name),
       price,
       StockItem(shelfCapacity, lowStockPercentage: lowStockPercentage),
     );
@@ -121,14 +121,16 @@ class InventoryService {
   }
 
   Product? findByName(String name) {
-    String wanted = name.trim().toLowerCase();
+    String wanted = _cleanName(name).toLowerCase();
     for (Product product in _products) {
-      if (product.name.toLowerCase() == wanted) {
+      if (_cleanName(product.name).toLowerCase() == wanted) {
         return product;
       }
     }
     return null;
   }
+
+  String _cleanName(String name) => name.trim().replaceAll(RegExp(r'\s+'), ' ');
 
   int indexOf(String productId) {
     for (int i = 0; i < _products.length; i++) {

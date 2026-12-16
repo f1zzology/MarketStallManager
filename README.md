@@ -59,15 +59,15 @@ final sales = SalesService(inventory);
 final day = DateTime(2026, 11, 16);
 
 final product = inventory.addProduct(
-  name: 'Coca-Cola Can', price: 1.50, shelfCapacity: 40,
+  name: 'Coca-Cola Can', priceCents: 150, shelfCapacity: 40,
 );
 inventory.restock(productId: product.id, quantity: 10, day: day);
 
 final SaleRecord sale = sales.sell(
   productId: product.id, quantity: 3, day: day,
 );
-print(sale.total);            // 4.50
-print(sales.dayTotal(day));   // 4.50
+print(sale.totalInCents);     // 450
+print(sales.dayTotal(day));   // 450
 ```
 
 `addProduct` makes the id itself, so the caller never supplies one. New products

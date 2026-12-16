@@ -150,8 +150,8 @@
 
 /* ------------------------------------------------------------------ state */
 const KEY = "market-stall-demo-v1";
-let products = [];   // {id, name, price, capacity, stock}
-let sales = [];      // {day, productId, qty, unitPrice}
+let products = [];   // {id, name, priceInCents, capacity, stock}
+let sales = [];      // {day, productId, qty, unitPriceInCents}
 let boardPeriod = "day";
 
 function save() {
@@ -197,7 +197,8 @@ function addProduct(id, name, price, capacity) {
   if (!(capacity > 0)) throw new Error("Shelf capacity must be greater than zero");
   if (findById(id.trim())) throw new Error(`Product with id "${id.trim()}" already exists`);
   if (findByName(name)) throw new Error(`A product named "${name.trim()}" already exists`);
-  const p = { id: id.trim(), name: name.trim(), price, capacity, stock: 0 };
+  const priceInCents = Math.round(price * 100);
+  const p = { id: id.trim(), name: name.trim(), price: priceInCents, capacity, stock: 0 };
   products.push(p);
   return p;
 }
@@ -215,14 +216,14 @@ function sell(id, qty, day) {
   if (qty > p.stock) {
     throw new Error(`Not enough stock for "${p.name}": ${qty} requested, ${p.stock} on hand`);
   }
-  const unitPrice = p.price;            // frozen at sale time
+  const unitPriceInCents = p.price;     // frozen in cents at sale time
   p.stock -= qty;                       // deduct first
-  sales.push({ day: day || new Date().toISOString(), productId: p.id, qty, unitPrice });
+  sales.push({ day: day || new Date().toISOString(), productId: p.id, qty, unitPrice: unitPriceInCents });
 }
 
 function changePrice(id, price) {
   if (!(price > 0)) throw new Error("Product price must be greater than zero");
-  requireProduct(id).price = price;
+  requireProduct(id).price = Math.round(price * 100);
 }
 
 function changeCapacity(id, cap) {
@@ -276,7 +277,7 @@ function topPeriod(period) {
 
 /* ------------------------------------------------------------- rendering */
 const $ = id => document.getElementById(id);
-const money = n => "$" + n.toFixed(2);
+const money = cents => "$" + (cents / 100).toFixed(2);
 
 function renderProducts() {
   const host = $("productList");

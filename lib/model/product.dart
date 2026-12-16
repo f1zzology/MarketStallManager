@@ -4,36 +4,40 @@ import 'stock_item.dart';
 class Product {
   final String _id;
   final String _name;
-  final double _price;
+  final int _priceInCents;
   final StockItem _stock;
   final List<Restock> _restocks;
 
-  Product(this._id, this._name, this._price, this._stock,
-      [this._restocks = const []]);
+  Product(this._id, this._name, num price, this._stock,
+      [this._restocks = const []])
+      : _priceInCents = centsFromMoney(price);
 
   String get id => _id;
   String get name => _name;
-  double get price => _price;
+  int get price => _priceInCents;
+  int get priceInCents => _priceInCents;
+  double get priceInDollars => _priceInCents / 100;
   StockItem get stock => _stock;
   List<Restock> get restocks => _restocks;
 
   Product._copy({
     required String id,
     required String name,
-    required double price,
+    required int priceInCents,
     required StockItem stock,
     required List<Restock> restocks,
   })  : _id = id,
         _name = name,
-        _price = price,
+        _priceInCents = priceInCents,
         _stock = stock,
         _restocks = restocks;
 
-  Product withPrice(double newPrice) {
+  Product withPrice(num newPrice) {
+    int newPriceInCents = centsFromMoney(newPrice);
     return Product._copy(
       id: _id,
       name: _name,
-      price: newPrice,
+      priceInCents: newPriceInCents,
       stock: _stock,
       restocks: _restocks,
     );
@@ -43,7 +47,7 @@ class Product {
     return Product._copy(
       id: _id,
       name: _name,
-      price: _price,
+      priceInCents: _priceInCents,
       stock: newStock,
       restocks: _restocks,
     );
@@ -55,9 +59,25 @@ class Product {
     return Product._copy(
       id: _id,
       name: _name,
-      price: _price,
+      priceInCents: _priceInCents,
       stock: _stock,
       restocks: newRestocks,
     );
   }
+}
+
+int centsFromMoney(num value) {
+  if (value is int) {
+    return value;
+  }
+  if (!value.isFinite) {
+    throw ArgumentError('Money value must be finite');
+  }
+  return (value * 100).round();
+}
+
+String formatCents(int cents) {
+  String sign = cents < 0 ? '-' : '';
+  int absoluteCents = cents.abs();
+  return '$sign${absoluteCents ~/ 100}.${(absoluteCents % 100).toString().padLeft(2, '0')}';
 }

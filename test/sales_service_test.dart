@@ -144,7 +144,7 @@ void main() {
       InventoryService inventory = InventoryService();
       inventory.addProduct(
         name: 'Item A',
-        priceCents: 110,
+        price: 1.10,
         shelfCapacity: 20,
       );
       inventory.restock(
@@ -168,7 +168,7 @@ void main() {
       InventoryService secondInventory = InventoryService();
       secondInventory.addProduct(
         name: 'Item B',
-        priceCents: 100,
+        price: 1.00,
         shelfCapacity: 20,
       );
       secondInventory.restock(
@@ -192,12 +192,12 @@ void main() {
       InventoryService inventory = InventoryService();
       Product firstProduct = inventory.addProduct(
         name: 'One Ten',
-        priceCents: 110,
+        price: 1.10,
         shelfCapacity: 20,
       );
       Product secondProduct = inventory.addProduct(
         name: 'One Dollar',
-        priceCents: 100,
+        price: 1.00,
         shelfCapacity: 20,
       );
       inventory.restock(

@@ -59,7 +59,7 @@ final sales = SalesService(inventory);
 final day = DateTime(2026, 11, 16);
 
 final product = inventory.addProduct(
-  name: 'Coca-Cola Can', priceCents: 150, shelfCapacity: 40,
+  name: 'Coca-Cola Can', price: 1.50, shelfCapacity: 40,
 );
 inventory.restock(productId: product.id, quantity: 10, day: day);
 

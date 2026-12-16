@@ -8,9 +8,8 @@ class Product {
   final StockItem _stock;
   final List<Restock> _restocks;
 
-  Product(this._id, this._name, num price, this._stock,
-      [this._restocks = const []])
-      : _priceInCents = centsFromMoney(price);
+  Product(this._id, this._name, this._priceInCents, this._stock,
+      [this._restocks = const []]);
 
   String get id => _id;
   String get name => _name;
@@ -32,8 +31,7 @@ class Product {
         _stock = stock,
         _restocks = restocks;
 
-  Product withPrice(num newPrice) {
-    int newPriceInCents = centsFromMoney(newPrice);
+  Product withPrice(int newPriceInCents) {
     return Product._copy(
       id: _id,
       name: _name,
@@ -66,14 +64,11 @@ class Product {
   }
 }
 
-int centsFromMoney(num value) {
-  if (value is int) {
-    return value;
-  }
-  if (!value.isFinite) {
+int centsFromDollars(double dollars) {
+  if (!dollars.isFinite) {
     throw ArgumentError('Money value must be finite');
   }
-  return (value * 100).round();
+  return (dollars * 100).round();
 }
 
 String formatCents(int cents) {

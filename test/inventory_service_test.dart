@@ -42,6 +42,18 @@ void main() {
       expect(product.restocks.length, 0);
     });
 
+    test('reads a whole-dollar price as dollars, not cents', () {
+      InventoryService inventory = InventoryService();
+
+      Product product = inventory.addProduct(
+        name: 'Water Bottle',
+        price: 2,
+        shelfCapacity: 10,
+      );
+
+      expect(product.price, 200);
+    });
+
     test('calculates the threshold from capacity percentage', () {
       InventoryService inventory = InventoryService();
 
@@ -228,6 +240,16 @@ void main() {
       expect(updated.id, productId);
       expect(updated.price, 100);
       expect(inventory.findById(productId)!.price, 100);
+    });
+
+    test('reads a whole-dollar price as dollars, not cents', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      Product updated =
+          inventory.changePrice(productId: productId, newPrice: 3);
+
+      expect(updated.price, 300);
     });
 
     test('rejects an unknown product', () {

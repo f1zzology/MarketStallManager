@@ -1,5 +1,3 @@
-import 'product.dart';
-
 class SaleRecord {
   final DateTime _day;
   final String _productId;
@@ -12,8 +10,8 @@ class SaleRecord {
     this._productId,
     this._productName,
     this._quantity,
-    num unitPrice,
-  ) : _unitPriceInCents = centsFromMoney(unitPrice);
+    this._unitPriceInCents,
+  );
 
   DateTime get day => _day;
   String get productId => _productId;

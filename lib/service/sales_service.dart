@@ -22,7 +22,7 @@ class SalesService {
     if (product == null) {
       throw Exception('Product with id "$productId" not found');
     }
-    double priceAtSale = product.price;
+    int priceAtSale = product.priceInCents;
     String nameAtSale = product.name;
 
     inventory.takeFromStock(productId: productId, quantity: quantity);
@@ -32,8 +32,8 @@ class SalesService {
     return sale;
   }
 
-  double dayTotal(DateTime day) {
-    double total = 0;
+  int dayTotal(DateTime day) {
+    int total = 0;
     for (SaleRecord sale in _sales) {
       if (isSameDay(sale.day, day)) {
         total += sale.total;
@@ -41,6 +41,45 @@ class SalesService {
     }
     return total;
   }
+
+  int get totalRevenueInCents {
+    int total = 0;
+    for (SaleRecord sale in _sales) {
+      total += sale.totalInCents;
+    }
+    return total;
+  }
+
+  double get totalRevenueInDollars => totalRevenueInCents / 100;
+
+  Map<DateTime, int> revenueByDay() {
+    Map<DateTime, int> totals = {};
+    for (SaleRecord sale in _sales) {
+      DateTime day = DateTime(sale.day.year, sale.day.month, sale.day.day);
+      totals[day] = (totals[day] ?? 0) + sale.totalInCents;
+    }
+    return totals;
+  }
+
+  DateTime? bestDay() {
+    DateTime? best;
+    int bestTotal = -1;
+    for (MapEntry<DateTime, int> entry in revenueByDay().entries) {
+      if (entry.value > bestTotal) {
+        best = entry.key;
+        bestTotal = entry.value;
+      }
+    }
+    return best;
+  }
+
+  int bestDayTotal() => bestDay() == null ? 0 : dayTotal(bestDay()!);
+
+  DateTime? bestSalesDay() => bestDay();
+
+  int bestSalesDayTotalCents() => bestDayTotal();
+
+  String formatDayTotal(DateTime day) => formatCents(dayTotal(day));
 
   bool isSameDay(DateTime a, DateTime b) {
     if (a.year == b.year && a.month == b.month && a.day == b.day) {

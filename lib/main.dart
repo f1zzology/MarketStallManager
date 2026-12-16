@@ -26,7 +26,7 @@ void main() {
     shelfCapacity: 10,
   );
   for (final Product p in inventory.products) {
-    print('Added: ${p.id} - ${p.name} (\$${p.price.toStringAsFixed(2)})');
+    print('Added: ${p.id} - ${p.name} (\$${formatCents(p.priceInCents)})');
   }
 
   print('\n=== 2. Restocking ===');
@@ -41,26 +41,26 @@ void main() {
   print('\n=== 3. Making Sales ===');
   final SaleRecord s1 = sales.sell(productId: coke.id, quantity: 6, day: today);
   print(
-      'Sold ${s1.quantity}x ${coke.id} @ \$${s1.unitPrice.toStringAsFixed(2)} '
-      '= \$${s1.total.toStringAsFixed(2)}');
+      'Sold ${s1.quantity}x ${coke.id} @ \$${formatCents(s1.unitPriceInCents)} '
+      '= \$${formatCents(s1.totalInCents)}');
 
   final SaleRecord s2 =
       sales.sell(productId: chips.id, quantity: 2, day: today);
   print(
-      'Sold ${s2.quantity}x ${chips.id} @ \$${s2.unitPrice.toStringAsFixed(2)} '
-      '= \$${s2.total.toStringAsFixed(2)}');
+      'Sold ${s2.quantity}x ${chips.id} @ \$${formatCents(s2.unitPriceInCents)} '
+      '= \$${formatCents(s2.totalInCents)}');
 
   print('\n=== 4. Changing Price & Selling Again ===');
   inventory.changePrice(productId: coke.id, newPrice: 2.00);
   final SaleRecord s3 =
       sales.sell(productId: coke.id, quantity: 1, day: tomorrow);
   print(
-      'Sold ${s3.quantity}x ${coke.id} @ \$${s3.unitPrice.toStringAsFixed(2)} '
-      '= \$${s3.total.toStringAsFixed(2)}');
+      'Sold ${s3.quantity}x ${coke.id} @ \$${formatCents(s3.unitPriceInCents)} '
+      '= \$${formatCents(s3.totalInCents)}');
 
   print('\n=== 5. Day Totals ===');
-  print('Today total: \$${sales.dayTotal(today).toStringAsFixed(2)}');
-  print('Tomorrow total: \$${sales.dayTotal(tomorrow).toStringAsFixed(2)}');
+  print('Today total: \$${formatCents(sales.dayTotal(today))}');
+  print('Tomorrow total: \$${formatCents(sales.dayTotal(tomorrow))}');
 
   print('\n=== 6. Low Stock Products ===');
   for (final Product p in inventory.lowStockProducts()) {

@@ -12,14 +12,28 @@ class InventoryService {
 
   Product addProduct({
     required String name,
-    required double price,
+    num? price,
+    int? priceCents,
     required int shelfCapacity,
     int lowStockPercentage = 30,
   }) {
     if (name.trim().isEmpty) {
       throw Exception('Product name must not be empty');
     }
-    if (!price.isFinite || price <= 0) {
+    if ((price == null && priceCents == null) ||
+        (price != null && priceCents != null)) {
+      throw Exception('Provide exactly one of price or priceCents');
+    }
+    num moneyValue = priceCents ?? price!;
+    int cents;
+    try {
+      cents = moneyValue is int
+          ? (priceCents != null ? moneyValue : centsFromMoney(moneyValue))
+          : centsFromMoney(moneyValue);
+    } catch (_) {
+      throw Exception('Product price must be greater than zero');
+    }
+    if (cents <= 0) {
       throw Exception('Product price must be greater than zero');
     }
     if (shelfCapacity <= 0) {
@@ -36,20 +50,37 @@ class InventoryService {
     Product product = Product(
       id,
       _cleanName(name),
-      price,
+      cents,
       StockItem(shelfCapacity, lowStockPercentage: lowStockPercentage),
     );
     _products.add(product);
     return product;
   }
 
-  Product changePrice({required String productId, required double newPrice}) {
-    if (!newPrice.isFinite || newPrice <= 0) {
+  Product changePrice({
+    required String productId,
+    num? newPrice,
+    int? newPriceCents,
+  }) {
+    if ((newPrice == null && newPriceCents == null) ||
+        (newPrice != null && newPriceCents != null)) {
+      throw Exception('Provide exactly one of newPrice or newPriceCents');
+    }
+    num moneyValue = newPriceCents ?? newPrice!;
+    int cents;
+    try {
+      cents = moneyValue is int
+          ? (newPriceCents != null ? moneyValue : centsFromMoney(moneyValue))
+          : centsFromMoney(moneyValue);
+    } catch (_) {
+      throw Exception('Product price must be greater than zero');
+    }
+    if (cents <= 0) {
       throw Exception('Product price must be greater than zero');
     }
     int index = indexOf(productId);
     Product oldProduct = _products[index];
-    Product newProduct = oldProduct.withPrice(newPrice);
+    Product newProduct = oldProduct.withPrice(cents);
     _products[index] = newProduct;
     return newProduct;
   }

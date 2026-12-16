@@ -1,4 +1,5 @@
 import 'package:market_stall_manager/model/sale_record.dart';
+import 'package:market_stall_manager/model/product.dart';
 import 'package:market_stall_manager/service/inventory_service.dart';
 import 'package:market_stall_manager/service/sales_service.dart';
 import 'package:test/test.dart';
@@ -37,12 +38,12 @@ void main() {
           sales.sell(productId: idAt(sales, 0), quantity: 3, day: day);
 
       expect(sale.quantity, 3);
-      expect(sale.unitPrice, 1.50);
-      expect(sale.total, 4.50);
+      expect(sale.unitPrice, 150);
+      expect(sale.total, 450);
       expect(sale.productName, 'Coca-Cola Can');
       expect(sales.sales.length, 1);
       expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 7);
-      expect(sales.dayTotal(day), 4.50);
+      expect(sales.dayTotal(day), 450);
     });
 
     test('keeps the product name after the product is deleted', () {
@@ -55,7 +56,7 @@ void main() {
       expect(sales.inventory.findById(id), isNull);
       expect(sale.productName, 'Coca-Cola Can');
       expect(sales.sales.single.productName, 'Coca-Cola Can');
-      expect(sales.dayTotal(day), 4.50);
+      expect(sales.dayTotal(day), 450);
     });
 
     test('can sell exactly the remaining stock', () {
@@ -126,7 +127,7 @@ void main() {
     test('a failed sale does not change the day total', () {
       SalesService sales = stall(stock: 5);
       sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
-      double before = sales.dayTotal(day);
+      int before = sales.dayTotal(day);
 
       expect(
         () => sales.sell(productId: idAt(sales, 0), quantity: 99, day: day),
@@ -139,13 +140,97 @@ void main() {
   });
 
   group('dayTotal', () {
+    test('uses exact integer cents for fractional-dollar sales', () {
+      InventoryService inventory = InventoryService();
+      inventory.addProduct(
+        name: 'Item A',
+        priceCents: 110,
+        shelfCapacity: 20,
+      );
+      inventory.restock(
+        productId: inventory.products.single.id,
+        quantity: 10,
+        day: day,
+      );
+      SalesService sales = SalesService(inventory);
+
+      for (int i = 0; i < 10; i++) {
+        sales.sell(
+          productId: inventory.products.single.id,
+          quantity: 1,
+          day: day,
+        );
+      }
+
+      expect(sales.dayTotal(day), 1100);
+      expect(sales.formatDayTotal(day), '11.00');
+
+      InventoryService secondInventory = InventoryService();
+      secondInventory.addProduct(
+        name: 'Item B',
+        priceCents: 100,
+        shelfCapacity: 20,
+      );
+      secondInventory.restock(
+        productId: secondInventory.products.single.id,
+        quantity: 11,
+        day: nextDay,
+      );
+      SalesService secondSales = SalesService(secondInventory);
+      for (int i = 0; i < 11; i++) {
+        secondSales.sell(
+          productId: secondInventory.products.single.id,
+          quantity: 1,
+          day: nextDay,
+        );
+      }
+
+      expect(secondSales.dayTotal(nextDay), 1100);
+    });
+
+    test('identifies equal-revenue days as the same best total', () {
+      InventoryService inventory = InventoryService();
+      Product firstProduct = inventory.addProduct(
+        name: 'One Ten',
+        priceCents: 110,
+        shelfCapacity: 20,
+      );
+      Product secondProduct = inventory.addProduct(
+        name: 'One Dollar',
+        priceCents: 100,
+        shelfCapacity: 20,
+      );
+      inventory.restock(
+        productId: firstProduct.id,
+        quantity: 10,
+        day: day,
+      );
+      inventory.restock(
+        productId: secondProduct.id,
+        quantity: 11,
+        day: nextDay,
+      );
+      SalesService sales = SalesService(inventory);
+
+      for (int i = 0; i < 10; i++) {
+        sales.sell(productId: firstProduct.id, quantity: 1, day: day);
+      }
+      for (int i = 0; i < 11; i++) {
+        sales.sell(productId: secondProduct.id, quantity: 1, day: nextDay);
+      }
+
+      expect(sales.dayTotal(day), sales.dayTotal(nextDay));
+      expect(sales.dayTotal(day), 1100);
+      expect(sales.bestDayTotal(), 1100);
+    });
+
     test('only counts sales from that day', () {
       SalesService sales = stall();
       sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
       sales.sell(productId: idAt(sales, 1), quantity: 2, day: nextDay);
 
-      expect(sales.dayTotal(day), 1.50);
-      expect(sales.dayTotal(nextDay), 4.00);
+      expect(sales.dayTotal(day), 150);
+      expect(sales.dayTotal(nextDay), 400);
     });
 
     test('sums sales of different products on the same day', () {
@@ -153,7 +238,7 @@ void main() {
       sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
       sales.sell(productId: idAt(sales, 1), quantity: 1, day: day);
 
-      expect(sales.dayTotal(day), 5.00);
+      expect(sales.dayTotal(day), 500);
     });
 
     test('counts sales at any time of the same day together', () {
@@ -168,7 +253,7 @@ void main() {
         day: DateTime(2026, 11, 9, 18, 45),
       );
 
-      expect(sales.dayTotal(DateTime(2026, 11, 9)), 3.00);
+      expect(sales.dayTotal(DateTime(2026, 11, 9)), 300);
     });
 
     test('uses the price charged at each sale, not the current price', () {
@@ -180,9 +265,9 @@ void main() {
       SaleRecord second =
           sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
 
-      expect(first.unitPrice, 1.50);
-      expect(second.unitPrice, 2.00);
-      expect(sales.dayTotal(day), 3.50);
+      expect(first.unitPrice, 150);
+      expect(second.unitPrice, 200);
+      expect(sales.dayTotal(day), 350);
     });
 
     test('is zero when nothing was sold', () {

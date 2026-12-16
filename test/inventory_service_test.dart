@@ -454,5 +454,59 @@ void main() {
 
       expect(inventory.lowStockProducts().length, 0);
     });
+
+    test('a full one-item shelf is not low and can be restocked', () {
+      InventoryService inventory = InventoryService();
+      Product bulky = inventory.addProduct(
+        name: 'Sack of Rice',
+        price: 12.00,
+        shelfCapacity: 1,
+      );
+      Product emptyBulky = inventory.addProduct(
+        name: 'Sack of Flour',
+        price: 10.00,
+        shelfCapacity: 1,
+      );
+
+      inventory.restock(productId: bulky.id, quantity: 1, day: day);
+
+      List<String> lowIds =
+          inventory.lowStockProducts().map((product) => product.id).toList();
+      expect(lowIds, contains(emptyBulky.id));
+      expect(lowIds, isNot(contains(bulky.id)));
+    });
+
+    test('a full shelf is never low even at 100 percent', () {
+      InventoryService inventory = InventoryService();
+      Product product = inventory.addProduct(
+        name: 'Water Bottle',
+        price: 0.50,
+        shelfCapacity: 40,
+        lowStockPercentage: 100,
+      );
+
+      expect(product.stock.lowStockThreshold, 39);
+
+      inventory.restock(productId: product.id, quantity: 40, day: day);
+      expect(inventory.lowStockProducts(), isEmpty);
+
+      inventory.takeFromStock(productId: product.id, quantity: 1);
+      expect(inventory.lowStockProducts().length, 1);
+    });
+
+    test('a one-item shelf at 100 percent warns only when empty', () {
+      InventoryService inventory = InventoryService();
+      Product product = inventory.addProduct(
+        name: 'Sack of Rice',
+        price: 12.00,
+        shelfCapacity: 1,
+        lowStockPercentage: 100,
+      );
+
+      expect(product.stock.lowStockThreshold, 0);
+
+      inventory.restock(productId: product.id, quantity: 1, day: day);
+      expect(inventory.lowStockProducts(), isEmpty);
+    });
   });
 }

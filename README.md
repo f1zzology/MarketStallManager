@@ -80,7 +80,9 @@ start with zero stock.
 - Price, capacity and quantities must be positive. Price must also be a finite
   number — `NaN` and `Infinity` are rejected.
 - The low-stock warn line is `ceil(capacity × lowStockPercentage / 100)`,
-  default 30%. A shelf of 40 warns at 12 or fewer. It is calculated, never typed.
+  default 30%, capped at `capacity - 1` so a full shelf is never low. A shelf of
+  40 warns at 12 or fewer; a 1-item shelf warns only when empty. It is
+  calculated, never typed.
 - A restock cannot take stock above the shelf capacity.
 - A sale cannot take more than the stock on hand. The price and product name are
   copied into the sale, so later changes or a deletion do not rewrite history.

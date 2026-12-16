@@ -13,7 +13,10 @@ class StockItem {
   int get capacity => _capacity;
   int get quantity => _quantity;
   int get lowStockPercentage => _lowStockPercentage;
-  int get lowStockThreshold => (_capacity * _lowStockPercentage / 100).ceil();
+  int get lowStockThreshold {
+    final int percentageLine = (_capacity * _lowStockPercentage / 100).ceil();
+    return percentageLine < _capacity ? percentageLine : _capacity - 1;
+  }
 
   bool get isLowStock => _quantity <= lowStockThreshold;
 

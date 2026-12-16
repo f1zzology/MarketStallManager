@@ -80,8 +80,11 @@ price with no product, or stock with no product, is meaningless.
 **Calculated, not stored:**
 
 ```dart
-int get lowStockThreshold => (_capacity * _lowStockPercentage / 100).ceil();
-bool get isLowStock       => _quantity <= lowStockThreshold;
+int lowStockThreshold {
+  final int percentageLine = (_capacity * _lowStockPercentage / 100).ceil();
+  return percentageLine < _capacity ? percentageLine : _capacity - 1;
+}
+bool get isLowStock => _quantity <= lowStockThreshold;
 ```
 
 For a 40-can shelf at 30%, the threshold is 12, so `isLowStock` becomes true at 12 cans or
@@ -90,6 +93,11 @@ automatically moves the warning line — nobody has to update a second number by
 
 `ceil()` rounds up, so a small shelf (5 items at 30% = 1.5) warns at 2 rather than 1. Warning
 one item early costs nothing; warning one item late means an empty shelf.
+
+The line is capped at `capacity - 1`, because a **full** shelf must never count as low. Without
+the cap, a 1-item shelf at 30% gets `ceil(0.3) = 1`, so 1 of 1 is low and the restock that would
+clear it is refused — the product sits on the low-stock list forever. The cap also covers a 40-item
+shelf at 100%. A 1-item shelf therefore warns only when empty (`threshold = 0`).
 
 **Why is this a separate class from `Product`?** Because "how much is on the shelf" is a rule
 of its own, and the low-stock maths deserves to be tested on its own (it is — see

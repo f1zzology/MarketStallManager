@@ -64,9 +64,10 @@ a key the owner can duplicate or mistype, and `findById` would then return the
 wrong product. The form has no id field, and rows show the name.
 
 **The owner types capacity, not a threshold.** `StockItem` derives the warning
-line as `ceil(capacity × lowStockPercentage / 100)`, 30% by default. So a
-40-item shelf warns at 12, and a 24-item shelf warns at 8. There is one number
-to maintain instead of two that can disagree, and the form previews the
+line as `ceil(capacity × lowStockPercentage / 100)`, 30% by default, capped at
+`capacity - 1` so a full shelf is never low. So a 40-item shelf warns at 12, a
+24-item shelf warns at 8, and a 1-item shelf warns only when empty. There is one
+number to maintain instead of two that can disagree, and the form previews the
 consequence rather than asking for it.
 
 **Stock is shown against capacity, never as a bare count.** `8 of 40 · 20%`

@@ -1,11 +1,22 @@
 name: market_stall_manager
 description: Offline inventory and daily-sales manager for a small market stall.
 publish_to: "none"
+version: 0.1.0+1
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
 
-dev_dependencies:
-  test: ^1.33.0
 dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
   uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  test: ^1.32.0
+
+flutter:
+  uses-material-design: true

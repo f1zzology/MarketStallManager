@@ -8,7 +8,7 @@ class InventoryService {
   final List<Product> _products = [];
   final Uuid _uuid = const Uuid();
 
-  List<Product> get products => _products;
+  List<Product> get products => List.unmodifiable(_products);
 
   Product addProduct({
     required String name,

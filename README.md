@@ -17,18 +17,21 @@ The repository has three parts:
 Requires Dart `>=3.0.0 <4.0.0` (tested with Dart 3.13.2).
 
 ```bash
-dart pub get          # install the two packages
-dart run lib/main.dart # run the console demo: 8 numbered sections
-dart test             # run the 41 tests
-dart analyze          # static checks
+dart pub get          # install dependencies
+dart run bin/demo.dart # run the console demo: 8 numbered sections
+flutter test          # run the tests
+flutter analyze       # static checks
+flutter run -d linux  # run the app (or -d chrome)
 ```
 
 ## Project layout
 
 ```text
 MarketStallManager/
+├── bin/
+│   └── demo.dart                     # Console demo of the whole flow
 ├── lib/
-│   ├── main.dart                    # Console demo of the whole flow
+│   ├── main.dart                     # Flutter app entry point
 │   ├── model/
 │   │   ├── product.dart             # Product: id, name, price, stock, deliveries
 │   │   ├── stock_item.dart          # Capacity, quantity, derived warn line
@@ -37,7 +40,7 @@ MarketStallManager/
 │   └── service/
 │       ├── inventory_service.dart   # Products, restocking, stock deduction
 │       └── sales_service.dart       # Sales and daily revenue
-├── test/                             # 41 unit tests
+├── test/                             # 50 unit tests + 1 widget test
 ├── docs/
 │   ├── model.md                      # Every class explained in plain English
 │   ├── milestone-3/                  # UI spec, wireframes and flow sheets

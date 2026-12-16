@@ -52,7 +52,7 @@ screens). The same name is used in flows, wireframes and widget trees.
 | `RestockScreen` | US-2 | `restock` |
 | `LowStockScreen` | US-2 | `lowStockProducts()` |
 | `SellScreen` | US-3 | `sell` → `takeFromStock` |
-| `DailySalesScreen` | US-3 | `dayTotal`, `sales` |
+| `DailySalesScreen` | US-3 | `dayTotalInCents`, `sales` |
 
 ## How the UI follows the model
 

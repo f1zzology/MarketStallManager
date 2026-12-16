@@ -34,7 +34,7 @@ void main() {
         isTrue,
       );
       expect(product.name, 'Coca-Cola Can');
-      expect(product.price, 75);
+      expect(product.priceInCents, 75);
       expect(product.stock.quantity, 0);
       expect(product.stock.capacity, 40);
       expect(product.stock.lowStockPercentage, 30);
@@ -51,7 +51,7 @@ void main() {
         shelfCapacity: 10,
       );
 
-      expect(product.price, 200);
+      expect(product.priceInCents, 200);
     });
 
     test('calculates the threshold from capacity percentage', () {
@@ -238,8 +238,8 @@ void main() {
           inventory.changePrice(productId: productId, newPrice: 1.00);
 
       expect(updated.id, productId);
-      expect(updated.price, 100);
-      expect(inventory.findById(productId)!.price, 100);
+      expect(updated.priceInCents, 100);
+      expect(inventory.findById(productId)!.priceInCents, 100);
     });
 
     test('reads a whole-dollar price as dollars, not cents', () {
@@ -249,7 +249,7 @@ void main() {
       Product updated =
           inventory.changePrice(productId: productId, newPrice: 3);
 
-      expect(updated.price, 300);
+      expect(updated.priceInCents, 300);
     });
 
     test('rejects an unknown product', () {
@@ -269,7 +269,7 @@ void main() {
         () => inventory.changePrice(productId: productId, newPrice: 0),
         throwsException,
       );
-      expect(inventory.findById(productId)!.price, 75);
+      expect(inventory.findById(productId)!.priceInCents, 75);
     });
 
     test('rejects a negative price and keeps the old one', () {
@@ -280,7 +280,7 @@ void main() {
         () => inventory.changePrice(productId: productId, newPrice: -2),
         throwsException,
       );
-      expect(inventory.findById(productId)!.price, 75);
+      expect(inventory.findById(productId)!.priceInCents, 75);
     });
 
     test('rejects a non-finite price and keeps the old one', () {
@@ -292,7 +292,7 @@ void main() {
           () => inventory.changePrice(productId: productId, newPrice: price),
           throwsException,
         );
-        expect(inventory.findById(productId)!.price, 75);
+        expect(inventory.findById(productId)!.priceInCents, 75);
       }
     });
   });

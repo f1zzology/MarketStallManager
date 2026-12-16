@@ -67,7 +67,7 @@ final SaleRecord sale = sales.sell(
   productId: product.id, quantity: 3, day: day,
 );
 print(sale.totalInCents);     // 450
-print(sales.dayTotal(day));   // 450
+print(sales.dayTotalInCents(day));   // 450
 ```
 
 `addProduct` makes the id itself, so the caller never supplies one. New products
@@ -87,7 +87,7 @@ start with zero stock.
 - A sale cannot take more than the stock on hand. The price and product name are
   copied into the sale, so later changes or a deletion do not rewrite history.
 - Deleting a product leaves its past sales, and their revenue, in the till.
-- `dayTotal` counts sales on the same calendar day, whatever the time of day.
+- `dayTotalInCents` counts sales on the same calendar day, whatever the time of day.
 
 ## Documents and diagrams
 

@@ -32,11 +32,11 @@ class SalesService {
     return sale;
   }
 
-  int dayTotal(DateTime day) {
+  int dayTotalInCents(DateTime day) {
     int total = 0;
     for (SaleRecord sale in _sales) {
       if (isSameDay(sale.day, day)) {
-        total += sale.total;
+        total += sale.totalInCents;
       }
     }
     return total;
@@ -73,13 +73,13 @@ class SalesService {
     return best;
   }
 
-  int bestDayTotal() => bestDay() == null ? 0 : dayTotal(bestDay()!);
+  int bestDayTotal() => bestDay() == null ? 0 : dayTotalInCents(bestDay()!);
 
   DateTime? bestSalesDay() => bestDay();
 
   int bestSalesDayTotalCents() => bestDayTotal();
 
-  String formatDayTotal(DateTime day) => formatCents(dayTotal(day));
+  String formatDayTotal(DateTime day) => formatCents(dayTotalInCents(day));
 
   bool isSameDay(DateTime a, DateTime b) {
     if (a.year == b.year && a.month == b.month && a.day == b.day) {

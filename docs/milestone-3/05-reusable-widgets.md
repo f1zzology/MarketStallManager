@@ -80,7 +80,7 @@ list, the low-stock list and the product picker.
 |            |                                                                                                                                                                                                           |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Used in    | `ProductListScreen`, `LowStockScreen`, `SellScreen` (picker rows)                                                                                                                                   |
-| Parameters | `name` (String), `price` (double), `quantity` (int), `capacity` (int), `isLowStock` (bool), `onTap` (VoidCallback?), `trailing` (Widget? — the restock button on the low-stock screen) |
+| Parameters | `name` (String), `priceInCents` (int), `quantity` (int), `capacity` (int), `isLowStock` (bool), `onTap` (VoidCallback?), `trailing` (Widget? — the restock button on the low-stock screen) |
 
 The row shows `8 of 40 on shelf · 20%` rather than a bare quantity, because a
 quantity alone does not say whether it is a lot. The id is not shown: it is a

@@ -17,10 +17,6 @@ class SaleRecord {
   String get productId => _productId;
   String get productName => _productName;
   int get quantity => _quantity;
-  int get unitPrice => _unitPriceInCents;
   int get unitPriceInCents => _unitPriceInCents;
-  double get unitPriceInDollars => _unitPriceInCents / 100;
-  int get total => _quantity * _unitPriceInCents;
-  int get totalInCents => total;
-  double get totalInDollars => total / 100;
+  int get totalInCents => _quantity * _unitPriceInCents;
 }

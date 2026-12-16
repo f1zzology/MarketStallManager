@@ -336,7 +336,7 @@ screens['daily-sales-screen'] = frame(
   <text x="332" y="421" font-size="12" text-anchor="end" fill="#333">$2.00</text>
   <text x="28" y="439" font-size="10" fill="#777">1 x ${money(P2.price)}  ·  11:40</text>
 ` +
-  `  <text x="16" y="478" font-size="10" font-style="italic" fill="#777">Total from SalesService.dayTotal(day)</text>
+  `  <text x="16" y="478" font-size="10" font-style="italic" fill="#777">Total from SalesService.dayTotalInCents(day)</text>
 ` +
   bottomNav(1)
 );

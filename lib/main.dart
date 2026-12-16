@@ -12,7 +12,7 @@ void main() {
   print('=== 1. Adding Products ===');
   final Product coke = inventory.addProduct(
     name: 'Coca-Cola Can',
-    price: 1.50,
+    price: 100,
     shelfCapacity: 40,
   );
   final Product chips = inventory.addProduct(
@@ -59,8 +59,8 @@ void main() {
       '= \$${formatCents(s3.totalInCents)}');
 
   print('\n=== 5. Day Totals ===');
-  print('Today total: \$${formatCents(sales.dayTotal(today))}');
-  print('Tomorrow total: \$${formatCents(sales.dayTotal(tomorrow))}');
+  print('Today total: \$${formatCents(sales.dayTotalInCents(today))}');
+  print('Tomorrow total: \$${formatCents(sales.dayTotalInCents(tomorrow))}');
 
   print('\n=== 6. Low Stock Products ===');
   for (final Product p in inventory.lowStockProducts()) {

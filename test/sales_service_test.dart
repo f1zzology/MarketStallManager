@@ -38,12 +38,12 @@ void main() {
           sales.sell(productId: idAt(sales, 0), quantity: 3, day: day);
 
       expect(sale.quantity, 3);
-      expect(sale.unitPrice, 150);
-      expect(sale.total, 450);
+      expect(sale.unitPriceInCents, 150);
+      expect(sale.totalInCents, 450);
       expect(sale.productName, 'Coca-Cola Can');
       expect(sales.sales.length, 1);
       expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 7);
-      expect(sales.dayTotal(day), 450);
+      expect(sales.dayTotalInCents(day), 450);
     });
 
     test('keeps the product name after the product is deleted', () {
@@ -56,7 +56,7 @@ void main() {
       expect(sales.inventory.findById(id), isNull);
       expect(sale.productName, 'Coca-Cola Can');
       expect(sales.sales.single.productName, 'Coca-Cola Can');
-      expect(sales.dayTotal(day), 450);
+      expect(sales.dayTotalInCents(day), 450);
     });
 
     test('can sell exactly the remaining stock', () {
@@ -78,7 +78,7 @@ void main() {
       );
       expect(sales.inventory.findById(idAt(sales, 0))!.stock.quantity, 2);
       expect(sales.sales.length, 0);
-      expect(sales.dayTotal(day), 0);
+      expect(sales.dayTotalInCents(day), 0);
     });
 
     test('rejects a product with no stock left', () {
@@ -127,14 +127,14 @@ void main() {
     test('a failed sale does not change the day total', () {
       SalesService sales = stall(stock: 5);
       sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
-      int before = sales.dayTotal(day);
+      int before = sales.dayTotalInCents(day);
 
       expect(
         () => sales.sell(productId: idAt(sales, 0), quantity: 99, day: day),
         throwsException,
       );
 
-      expect(sales.dayTotal(day), before);
+      expect(sales.dayTotalInCents(day), before);
       expect(sales.sales.length, 1);
     });
   });
@@ -162,7 +162,7 @@ void main() {
         );
       }
 
-      expect(sales.dayTotal(day), 1100);
+      expect(sales.dayTotalInCents(day), 1100);
       expect(sales.formatDayTotal(day), '11.00');
 
       InventoryService secondInventory = InventoryService();
@@ -185,7 +185,7 @@ void main() {
         );
       }
 
-      expect(secondSales.dayTotal(nextDay), 1100);
+      expect(secondSales.dayTotalInCents(nextDay), 1100);
     });
 
     test('identifies equal-revenue days as the same best total', () {
@@ -219,8 +219,8 @@ void main() {
         sales.sell(productId: secondProduct.id, quantity: 1, day: nextDay);
       }
 
-      expect(sales.dayTotal(day), sales.dayTotal(nextDay));
-      expect(sales.dayTotal(day), 1100);
+      expect(sales.dayTotalInCents(day), sales.dayTotalInCents(nextDay));
+      expect(sales.dayTotalInCents(day), 1100);
       expect(sales.bestDayTotal(), 1100);
     });
 
@@ -229,8 +229,8 @@ void main() {
       sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
       sales.sell(productId: idAt(sales, 1), quantity: 2, day: nextDay);
 
-      expect(sales.dayTotal(day), 150);
-      expect(sales.dayTotal(nextDay), 400);
+      expect(sales.dayTotalInCents(day), 150);
+      expect(sales.dayTotalInCents(nextDay), 400);
     });
 
     test('sums sales of different products on the same day', () {
@@ -238,7 +238,7 @@ void main() {
       sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
       sales.sell(productId: idAt(sales, 1), quantity: 1, day: day);
 
-      expect(sales.dayTotal(day), 500);
+      expect(sales.dayTotalInCents(day), 500);
     });
 
     test('counts sales at any time of the same day together', () {
@@ -253,7 +253,7 @@ void main() {
         day: DateTime(2026, 11, 9, 18, 45),
       );
 
-      expect(sales.dayTotal(DateTime(2026, 11, 9)), 300);
+      expect(sales.dayTotalInCents(DateTime(2026, 11, 9)), 300);
     });
 
     test('uses the price charged at each sale, not the current price', () {
@@ -265,15 +265,15 @@ void main() {
       SaleRecord second =
           sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
 
-      expect(first.unitPrice, 150);
-      expect(second.unitPrice, 200);
-      expect(sales.dayTotal(day), 350);
+      expect(first.unitPriceInCents, 150);
+      expect(second.unitPriceInCents, 200);
+      expect(sales.dayTotalInCents(day), 350);
     });
 
     test('is zero when nothing was sold', () {
       SalesService sales = stall();
 
-      expect(sales.dayTotal(day), 0);
+      expect(sales.dayTotalInCents(day), 0);
     });
   });
 }

@@ -13,9 +13,7 @@ class Product {
 
   String get id => _id;
   String get name => _name;
-  int get price => _priceInCents;
   int get priceInCents => _priceInCents;
-  double get priceInDollars => _priceInCents / 100;
   StockItem get stock => _stock;
   List<Restock> get restocks => _restocks;
 

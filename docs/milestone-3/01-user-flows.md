@@ -158,6 +158,6 @@ flowchart TB
 | Total = quantity × selling price | `SaleRecord.total` shown on `SellScreen` and on each row of `DailySalesScreen` |
 | Rejects zero/negative quantity | the `Quantity above 0?` decision |
 | Rejects excessive quantity | the stock check in `SalesService.sell` / `takeFromStock` |
-| Success reduces stock, raises revenue | stock decrement plus `SalesService.dayTotal` |
+| Success reduces stock, raises revenue | stock decrement plus `SalesService.dayTotalInCents` |
 | Failure changes neither | both rejected branches return to the form before any state changes |
 | Later price edits do not rewrite history | `SaleRecord` stores `unitPrice` at the moment of sale |

@@ -80,7 +80,7 @@ the line a product is, not just that it is below.
 **`SellScreen`** — product picker, quantity with stepper, sale date and a live
 total of quantity × unit price. Shows the oversell error from `takeFromStock`.
 
-**`DailySalesScreen`** — day picker, the total from `dayTotal`, three summary
+**`DailySalesScreen`** — day picker, the total from `dayTotalInCents`, three summary
 figures and the day's individual sales.
 
 All screens are drawn at 360 × 640 logical pixels, a typical phone viewport.

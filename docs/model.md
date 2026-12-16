@@ -48,7 +48,7 @@ Mixing the two is what makes small projects unreadable.
 |-------|------|---------|
 | `id` | `String` | Unique code (a generated UUID). Two different products may share a name in real life, but never share an id. |
 | `name` | `String` | What the customer asks for. |
-| `price` | `double` | Current selling price. |
+| `priceInCents` | `int` | Current selling price in whole cents ($1.50 is stored as 150). |
 | `stock` | `StockItem` | The quantity question — see §4. |
 | `restocks` | `List<Restock>` | Every delivery ever received — see §5. |
 
@@ -126,9 +126,9 @@ which is the question the owner actually asks.
 
 > "On 16 November, 3 cans were sold at $1.50 each."
 
-**Holds:** `day`, `productId`, `productName`, `quantity`, `unitPrice`.
+**Holds:** `day`, `productId`, `productName`, `quantity`, `unitPriceInCents`.
 
-`total` is a shortcut: `quantity × unitPrice`.
+`totalInCents` is a shortcut: `quantity × unitPriceInCents`.
 
 **Two details that look odd but are on purpose:**
 
@@ -137,9 +137,9 @@ which is the question the owner actually asks.
    An id is just a label, so the sale survives. The name is copied at sale time for the same reason
    the price is: after a delete, the id no longer resolves to anything, and the receipt still has to
    say what was sold.
-2. **It stores `unitPrice` at the moment of sale.** If the owner raises the price tomorrow,
+2. **It stores `unitPriceInCents` at the moment of sale.** If the owner raises the price tomorrow,
    yesterday's revenue must not change. This is why `SalesService.sell()` copies
-   `product.price` *before* deducting stock.
+   `product.priceInCents` *before* deducting stock.
 
 ---
 
@@ -178,7 +178,7 @@ full list.
 | Method | Decision it makes |
 |--------|-------------------|
 | `sell()` | Rejects zero/negative quantities and unknown products. Reads the price **first**, then asks the inventory to deduct stock, then stores the sale. If stock is short, `takeFromStock` throws and **no sale is recorded** — the two stay consistent. |
-| `dayTotal()` | Sums `total` for every sale on the same calendar day. |
+| `dayTotalInCents()` | Sums `totalInCents` for every sale on the same calendar day. |
 | `isSameDay()` | Compares year, month and day only — 09:00 and 17:00 are the same selling day. |
 
 **Why is this a separate service from `InventoryService`?** Two different jobs: the inventory
@@ -209,16 +209,16 @@ Follow a single Coca-Cola can through the whole system.
        -> the Coca-Cola can appears on the shopping list, even though stock went UP
 
 4. sales.sell(productId: "a3f…", quantity: 3, day: 2026-11-16)
-       -> SalesService reads price = 1.50 and name = "Coca-Cola Can"  (snapshots)
+       -> SalesService reads priceInCents = 150 and name = "Coca-Cola Can"  (snapshots)
        -> InventoryService.takeFromStock(3)  -> quantity 7
-       -> SaleRecord(2026-11-16, "a3f…", "Coca-Cola Can", 3, 1.50)
+       -> SaleRecord(2026-11-16, "a3f…", "Coca-Cola Can", 3, 150)
 
-5. sales.dayTotal(2026-11-16)
-       -> 3 * 1.50 = 4.50
+5. sales.dayTotalInCents(2026-11-16)
+       -> 3 * 150 = 450
 
 6. changePrice(newPrice: 1.75)
-       -> a new Product with price 1.75; the SaleRecord from step 4 still says 1.50
-       -> dayTotal for 16 Nov is still 4.50
+       -> a new Product with price 175 cents; the SaleRecord from step 4 still says 150
+       -> dayTotalInCents for 16 Nov is still 450
 ```
 
 Step 3 is the one worth saying out loud in a review: the can was *restocked* and is *still*
@@ -246,14 +246,14 @@ classDiagram
         -InventoryService inventory
         -List~SaleRecord~ sales
         +sell(productId, quantity, day) SaleRecord
-        +dayTotal(day) double
+        +dayTotalInCents(day) int
         +isSameDay(a, b) bool
     }
 
     class Product {
         +String id
         +String name
-        +double price
+        +int priceInCents
         +StockItem stock
         +List~Restock~ restocks
         +withPrice(newPrice) Product
@@ -280,8 +280,8 @@ classDiagram
         +String productId
         +String productName
         +int quantity
-        +double unitPrice
-        +double total
+        +int unitPriceInCents
+        +int totalInCents
     }
 
     InventoryService "1" o-- "0..*" Product : keeps

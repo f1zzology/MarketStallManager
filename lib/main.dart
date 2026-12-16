@@ -12,7 +12,7 @@ void main() {
   print('=== 1. Adding Products ===');
   final Product coke = inventory.addProduct(
     name: 'Coca-Cola Can',
-    price: 100,
+    price: 1.50,
     shelfCapacity: 40,
   );
   final Product chips = inventory.addProduct(

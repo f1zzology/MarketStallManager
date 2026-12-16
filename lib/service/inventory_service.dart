@@ -22,6 +22,10 @@ class InventoryService {
     if (!price.isFinite || price <= 0) {
       throw Exception('Product price must be greater than zero');
     }
+    int priceInCents = centsFromDollars(price);
+    if (priceInCents <= 0) {
+      throw Exception('Product price must be at least one cent');
+    }
     if (shelfCapacity <= 0) {
       throw Exception('Shelf capacity must be greater than zero');
     }
@@ -36,7 +40,7 @@ class InventoryService {
     Product product = Product(
       id,
       _cleanName(name),
-      centsFromDollars(price),
+      priceInCents,
       StockItem(shelfCapacity, lowStockPercentage: lowStockPercentage),
     );
     _products.add(product);
@@ -47,9 +51,13 @@ class InventoryService {
     if (!newPrice.isFinite || newPrice <= 0) {
       throw Exception('Product price must be greater than zero');
     }
+    int newPriceInCents = centsFromDollars(newPrice);
+    if (newPriceInCents <= 0) {
+      throw Exception('Product price must be at least one cent');
+    }
     int index = indexOf(productId);
     Product oldProduct = _products[index];
-    Product newProduct = oldProduct.withPrice(centsFromDollars(newPrice));
+    Product newProduct = oldProduct.withPrice(newPriceInCents);
     _products[index] = newProduct;
     return newProduct;
   }

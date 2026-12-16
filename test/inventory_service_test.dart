@@ -167,6 +167,20 @@ void main() {
       expect(inventory.products.length, 0);
     });
 
+    test('rejects a price that rounds down to zero cents', () {
+      InventoryService inventory = InventoryService();
+
+      expect(
+        () => inventory.addProduct(
+          name: 'Coca-Cola Can',
+          price: 0.001,
+          shelfCapacity: 40,
+        ),
+        throwsException,
+      );
+      expect(inventory.products.length, 0);
+    });
+
     test('rejects a price that is not a finite number', () {
       InventoryService inventory = InventoryService();
 
@@ -278,6 +292,17 @@ void main() {
 
       expect(
         () => inventory.changePrice(productId: productId, newPrice: -2),
+        throwsException,
+      );
+      expect(inventory.findById(productId)!.priceInCents, 75);
+    });
+
+    test('rejects a price that rounds down to zero cents', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      expect(
+        () => inventory.changePrice(productId: productId, newPrice: 0.004),
         throwsException,
       );
       expect(inventory.findById(productId)!.priceInCents, 75);

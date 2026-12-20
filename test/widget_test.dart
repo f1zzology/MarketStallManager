@@ -1,10 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:market_stall_manager/main.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:market_stall_manager/store/seed_data.dart';
+import 'package:market_stall_manager/ui/product_list_screen.dart';
 
 void main() {
-  testWidgets('lists seeded products with dollar prices', (tester) async {
-    await tester.pumpWidget(MarketStallApp(inventory: seedInventory()));
+  testWidgets('the list shows the sample products', (tester) async {
+    final store = seedStore();
+    await tester.pumpWidget(
+      MaterialApp(home: ProductListScreen(store: store)),
+    );
 
     expect(find.text('Coca-Cola Can'), findsOneWidget);
     expect(find.text('\$1.50'), findsOneWidget);

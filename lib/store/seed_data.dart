@@ -20,7 +20,6 @@ AppStore seedStore() {
     capacity: 30,
     price: 1.00,
   );
-
   store.restock(productId: coke.id, quantity: 8, day: day);
   store.restock(productId: chips.id, quantity: 2, day: day);
   return store;

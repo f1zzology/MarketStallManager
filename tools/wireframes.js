@@ -46,7 +46,7 @@ function appBar(title, { back = false, right = null, sub = null } = {}) {
 }
 
 function bottomNav(active) {
-  const items = ['Products', 'Sales', 'Low stock'];
+  const items = ['Products', 'Revenue', 'Low stock'];
   const x = [60, 180, 300];
   let s = `  <line x1="0" y1="570" x2="360" y2="570" stroke="#ddd"/>\n`;
   items.forEach((label, i) => {
@@ -305,7 +305,7 @@ screens['sell-screen'] = frame(
 );
 
 screens['daily-sales-screen'] = frame(
-  appBar('Daily sales') +
+  appBar('Daily revenue') +
   `  <rect x="16" y="88" width="328" height="40" rx="4" fill="#fff" stroke="#333"/>
   <line x1="40" y1="108" x2="52" y2="98" stroke="#333" stroke-width="2"/>
   <line x1="40" y1="108" x2="28" y2="98" stroke="#333" stroke-width="2"/>

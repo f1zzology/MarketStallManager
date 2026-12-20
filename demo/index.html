@@ -3,491 +3,1542 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market Stall Manager — Demo</title>
+<title>Market Stall Manager — Interactive App Preview</title>
 <style>
-  :root { --ink:#222; --line:#ccc; --muted:#777; --bg:#f6f6f4;
-          --low:#b26a00; --crit:#b00020; --ok:#2e7d32; --over:#1565c0; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-         background:var(--bg); color:var(--ink); }
-  header { padding:14px 18px; background:#fff; border-bottom:1px solid var(--line); }
-  header h1 { margin:0; font-size:16px; }
-  header p { margin:2px 0 0; color:var(--muted); font-size:12px; }
-  main { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:14px; max-width:1180px; margin:0 auto; }
-  @media (max-width:880px) { main { grid-template-columns:1fr; } }
-  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
-  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:#555; margin:0 0 10px; }
-  label { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
-          color:#555; margin:8px 0 3px; }
-  input, select { width:100%; padding:7px 8px; border:1px solid var(--line);
-                  border-radius:5px; font:inherit; background:#fff; }
-  input:focus, select:focus { outline:2px solid #999; outline-offset:1px; }
-  button { font:inherit; padding:7px 12px; border:1px solid var(--ink); border-radius:5px;
-           background:var(--ink); color:#fff; cursor:pointer; }
-  button.sec { background:#fff; color:var(--ink); }
-  button.danger { background:#fff; color:var(--crit); border-color:var(--crit); }
-  button:disabled { opacity:.45; cursor:not-allowed; }
-  .row { display:flex; gap:6px; flex-wrap:wrap; }
-  .banner { border:1px solid var(--crit); color:var(--crit); background:#fff5f5;
-            border-radius:5px; padding:7px 9px; font-size:12px; margin-bottom:10px; }
-  .banner.hide { display:none; }
-  .product { border:1px solid var(--line); border-radius:7px; padding:9px 10px; margin-bottom:8px; }
-  .product .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
-  .product .name { font-weight:600; }
-  .product .price { font-variant-numeric:tabular-nums; }
-  .meta { font-size:12px; color:var(--muted); margin-top:2px; }
-  .badge { font-size:10px; font-weight:700; letter-spacing:.05em; padding:2px 6px;
-           border-radius:3px; border:1px solid currentColor; }
-  .badge.low { color:var(--low); } .badge.crit { color:var(--crit); }
-  .badge.over { color:var(--over); }
-  .bar { height:5px; background:#eee; border-radius:3px; margin:7px 0 8px; overflow:hidden; }
-  .bar > i { display:block; height:100%; background:var(--ok); }
-  .bar.low > i { background:var(--low); } .bar.crit > i { background:var(--crit); }
-  .bar.over > i { background:var(--over); }
-  .acts { display:flex; gap:6px; flex-wrap:wrap; }
-  .acts input { width:70px; }
-  table { width:100%; border-collapse:collapse; font-size:12px; }
-  th, td { text-align:left; padding:5px 4px; border-bottom:1px solid #eee; }
-  th { color:#555; font-size:10px; text-transform:uppercase; letter-spacing:.05em; }
-  td.n { text-align:right; font-variant-numeric:tabular-nums; }
-  .empty { color:var(--muted); font-size:12px; font-style:italic; padding:6px 0; }
-  .board { display:flex; gap:6px; margin-bottom:8px; }
-  .board button { padding:4px 10px; font-size:12px; }
-  .board button.on { background:var(--ink); color:#fff; }
-  .board button:not(.on) { background:#fff; color:var(--ink); }
-  .top-period { border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin-bottom:8px; }
-  .top-period .k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-  .top-period .v { font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
-  .foot { padding:0 14px 20px; max-width:1180px; margin:0 auto; color:var(--muted); font-size:11px; }
-  .dash { max-width:1180px; margin:14px auto 0; padding:0 14px; }
-  .dash h2 { margin-bottom:8px; }
-  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
-  @media (max-width:880px) { .kpis { grid-template-columns:repeat(2,1fr); } }
-  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
-  .kpi .k { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
-  .kpi .v { font-size:19px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px; }
-  .kpi .s { font-size:11px; color:var(--muted); margin-top:1px; }
-  .kpi.alert .v { color:var(--crit); }
-  .dash table { margin-top:4px; }
-  .share { height:4px; background:#eee; border-radius:2px; overflow:hidden; min-width:60px; }
-  .share > i { display:block; height:100%; background:var(--ink); }
+  :root {
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --ink: #18181b;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --strong-line: #9ca3af;
+    --primary: #18181b;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-border: #86efac;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 12px 32px;
+  }
+
+  /* Subtle preview controls outside the phone frame */
+  .preview-bar {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .preview-bar strong { color: var(--ink); font-size: 13px; }
+  .preview-actions { display: flex; gap: 6px; }
+  .chip-btn {
+    font: inherit;
+    font-size: 11px;
+    padding: 4px 8px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .chip-btn:hover { background: #f9fafb; }
+  .chip-btn.danger { color: var(--danger); border-color: var(--danger-border); }
+
+  /* Phone frame matching 360-390px mobile viewport from wireframes */
+  .phone {
+    width: 100%;
+    max-width: 390px;
+    height: 760px;
+    background: var(--surface);
+    border: 1px solid #d1d5db;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* App bar */
+  .appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 56px;
+    padding: 8px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .appbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .appbar h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { background: #f3f4f6; }
+
+  /* Scrollable body */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+  .nav-tab {
+    border: none;
+    background: transparent;
+    padding: 10px 4px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    position: relative;
+  }
+  .nav-tab.active { color: var(--ink); font-weight: 700; }
+  .nav-badge {
+    position: absolute;
+    top: 6px;
+    right: calc(50% - 22px);
+    background: var(--warn);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Shared components (mirroring lib/ui/shared/) */
+  .btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn:hover { opacity: .92; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.sm { padding: 6px 12px; font-size: 13px; }
+  .btn.block { width: 100%; }
+  .btn.outlined {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--strong-line);
+  }
+  .btn.outlined:hover { background: #f9fafb; }
+  .btn.dashed {
+    background: #fff;
+    color: var(--ink);
+    border: 1px dashed var(--strong-line);
+  }
+  .btn.dashed:hover { background: #f9fafb; }
+  .btn.secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: transparent;
+  }
+  .btn.secondary:hover { background: #f3f4f6; }
+  .btn.destructive {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+  .btn.destructive-outline {
+    background: #fff;
+    color: var(--danger);
+    border-color: var(--danger-border);
+  }
+  .btn.destructive-outline:hover { background: var(--danger-bg); }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #4b5563;
+  }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-wrap svg.lead {
+    position: absolute;
+    left: 11px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  input, select {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .input-wrap input.has-lead { padding-left: 36px; }
+  input:focus, select:focus { outline: 2px solid #18181b; outline-offset: 0; border-color: #18181b; }
+  input:disabled { background: #f3f4f6; color: #6b7280; }
+  input.has-error { border-color: var(--danger); }
+  .field-hint { font-size: 12px; color: var(--muted); }
+  .field-error { font-size: 12px; color: var(--danger); font-weight: 500; }
+
+  .error-banner {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .dashed-box {
+    border: 1px dashed var(--strong-line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fafafa;
+    font-size: 13px;
+  }
+  .dashed-box.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: #92400e;
+  }
+  .dashed-box.ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: #166534;
+  }
+  .dashed-box.err {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+  .dashed-box .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .dashed-box.err .sub { color: var(--danger); }
+  .dashed-box.ok .sub { color: var(--ok); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    padding: 12px;
+  }
+  .card.strong { border-color: var(--ink); border-width: 1.5px; }
+  .card.clickable { cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit; }
+  .card.clickable:hover { border-color: var(--strong-line); background: #fafafa; }
+
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .row-gap { display: flex; align-items: center; gap: 8px; }
+
+  .product-name { font-weight: 700; font-size: 14px; }
+  .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .meta { font-size: 12px; color: var(--muted); }
+  .mono-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); word-break: break-all; }
+
+  .low-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid var(--warn-border);
+    white-space: nowrap;
+  }
+  .deleted-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f3f4f6;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  /* StockLevelBar */
+  .stock-bar {
+    width: 140px;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .stock-bar.wide { width: 100%; height: 8px; }
+  .stock-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--ok);
+    border-radius: 999px;
+  }
+  .stock-bar.low > i { background: var(--warn); }
+
+  /* Detail KPI numbers */
+  .big-num { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .k-label { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+
+  /* Daily revenue day picker & summary grid */
+  .day-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px 8px;
+  }
+  .day-picker strong { font-size: 14px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stat-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .stat-card .v { font-size: 16px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .hint-italic { font-size: 12px; font-style: italic; color: var(--muted); }
+  .empty-state {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 20px 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .stepper { display: flex; gap: 8px; }
+  .stepper .btn { width: 44px; padding: 8px 0; font-size: 18px; line-height: 1; }
+
+  .quick-row { display: flex; gap: 8px; }
+  .quick-row .btn { flex: 1; padding: 7px 8px; font-size: 12px; }
+
+  .footer-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+
+  /* Modal dialog (DeleteProductDialog) */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 20;
+  }
+  .modal {
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.2);
+    overflow: hidden;
+  }
+  .modal-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 700; }
+  .modal-body { padding: 14px 18px; font-size: 14px; color: #374151; }
+  .modal-body .note { margin-top: 10px; font-size: 12px; font-style: italic; color: var(--muted); }
+  .modal-actions { padding: 12px 18px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* SnackBar toast */
+  .snackbar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    background: #18181b;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    z-index: 30;
+  }
+  .snackbar.no-nav { bottom: 16px; }
+
+  @media (max-width: 440px) {
+    body { padding: 8px; }
+    .phone { height: calc(100vh - 52px); border-radius: 14px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Market Stall Manager</h1>
-  <p>Offline demo · capacity-based stock warnings · sales history · best day / month / year</p>
-</header>
 
-<main>
-  <!-- ============ TOP: dashboard ============ -->
-  <div class="dash" style="grid-column:1 / -1">
-    <h2>Dashboard</h2>
-    <div class="kpis" id="kpis"></div>
-    <h2 style="margin-top:16px">What sells most</h2>
-    <table>
-      <thead><tr><th>Product</th><th class="n">Units</th><th class="n">Revenue</th><th>Share</th></tr></thead>
-      <tbody id="topProducts"></tbody>
-    </table>
+<div class="preview-bar">
+  <div><strong>Interactive Preview</strong> · matches Milestone 3 wireframes</div>
+  <div class="preview-actions">
+    <button class="chip-btn" id="resetSampleBtn">Reset sample</button>
+    <button class="chip-btn danger" id="clearAllBtn">Clear</button>
   </div>
-</main>
-
-<main>
-  <!-- ============ LEFT: inventory ============ -->
-  <section>
-    <h2>Add product</h2>
-    <div id="addError" class="banner hide"></div>
-    <label for="fId">Product id</label>
-    <input id="fId" placeholder="P1" autocomplete="off">
-    <label for="fName">Product name</label>
-    <input id="fName" placeholder="Coca-Cola Can" autocomplete="off">
-    <label for="fPrice">Price ($)</label>
-    <input id="fPrice" type="number" step="0.01" min="0" placeholder="1.50">
-    <label for="fCap">Shelf capacity</label>
-    <input id="fCap" type="number" step="1" min="1" placeholder="40">
-    <div class="row" style="margin-top:10px">
-      <button id="addBtn">Add product</button>
-      <button id="seedBtn" class="sec">Load sample data</button>
-      <button id="resetBtn" class="danger">Clear all</button>
-    </div>
-
-    <h2 style="margin-top:18px">Products</h2>
-    <div id="productList"></div>
-  </section>
-
-  <!-- ============ RIGHT: history + board ============ -->
-  <section>
-    <h2>Sales board</h2>
-    <div class="board" id="boardTabs">
-      <button data-p="day" class="on">Day</button>
-      <button data-p="month">Month</button>
-      <button data-p="year">Year</button>
-    </div>
-    <div id="topPeriod"></div>
-    <table>
-      <thead><tr><th>Period</th><th class="n">Revenue</th><th class="n">Units</th><th class="n">Sales</th></tr></thead>
-      <tbody id="boardBody"></tbody>
-    </table>
-
-    <h2 style="margin-top:18px">Sales history</h2>
-    <div class="row" style="margin-bottom:8px">
-      <select id="histFilter" style="width:auto"></select>
-    </div>
-    <table>
-      <thead><tr><th>When</th><th>Product</th><th class="n">Qty</th><th class="n">Unit</th><th class="n">Total</th></tr></thead>
-      <tbody id="histBody"></tbody>
-    </table>
-  </section>
-</main>
-
-<div class="foot">
-  Data is kept in this browser only (localStorage). No network, no accounts.
-  Prices are frozen at the moment of sale, so changing a price never rewrites old revenue.
 </div>
+
+<div class="phone" id="phone"></div>
 
 <script>
 "use strict";
 
-/* ------------------------------------------------------------------ state */
-const KEY = "market-stall-demo-v1";
-let products = [];   // {id, name, priceInCents, capacity, stock}
-let sales = [];      // {day, productId, qty, unitPriceInCents}
-let boardPeriod = "day";
+/* ============================================================================
+   1. Helpers (mirrors lib/model/product.dart & lib/service/)
+   ============================================================================ */
+const STORAGE_KEY = "market-stall-manager-preview-v1";
+const DEFAULT_LOW_PCT = 30;
 
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify({ products, sales })); }
-  catch { /* storage blocked (file://, private mode) — demo still works this session */ }
-}
-function load() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
-    products = raw.products || [];
-    sales = raw.sales || [];
-  } catch { products = []; sales = []; }
+function makeId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+  });
 }
 
-/* ------------------------------------------------------- business helpers */
-const pct = p => p.capacity > 0 ? (p.stock / p.capacity) * 100 : 0;
-
-// 20% -> low, 10% -> critical, above capacity -> overstocked.
-function level(p) {
-  const v = pct(p);
-  if (v > 100) return "over";
-  if (v <= 10) return "crit";
-  if (v <= 20) return "low";
-  return "ok";
+function normalizeName(name) {
+  return String(name || "").trim().replace(/\s+/g, " ");
 }
 
-function findById(id) { return products.find(p => p.id === id) || null; }
-function findByName(name) {
-  const want = name.trim().toLowerCase();
-  return products.find(p => p.name.toLowerCase() === want) || null;
-}
-function requireProduct(id) {
-  const p = findById(id);
-  if (!p) throw new Error(`Product with id "${id}" not found`);
-  return p;
-}
-
-/* ------------------------------------------------------------------- ops */
-function addProduct(id, name, price, capacity) {
-  if (id.trim() === "") throw new Error("Product id must not be empty");
-  if (name.trim() === "") throw new Error("Product name must not be empty");
-  if (!(price > 0)) throw new Error("Product price must be greater than zero");
-  if (!(capacity > 0)) throw new Error("Shelf capacity must be greater than zero");
-  if (findById(id.trim())) throw new Error(`Product with id "${id.trim()}" already exists`);
-  if (findByName(name)) throw new Error(`A product named "${name.trim()}" already exists`);
-  const priceInCents = Math.round(price * 100);
-  const p = { id: id.trim(), name: name.trim(), price: priceInCents, capacity, stock: 0 };
-  products.push(p);
-  return p;
-}
-
-function restock(id, qty) {
-  if (!(qty > 0)) throw new Error("Restock quantity must be greater than zero");
-  const p = requireProduct(id);
-  p.stock += qty;
-  return p;
-}
-
-function sell(id, qty, day) {
-  if (!(qty > 0)) throw new Error("Sale quantity must be greater than zero");
-  const p = requireProduct(id);
-  if (qty > p.stock) {
-    throw new Error(`Not enough stock for "${p.name}": ${qty} requested, ${p.stock} on hand`);
+function centsFromDollars(dollars) {
+  if (typeof dollars !== "number" || !Number.isFinite(dollars)) {
+    throw new Error("Product price must be a valid number");
   }
-  const unitPriceInCents = p.price;     // frozen in cents at sale time
-  p.stock -= qty;                       // deduct first
-  sales.push({ day: day || new Date().toISOString(), productId: p.id, qty, unitPrice: unitPriceInCents });
+  return Math.round(dollars * 100);
 }
 
-function changePrice(id, price) {
-  if (!(price > 0)) throw new Error("Product price must be greater than zero");
-  requireProduct(id).price = Math.round(price * 100);
+function formatCents(cents) {
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(Math.round(cents));
+  return sign + Math.floor(abs / 100) + "." + String(abs % 100).padStart(2, "0");
 }
 
-function changeCapacity(id, cap) {
-  const p = requireProduct(id);
-  if (!(cap > 0)) throw new Error("Shelf capacity must be greater than zero");
-  if (cap < p.stock) throw new Error(`Capacity cannot be below stock on hand (${p.stock})`);
-  p.capacity = cap;
+function lowStockThreshold(capacity, pct = DEFAULT_LOW_PCT) {
+  if (capacity <= 0) return 0;
+  const line = Math.ceil((capacity * pct) / 100);
+  return line < capacity ? line : capacity - 1;
 }
 
-function deleteProduct(id) {
-  const p = requireProduct(id);
-  products = products.filter(x => x.id !== p.id);
-  // past sales stay: revenue already earned is not rewritten
+function isLowStock(product) {
+  return product.stock.quantity <= lowStockThreshold(product.stock.capacity, product.stock.lowStockPercentage);
 }
 
-/* ------------------------------------------------------- history + board */
-function filterHistory(productId) {
-  return sales.filter(s => !productId || s.productId === productId);
+function stockPercent(quantity, capacity) {
+  if (capacity <= 0) return 0;
+  return Math.round(Math.max(0, Math.min(1, quantity / capacity)) * 100);
 }
 
-function keyOf(iso, period) {
+function isSameDay(isoA, isoB) {
+  const a = new Date(isoA);
+  const b = new Date(isoB);
+  return a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate();
+}
+
+function toDateInputValue(iso) {
   const d = new Date(iso);
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
-  if (period === "year") return String(y);
-  if (period === "month") return `${y}-${m}`;
   return `${y}-${m}-${day}`;
 }
 
-function revenueBy(period, list) {
-  const map = new Map();
-  for (const s of (list || sales)) {
-    const k = keyOf(s.day, period);
-    const row = map.get(k) || { revenue: 0, units: 0, count: 0 };
-    row.revenue += s.qty * s.unitPrice;
-    row.units += s.qty;
-    row.count += 1;
-    map.set(k, row);
-  }
-  return map;
+function fromDateInputValue(ymd, hour = 10, minute = 0) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(y, m - 1, d, hour, minute, 0, 0).toISOString();
 }
 
-function topPeriod(period) {
+function formatDate(iso) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric"
+  });
+}
+
+function formatTime(iso) {
+  return new Date(iso).toLocaleTimeString("en-GB", {
+    hour: "2-digit", minute: "2-digit", hour12: false
+  });
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"]/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+  }[c]));
+}
+
+/* ============================================================================
+   2. AppStore (mirrors lib/store/app_store.dart + InventoryService + SalesService)
+   ============================================================================ */
+let products = []; // { id, name, priceInCents, stock:{capacity,quantity,lowStockPercentage}, restocks:[{day,quantity}] }
+let sales = [];    // { day, productId, productName, quantity, unitPriceInCents }
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ products, sales }));
+  } catch { /* ignore if storage blocked */ }
+}
+
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (raw && Array.isArray(raw.products) && Array.isArray(raw.sales)) {
+      products = raw.products;
+      sales = raw.sales;
+      return true;
+    }
+  } catch { /* fall through to seed */ }
+  return false;
+}
+
+function seedStore() {
+  products = [];
+  sales = [];
+
+  const now = new Date();
+  const daysAgo = (n, hh, mm) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() - n);
+    d.setHours(hh, mm, 0, 0);
+    return d.toISOString();
+  };
+
+  // Sample data matching docs/milestone-3/02-wireframes.md
+  const coke = addProduct({ name: "Coca-Cola Can", price: 1.50, capacity: 40 });
+  const chips = addProduct({ name: "Lays Chips", price: 2.00, capacity: 24 });
+  const water = addProduct({ name: "Water Bottle", price: 1.00, capacity: 30 });
+
+  // Restock history so after today's sales the shelf matches 8/40, 2/24, 19/30
+  restock({ productId: coke.id, quantity: 10, day: daysAgo(4, 8, 30) });
+  restock({ productId: chips.id, quantity: 3, day: daysAgo(3, 8, 45) });
+  restock({ productId: water.id, quantity: 19, day: daysAgo(2, 9, 0) });
+
+  // Two sales today so DailySalesScreen shows real numbers immediately
+  sell({ productId: coke.id, quantity: 2, day: daysAgo(0, 9, 15) });
+  sell({ productId: chips.id, quantity: 1, day: daysAgo(0, 11, 40) });
+
+  // Yesterday sale to show day picker switching and Best day
+  restock({ productId: coke.id, quantity: 4, day: daysAgo(1, 8, 0) });
+  sell({ productId: coke.id, quantity: 4, day: daysAgo(1, 14, 20) });
+
+  saveStore();
+}
+
+function findProduct(id) {
+  return products.find(p => p.id === id) || null;
+}
+
+function addProduct({ name, price, capacity }) {
+  const cleanName = normalizeName(name);
+  if (!cleanName) throw new Error("Product name must not be empty");
+  if (products.some(p => p.name.toLowerCase() === cleanName.toLowerCase())) {
+    throw new Error(`A product named "${cleanName}" already exists`);
+  }
+  if (!Number.isFinite(price) || price <= 0) {
+    throw new Error("Product price must be greater than zero");
+  }
+  const priceInCents = centsFromDollars(price);
+  if (priceInCents <= 0) {
+    throw new Error("Product price must be at least $0.01");
+  }
+  if (!Number.isInteger(capacity) || capacity <= 0) {
+    throw new Error("Shelf capacity must be greater than zero");
+  }
+
+  const product = {
+    id: makeId(),
+    name: cleanName,
+    priceInCents,
+    stock: { capacity, quantity: 0, lowStockPercentage: DEFAULT_LOW_PCT },
+    restocks: []
+  };
+  products.push(product);
+  saveStore();
+  return product;
+}
+
+function changePrice({ productId, newPrice }) {
+  const product = findProduct(productId);
+  if (!product) throw new Error("Product not found");
+  if (!Number.isFinite(newPrice) || newPrice <= 0) {
+    throw new Error("Product price must be greater than zero");
+  }
+  const priceInCents = centsFromDollars(newPrice);
+  if (priceInCents <= 0) {
+    throw new Error("Product price must be at least $0.01");
+  }
+  product.priceInCents = priceInCents;
+  saveStore();
+  return product;
+}
+
+function deleteProduct({ productId }) {
+  const idx = products.findIndex(p => p.id === productId);
+  if (idx === -1) throw new Error("Product not found");
+  const removed = products.splice(idx, 1)[0];
+  saveStore();
+  return removed;
+}
+
+function restock({ productId, quantity, day }) {
+  const product = findProduct(productId);
+  if (!product) throw new Error("Product not found");
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    throw new Error("Restock quantity must be greater than zero");
+  }
+  const nextQty = product.stock.quantity + quantity;
+  if (nextQty > product.stock.capacity) {
+    throw new Error(`Restocking would exceed shelf capacity of ${product.stock.capacity} for "${product.name}"`);
+  }
+  product.stock.quantity = nextQty;
+  product.restocks.push({ day, quantity });
+  saveStore();
+}
+
+function sell({ productId, quantity, day }) {
+  const product = findProduct(productId);
+  if (!product) throw new Error("Product not found");
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    throw new Error("Sale quantity must be greater than zero");
+  }
+  if (quantity > product.stock.quantity) {
+    throw new Error(`Not enough stock for "${product.name}": ${quantity} requested, ${product.stock.quantity} on hand`);
+  }
+  // Snapshot name and price before deducting stock (matches SalesService.sell)
+  const record = {
+    day,
+    productId: product.id,
+    productName: product.name,
+    quantity,
+    unitPriceInCents: product.priceInCents
+  };
+  product.stock.quantity -= quantity;
+  sales.push(record);
+  saveStore();
+  return record;
+}
+
+function lowStockProducts() {
+  return products.filter(isLowStock);
+}
+
+function salesForDay(isoDay) {
+  return sales.filter(s => isSameDay(s.day, isoDay));
+}
+
+function dayTotalInCents(isoDay) {
+  return salesForDay(isoDay).reduce((sum, s) => sum + s.quantity * s.unitPriceInCents, 0);
+}
+
+function bestDayInfo() {
+  if (!sales.length) return null;
+  const totals = new Map();
+  for (const s of sales) {
+    const key = toDateInputValue(s.day);
+    const prev = totals.get(key) || { day: s.day, cents: 0 };
+    prev.cents += s.quantity * s.unitPriceInCents;
+    totals.set(key, prev);
+  }
   let best = null;
-  for (const [k, v] of revenueBy(period)) {
-    if (!best || v.revenue > best.v.revenue) best = { k, v };
+  for (const entry of totals.values()) {
+    if (!best || entry.cents > best.cents) best = entry;
   }
   return best;
 }
 
-/* ------------------------------------------------------------- rendering */
-const $ = id => document.getElementById(id);
-const money = cents => "$" + (cents / 100).toFixed(2);
+/* ============================================================================
+   3. UI Navigation & Transient Form State
+   ============================================================================ */
+let state = {
+  screen: "list",       // list | detail | form | restock | lowStock | sell | dailySales
+  lastTab: "list",      // list | dailySales | lowStock
+  returnTo: "list",
+  selectedId: null,
+  searchQuery: "",
+  salesDay: new Date().toISOString(),
+  showDeleteModal: false,
+  snack: null,
+  // form state (persists while showing validation errors)
+  form: { mode: "add", name: "", price: "", capacity: "", error: "", field: "" },
+  restockForm: { qty: "", day: toDateInputValue(new Date().toISOString()), error: "" },
+  sellForm: { productId: "", qty: "1", day: toDateInputValue(new Date().toISOString()), error: "" }
+};
 
-function renderProducts() {
-  const host = $("productList");
-  $("histFilter").innerHTML =
-    `<option value="">All products</option>` +
-    products.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+let snackTimer = null;
+function showSnack(msg) {
+  state.snack = msg;
+  if (snackTimer) clearTimeout(snackTimer);
+  render();
+  snackTimer = setTimeout(() => {
+    state.snack = null;
+    render();
+  }, 2400);
+}
 
+function goTab(tab) {
+  state.screen = tab;
+  state.lastTab = tab;
+  state.showDeleteModal = false;
+  render();
+}
+
+function openDetail(productId, fromScreen) {
+  state.returnTo = fromScreen || state.lastTab;
+  state.selectedId = productId;
+  state.screen = "detail";
+  state.showDeleteModal = false;
+  render();
+}
+
+function openAddForm() {
+  state.returnTo = state.screen;
+  state.form = { mode: "add", name: "", price: "", capacity: "", error: "", field: "" };
+  state.screen = "form";
+  render();
+}
+
+function openEditForm(productId) {
+  const p = findProduct(productId);
+  if (!p) return;
+  state.selectedId = productId;
+  state.returnTo = "detail";
+  state.form = {
+    mode: "edit",
+    name: p.name,
+    price: formatCents(p.priceInCents),
+    capacity: String(p.stock.capacity),
+    error: "",
+    field: ""
+  };
+  state.screen = "form";
+  render();
+}
+
+function openRestock(productId, fromScreen) {
+  const p = findProduct(productId);
+  if (!p) return;
+  state.selectedId = productId;
+  state.returnTo = fromScreen || state.screen;
+  state.restockForm = {
+    qty: "",
+    day: toDateInputValue(new Date().toISOString()),
+    error: ""
+  };
+  state.screen = "restock";
+  render();
+}
+
+function openSell(productId) {
   if (!products.length) {
-    host.innerHTML = `<div class="empty">No products yet. Add one above, or load the sample data.</div>`;
+    showSnack("Add a product first before recording a sale.");
+    return;
+  }
+  state.returnTo = state.screen;
+  const chosen = productId && findProduct(productId) ? productId : products[0].id;
+  state.sellForm = {
+    productId: chosen,
+    qty: "1",
+    day: toDateInputValue(new Date().toISOString()),
+    error: ""
+  };
+  state.screen = "sell";
+  render();
+}
+
+/* ============================================================================
+   4. Icons (tiny inline SVGs)
+   ============================================================================ */
+const ICON = {
+  back: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
+  next: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`,
+  search: `<svg class="lead" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
+  products: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>`,
+  sales: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>`,
+  low: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>`
+};
+
+/* ============================================================================
+   5. Screen Renderers
+   ============================================================================ */
+function renderBottomNav(activeTab) {
+  const lowCount = lowStockProducts().length;
+  return `
+    <nav class="bottom-nav">
+      <button class="nav-tab ${activeTab === "list" ? "active" : ""}" data-nav="list">
+        ${ICON.products}
+        <span>Products</span>
+      </button>
+      <button class="nav-tab ${activeTab === "dailySales" ? "active" : ""}" data-nav="dailySales">
+        ${ICON.sales}
+        <span>Revenue</span>
+      </button>
+      <button class="nav-tab ${activeTab === "lowStock" ? "active" : ""}" data-nav="lowStock">
+        ${ICON.low}
+        ${lowCount > 0 ? `<span class="nav-badge">${lowCount}</span>` : ""}
+        <span>Low stock</span>
+      </button>
+    </nav>`;
+}
+
+function renderStockBar(quantity, capacity, isLow, wide = false) {
+  const pct = stockPercent(quantity, capacity);
+  return `<div class="stock-bar ${isLow ? "low" : ""} ${wide ? "wide" : ""}"><i style="width:${pct}%"></i></div>`;
+}
+
+/* ---------- Screen 1: ProductListScreen ---------- */
+function renderProductList() {
+  const q = state.searchQuery.trim().toLowerCase();
+  const filtered = q
+    ? products.filter(p => p.name.toLowerCase().includes(q))
+    : products;
+
+  const tiles = filtered.length
+    ? filtered.map(p => {
+        const low = isLowStock(p);
+        const pct = stockPercent(p.stock.quantity, p.stock.capacity);
+        return `
+          <button class="card clickable" data-open-detail="${p.id}">
+            <div class="row-between">
+              <span class="product-name">${esc(p.name)}</span>
+              <span class="price">$${formatCents(p.priceInCents)}</span>
+            </div>
+            <div class="row-between" style="margin:4px 0 8px">
+              <span class="meta">${p.stock.quantity} of ${p.stock.capacity} on shelf · ${pct}%</span>
+              ${low ? `<span class="low-badge">LOW STOCK</span>` : ""}
+            </div>
+            ${renderStockBar(p.stock.quantity, p.stock.capacity, low)}
+          </button>`;
+      }).join("")
+    : `<div class="empty-state">${products.length ? "No products match your search." : "No products yet. Tap “+ Add product” below to start."}</div>`;
+
+  return `
+    <header class="appbar">
+      <h1>Products</h1>
+      <button class="btn outlined sm" data-action="open-sell">Sell</button>
+    </header>
+    <main class="content">
+      <div class="input-wrap">
+        ${ICON.search}
+        <input class="has-lead" id="searchInput" type="search" placeholder="Search products" value="${esc(state.searchQuery)}">
+      </div>
+      <div class="section-label">ALL PRODUCTS (${filtered.length})</div>
+      ${tiles}
+      ${filtered.length ? `<div class="hint-italic">Tap a product to open its detail screen</div>` : ""}
+      <button class="btn dashed block" data-action="open-add">+  Add product</button>
+    </main>
+    ${renderBottomNav("list")}`;
+}
+
+/* ---------- Screen 2: ProductDetailScreen ---------- */
+function renderProductDetail() {
+  const p = findProduct(state.selectedId);
+  if (!p) {
+    return `
+      <header class="appbar">
+        <div class="appbar-left">
+          <button class="icon-btn" data-action="back-tab">${ICON.back}</button>
+          <h1>Product</h1>
+        </div>
+      </header>
+      <main class="content"><div class="empty-state">Product not found.</div></main>`;
+  }
+
+  const low = isLowStock(p);
+  const threshold = lowStockThreshold(p.stock.capacity, p.stock.lowStockPercentage);
+  const restockRows = p.restocks.length
+    ? p.restocks.slice().reverse().map(r => `
+        <div class="card row-between" style="padding:10px 12px">
+          <span>${formatDate(r.day)}</span>
+          <strong>+${r.quantity}</strong>
+        </div>`).join("")
+    : `<div class="empty-state">No deliveries recorded yet.</div>`;
+
+  const deleteModal = state.showDeleteModal ? `
+    <div class="modal-backdrop" id="deleteBackdrop">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">Delete product?</div>
+        <div class="modal-body">
+          <strong>${esc(p.name)}</strong> will be removed from your inventory.
+          <div class="note">Past sales and revenue are kept.</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn outlined" data-action="cancel-delete">Cancel</button>
+          <button class="btn destructive" data-action="confirm-delete">Delete</button>
+        </div>
+      </div>
+    </div>` : "";
+
+  return `
+    <header class="appbar">
+      <div class="appbar-left">
+        <button class="icon-btn" data-action="back-from-detail">${ICON.back}</button>
+        <h1>${esc(p.name)}</h1>
+      </div>
+    </header>
+    <main class="content">
+      <div class="mono-id">id ${esc(p.id)}</div>
+
+      <div class="card row-between">
+        <div>
+          <div class="k-label">Selling price</div>
+          <div class="big-num">$${formatCents(p.priceInCents)}</div>
+        </div>
+        <button class="btn outlined sm" data-action="open-edit">Change price</button>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="align-items:flex-start">
+          <div>
+            <div class="k-label">On shelf</div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px">
+              <span class="big-num">${p.stock.quantity}</span>
+              <span class="meta">of ${p.stock.capacity} shelf capacity</span>
+            </div>
+          </div>
+          <button class="btn outlined sm" data-action="open-restock-detail">Restock</button>
+        </div>
+        <div style="margin:10px 0 8px">${renderStockBar(p.stock.quantity, p.stock.capacity, low, true)}</div>
+        <div class="row-between">
+          <span class="meta">Warns at ${threshold} or fewer (${p.stock.lowStockPercentage}%)</span>
+          ${low ? `<span class="low-badge">LOW STOCK</span>` : ""}
+        </div>
+      </div>
+
+      <div class="section-label">RESTOCK HISTORY (${p.restocks.length})</div>
+      ${restockRows}
+
+      <div class="footer-stack">
+        <button class="btn outlined block" data-action="open-edit">Edit product</button>
+        <button class="btn destructive-outline block" data-action="ask-delete">Delete product</button>
+      </div>
+    </main>
+    ${deleteModal}`;
+}
+
+/* ---------- Screen 3 & 4: ProductFormScreen (add / edit) ---------- */
+function renderProductForm() {
+  const f = state.form;
+  const isEdit = f.mode === "edit";
+  const capNum = parseInt(f.capacity, 10);
+  const hasCap = Number.isInteger(capNum) && capNum > 0;
+  const previewLine = hasCap
+    ? `<div class="dashed-box">
+         <strong>Low-stock warning: ${lowStockThreshold(capNum)} units or fewer</strong>
+         <div class="sub">${isEdit ? "Unchanged by a price edit" : (capNum === 1 ? "A 1-item shelf warns only when empty" : "Calculated as 30% of shelf capacity")}</div>
+       </div>`
+    : `<div class="dashed-box">
+         <strong>Low-stock warning: —</strong>
+         <div class="sub">Enter a shelf capacity to preview the warning line</div>
+       </div>`;
+
+  return `
+    <header class="appbar">
+      <div class="appbar-left">
+        <button class="icon-btn" data-action="cancel-form">${ICON.back}</button>
+        <h1>${isEdit ? "Edit product" : "Add product"}</h1>
+      </div>
+    </header>
+    <main class="content">
+      ${isEdit ? `<div class="hint-italic">Name and capacity are fixed; only the price can change.</div>` : ""}
+      ${f.error ? `<div class="error-banner">${esc(f.error)}</div>` : ""}
+
+      <div class="field">
+        <label for="pfName">Product name</label>
+        <input id="pfName" class="${f.field === "name" ? "has-error" : ""}" value="${esc(f.name)}" placeholder="Coca-Cola Can" ${isEdit ? "disabled" : ""}>
+        ${isEdit ? `<span class="field-hint">Read-only</span>` : ""}
+      </div>
+
+      ${isEdit ? `
+        <div class="field">
+          <label for="pfCap">Shelf capacity</label>
+          <input id="pfCap" type="number" value="${esc(f.capacity)}" disabled>
+          <span class="field-hint">Read-only</span>
+        </div>
+        <div class="field">
+          <label for="pfPrice">Price ($)</label>
+          <input id="pfPrice" class="${f.field === "price" ? "has-error" : ""}" type="number" step="0.01" value="${esc(f.price)}" placeholder="1.50">
+        </div>
+      ` : `
+        <div class="field">
+          <label for="pfPrice">Price ($)</label>
+          <input id="pfPrice" class="${f.field === "price" ? "has-error" : ""}" type="number" step="0.01" value="${esc(f.price)}" placeholder="1.50">
+        </div>
+        <div class="field">
+          <label for="pfCap">Shelf capacity</label>
+          <input id="pfCap" class="${f.field === "capacity" ? "has-error" : ""}" type="number" step="1" value="${esc(f.capacity)}" placeholder="40">
+          <span class="field-hint">How many units fit on the shelf</span>
+        </div>
+      `}
+
+      <div id="thresholdPreview">${previewLine}</div>
+
+      <div class="footer-stack" style="margin-top:8px">
+        <button class="btn block" data-action="save-form">Save</button>
+        <button class="btn outlined block" data-action="cancel-form">Cancel</button>
+      </div>
+    </main>`;
+}
+
+/* ---------- Screen 5: RestockScreen ---------- */
+function renderRestock() {
+  const p = findProduct(state.selectedId);
+  if (!p) return renderProductList();
+  const r = state.restockForm;
+  const maxAdd = p.stock.capacity - p.stock.quantity;
+  const threshold = lowStockThreshold(p.stock.capacity, p.stock.lowStockPercentage);
+
+  return `
+    <header class="appbar">
+      <div class="appbar-left">
+        <button class="icon-btn" data-action="cancel-restock">${ICON.back}</button>
+        <h1>Restock</h1>
+      </div>
+    </header>
+    <main class="content">
+      <div class="card">
+        <div class="product-name">${esc(p.name)}</div>
+        <div class="row-between" style="margin-top:4px">
+          <span class="meta">${p.stock.quantity} of ${p.stock.capacity} on shelf</span>
+          <span class="meta">warns at ${threshold}</span>
+        </div>
+      </div>
+
+      ${r.error ? `<div class="error-banner">${esc(r.error)}</div>` : ""}
+
+      <div class="field">
+        <label for="rsQty">Quantity received</label>
+        <input id="rsQty" type="number" step="1" value="${esc(r.qty)}" placeholder="e.g. 12" class="${r.error ? "has-error" : ""}">
+      </div>
+
+      <div class="field">
+        <label>Quick amounts</label>
+        <div class="quick-row">
+          <button class="btn outlined" data-quick="12">+12</button>
+          <button class="btn outlined" data-quick="${maxAdd}">fill shelf (${maxAdd})</button>
+          <button class="btn outlined" data-quick="24">+24</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rsDay">Delivery date</label>
+        <input id="rsDay" type="date" value="${esc(r.day)}">
+      </div>
+
+      <div id="restockPreview">${buildRestockPreviewHtml(p, r.qty)}</div>
+
+      <div class="footer-stack" style="margin-top:8px">
+        <button class="btn block" data-action="confirm-restock">Confirm restock</button>
+        <button class="btn outlined block" data-action="cancel-restock">Cancel</button>
+      </div>
+    </main>`;
+}
+
+function buildRestockPreviewHtml(p, qtyStr) {
+  const maxAdd = p.stock.capacity - p.stock.quantity;
+  const qty = parseInt(qtyStr, 10);
+  if (!qtyStr || Number.isNaN(qty)) {
+    return `<div class="dashed-box">
+      <strong>Space left on shelf: ${maxAdd}</strong>
+      <div class="sub">Currently ${p.stock.quantity} of ${p.stock.capacity}</div>
+    </div>`;
+  }
+  const next = p.stock.quantity + qty;
+  if (qty <= 0) {
+    return `<div class="dashed-box err">
+      <strong>Quantity must be greater than zero</strong>
+      <div class="sub">Maximum this delivery can be: ${maxAdd}</div>
+    </div>`;
+  }
+  if (next > p.stock.capacity) {
+    return `<div class="dashed-box err">
+      <strong>New stock: ${p.stock.quantity} + ${qty} = ${next} (over ${p.stock.capacity})</strong>
+      <div class="sub">Maximum this delivery can be: ${maxAdd}</div>
+    </div>`;
+  }
+  const thresh = lowStockThreshold(p.stock.capacity, p.stock.lowStockPercentage);
+  const stillLow = next <= thresh;
+  return `<div class="dashed-box ${stillLow ? "warn" : "ok"}">
+    <strong>New stock: ${p.stock.quantity} + ${qty} = ${next} of ${p.stock.capacity}</strong>
+    <div class="sub">${stillLow ? `Still low stock (warns at ${thresh} or fewer)` : `Above the warning line (${thresh})`}</div>
+  </div>`;
+}
+
+/* ---------- Screen 6: LowStockScreen ---------- */
+function renderLowStock() {
+  const items = lowStockProducts();
+  const rows = items.length
+    ? items.map(p => {
+        const pct = stockPercent(p.stock.quantity, p.stock.capacity);
+        const thresh = lowStockThreshold(p.stock.capacity, p.stock.lowStockPercentage);
+        return `
+          <div class="card row-between" style="cursor:pointer" data-open-detail="${p.id}">
+            <div style="flex:1;min-width:0">
+              <div class="product-name">${esc(p.name)}</div>
+              <div class="meta" style="margin:3px 0 8px">${p.stock.quantity} of ${p.stock.capacity} · ${pct}% · warns at ${thresh}</div>
+              ${renderStockBar(p.stock.quantity, p.stock.capacity, true, true)}
+            </div>
+            <button class="btn outlined sm" data-restock-from-low="${p.id}">Restock</button>
+          </div>`;
+      }).join("")
+    : `<div class="dashed-box ok"><strong>All shelves are healthy.</strong><div class="sub">No products are at or below their warning line.</div></div>`;
+
+  return `
+    <header class="appbar">
+      <h1>Low stock</h1>
+    </header>
+    <main class="content">
+      <div class="dashed-box ${items.length ? "warn" : "ok"}">
+        <strong>${items.length} ${items.length === 1 ? "product is" : "products are"} at or below ${items.length === 1 ? "its" : "their"} low-stock warning line</strong>
+      </div>
+      ${items.length ? `<div class="section-label">NEEDS RESTOCKING</div>` : ""}
+      ${rows}
+      ${items.length ? `<div class="hint-italic">Tap a row to open its detail screen</div>` : ""}
+    </main>
+    ${renderBottomNav("lowStock")}`;
+}
+
+/* ---------- Screen 7: SellScreen ---------- */
+function renderSell() {
+  const s = state.sellForm;
+  const p = findProduct(s.productId) || products[0];
+  if (!p) return renderProductList();
+  s.productId = p.id;
+
+  const options = products.map(item =>
+    `<option value="${item.id}" ${item.id === p.id ? "selected" : ""}>${esc(item.name)} (${item.stock.quantity} left)</option>`
+  ).join("");
+
+  return `
+    <header class="appbar">
+      <div class="appbar-left">
+        <button class="icon-btn" data-action="cancel-sell">${ICON.back}</button>
+        <h1>Record sale</h1>
+      </div>
+    </header>
+    <main class="content">
+      <div class="field">
+        <label for="sellProduct">Product</label>
+        <select id="sellProduct">${options}</select>
+        <span class="field-hint">On shelf: ${p.stock.quantity} · $${formatCents(p.priceInCents)} each</span>
+      </div>
+
+      ${s.error ? `<div class="error-banner">${esc(s.error)}</div>` : ""}
+
+      <div class="field">
+        <label for="sellQty">Quantity</label>
+        <input id="sellQty" type="number" step="1" value="${esc(s.qty)}" class="${s.error ? "has-error" : ""}">
+        <div class="stepper">
+          <button class="btn outlined" data-step="-1">−</button>
+          <button class="btn outlined" data-step="1">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sellDay">Sale date</label>
+        <input id="sellDay" type="date" value="${esc(s.day)}">
+      </div>
+
+      <div class="card" id="sellTotalCard">${buildSellTotalHtml(p, s.qty)}</div>
+
+      <div class="footer-stack" style="margin-top:8px">
+        <button class="btn block" data-action="confirm-sell">Confirm sale</button>
+        <button class="btn outlined block" data-action="cancel-sell">Cancel</button>
+      </div>
+    </main>`;
+}
+
+function buildSellTotalHtml(p, qtyStr) {
+  const qty = parseInt(qtyStr, 10);
+  const validNum = Number.isInteger(qty) && qty > 0;
+  const total = validNum ? qty * p.priceInCents : 0;
+  return `
+    <div class="k-label">Total</div>
+    <div class="row-between" style="align-items:baseline;margin-top:2px">
+      <span class="big-num">$${formatCents(total)}</span>
+      <span class="meta">${validNum ? `${qty} × $${formatCents(p.priceInCents)}` : `—`}</span>
+    </div>`;
+}
+
+/* ---------- Screen 8: DailySalesScreen ---------- */
+function renderDailySales() {
+  const daySales = salesForDay(state.salesDay);
+  const totalCents = dayTotalInCents(state.salesDay);
+  const itemsSold = daySales.reduce((sum, s) => sum + s.quantity, 0);
+  const distinctProducts = new Set(daySales.map(s => s.productId)).size;
+  const avgCents = daySales.length ? Math.round(totalCents / daySales.length) : 0;
+  const best = bestDayInfo();
+  const isToday = isSameDay(state.salesDay, new Date().toISOString());
+
+  const rows = daySales.length
+    ? daySales.slice().reverse().map(s => {
+        const deleted = !findProduct(s.productId);
+        return `
+          <div class="card">
+            <div class="row-between">
+              <span class="product-name">${esc(s.productName)}${deleted ? `<span class="deleted-tag">deleted</span>` : ""}</span>
+              <span class="price">$${formatCents(s.quantity * s.unitPriceInCents)}</span>
+            </div>
+            <div class="meta" style="margin-top:2px">${s.quantity} × $${formatCents(s.unitPriceInCents)} · ${formatTime(s.day)}</div>
+          </div>`;
+      }).join("")
+    : `<div class="empty-state">No sales recorded on this day.</div>`;
+
+  return `
+    <header class="appbar">
+      <h1>Daily revenue</h1>
+      <button class="btn outlined sm" data-action="open-sell">Sell</button>
+    </header>
+    <main class="content">
+      <div class="day-picker">
+        <button class="icon-btn" data-shift-day="-1">${ICON.back}</button>
+        <strong>${formatDate(state.salesDay)}${isToday ? " (Today)" : ""}</strong>
+        <button class="icon-btn" data-shift-day="1">${ICON.next}</button>
+      </div>
+
+      <div class="card strong">
+        <div class="k-label">Total revenue</div>
+        <div class="row-between" style="align-items:baseline;margin-top:4px">
+          <span class="big-num" style="font-size:30px">$${formatCents(totalCents)}</span>
+          <span class="meta">${daySales.length} ${daySales.length === 1 ? "sale" : "sales"}</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="k-label">Items sold</div>
+          <div class="v">${itemsSold}</div>
+        </div>
+        <div class="stat-card">
+          <div class="k-label">Products</div>
+          <div class="v">${distinctProducts}</div>
+        </div>
+        <div class="stat-card">
+          <div class="k-label">Avg. sale</div>
+          <div class="v">$${formatCents(avgCents)}</div>
+        </div>
+      </div>
+
+      ${best ? `
+        <div class="dashed-box row-between" style="padding:8px 12px">
+          <span class="meta"><strong>Best day:</strong> ${formatDate(best.day)}</span>
+          <strong style="font-variant-numeric:tabular-nums">$${formatCents(best.cents)}</strong>
+        </div>` : ""}
+
+      <div class="section-label">${isToday ? "SALES TODAY" : "SALES ON THIS DAY"}</div>
+      ${rows}
+    </main>
+    ${renderBottomNav("dailySales")}`;
+}
+
+/* ============================================================================
+   6. Render & Event Wiring
+   ============================================================================ */
+const phoneEl = document.getElementById("phone");
+
+function render() {
+  let html = "";
+  let hasNav = false;
+
+  if (state.screen === "list") { html = renderProductList(); hasNav = true; }
+  else if (state.screen === "detail") { html = renderProductDetail(); }
+  else if (state.screen === "form") { html = renderProductForm(); }
+  else if (state.screen === "restock") { html = renderRestock(); }
+  else if (state.screen === "lowStock") { html = renderLowStock(); hasNav = true; }
+  else if (state.screen === "sell") { html = renderSell(); }
+  else if (state.screen === "dailySales") { html = renderDailySales(); hasNav = true; }
+
+  if (state.snack) {
+    html += `<div class="snackbar ${hasNav ? "" : "no-nav"}">${esc(state.snack)}</div>`;
+  }
+
+  // Keep search cursor smooth when typing
+  const searchFocused = document.activeElement && document.activeElement.id === "searchInput";
+  const searchPos = searchFocused ? document.activeElement.selectionStart : null;
+
+  phoneEl.innerHTML = html;
+
+  if (searchFocused) {
+    const inp = document.getElementById("searchInput");
+    if (inp) {
+      inp.focus();
+      if (searchPos !== null) inp.setSelectionRange(searchPos, searchPos);
+    }
+  }
+}
+
+phoneEl.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.id === "searchInput") {
+    state.searchQuery = t.value;
+    render();
+  } else if (t.id === "pfName") {
+    state.form.name = t.value;
+  } else if (t.id === "pfPrice") {
+    state.form.price = t.value;
+  } else if (t.id === "pfCap") {
+    state.form.capacity = t.value;
+    const capNum = parseInt(t.value, 10);
+    const box = document.getElementById("thresholdPreview");
+    if (box) {
+      box.innerHTML = (Number.isInteger(capNum) && capNum > 0)
+        ? `<div class="dashed-box"><strong>Low-stock warning: ${lowStockThreshold(capNum)} units or fewer</strong><div class="sub">${capNum === 1 ? "A 1-item shelf warns only when empty" : "Calculated as 30% of shelf capacity"}</div></div>`
+        : `<div class="dashed-box"><strong>Low-stock warning: —</strong><div class="sub">Enter a shelf capacity to preview the warning line</div></div>`;
+    }
+  } else if (t.id === "rsQty") {
+    state.restockForm.qty = t.value;
+    const p = findProduct(state.selectedId);
+    const box = document.getElementById("restockPreview");
+    if (p && box) box.innerHTML = buildRestockPreviewHtml(p, t.value);
+  } else if (t.id === "rsDay") {
+    state.restockForm.day = t.value;
+  } else if (t.id === "sellQty") {
+    state.sellForm.qty = t.value;
+    const p = findProduct(state.sellForm.productId);
+    const box = document.getElementById("sellTotalCard");
+    if (p && box) box.innerHTML = buildSellTotalHtml(p, t.value);
+  } else if (t.id === "sellDay") {
+    state.sellForm.day = t.value;
+  }
+});
+
+phoneEl.addEventListener("change", ev => {
+  if (ev.target.id === "sellProduct") {
+    state.sellForm.productId = ev.target.value;
+    state.sellForm.error = "";
+    render();
+  }
+});
+
+phoneEl.addEventListener("click", ev => {
+  const navBtn = ev.target.closest("[data-nav]");
+  if (navBtn) { goTab(navBtn.dataset.nav); return; }
+
+  const restockLowBtn = ev.target.closest("[data-restock-from-low]");
+  if (restockLowBtn) {
+    ev.stopPropagation();
+    openRestock(restockLowBtn.dataset.restockFromLow, "lowStock");
     return;
   }
 
-  host.innerHTML = products.map(p => {
-    const lv = level(p);
-    const label = { crit: "CRITICAL", low: "LOW STOCK", over: "OVERSTOCKED", ok: "" }[lv];
-    const badge = lv === "ok" ? "" : `<span class="badge ${lv}">${label}</span>`;
-    return `
-      <div class="product">
-        <div class="top">
-          <span class="name">${esc(p.name)}</span>
-          <span class="price">${money(p.price)}</span>
-        </div>
-        <div class="meta">${esc(p.id)} · ${p.stock} of ${p.capacity} · ${pct(p).toFixed(0)}% ${badge}</div>
-        <div class="bar ${lv}"><i style="width:${Math.min(100, pct(p))}%"></i></div>
-        <div class="acts">
-          <input type="number" min="1" step="1" placeholder="qty" data-qty="${p.id}">
-          <button class="sec" data-restock="${p.id}">Restock</button>
-          <button data-sell="${p.id}">Sell</button>
-          <input type="number" min="0.01" step="0.01" placeholder="$" data-price="${p.id}" style="width:66px">
-          <button class="sec" data-setprice="${p.id}">Set price</button>
-          <button class="danger" data-del="${p.id}">Delete</button>
-        </div>
-      </div>`;
-  }).join("");
-}
+  const detailBtn = ev.target.closest("[data-open-detail]");
+  if (detailBtn) { openDetail(detailBtn.dataset.openDetail, state.screen); return; }
 
-function renderBoard() {
-  const map = revenueBy(boardPeriod);
-  const top = topPeriod(boardPeriod);
-  $("topPeriod").innerHTML = top
-    ? `<div class="top-period"><div class="k">Best ${boardPeriod}</div>
-         <div class="v">${money(top.v.revenue)}</div>
-         <div class="meta">${top.k} · ${top.v.units} units · ${top.v.count} sales</div></div>`
-    : `<div class="top-period"><div class="k">Best ${boardPeriod}</div>
-         <div class="v">—</div><div class="meta">No sales yet</div></div>`;
-
-  const rows = [...map.entries()].sort((a, b) => b[1].revenue - a[1].revenue);
-  $("boardBody").innerHTML = rows.length
-    ? rows.map(([k, v]) => `<tr><td>${k}</td><td class="n">${money(v.revenue)}</td>
-        <td class="n">${v.units}</td><td class="n">${v.count}</td></tr>`).join("")
-    : `<tr><td colspan="4" class="empty">No sales recorded.</td></tr>`;
-}
-
-function renderHistory() {
-  const pid = $("histFilter").value;
-  const rows = filterHistory(pid).slice().reverse();
-  $("histBody").innerHTML = rows.length
-    ? rows.map(s => {
-        const p = findById(s.productId);
-        const name = p ? p.name : s.productId + " (deleted)";
-        return `<tr><td>${new Date(s.day).toLocaleString()}</td><td>${esc(name)}</td>
-          <td class="n">${s.qty}</td><td class="n">${money(s.unitPrice)}</td>
-          <td class="n">${money(s.qty * s.unitPrice)}</td></tr>`;
-      }).join("")
-    : `<tr><td colspan="5" class="empty">No sales for this filter.</td></tr>`;
-}
-
-function renderAll() { renderDashboard(); renderProducts(); renderBoard(); renderHistory(); }
-function renderDashboard() {
-  let revenue = 0, units = 0;
-  for (const s of sales) { revenue += s.qty * s.unitPrice; units += s.qty; }
-
-  // Overstock is not "needs attention": the shelf is full, nothing to buy.
-  const needAttention = products.filter(p => ["low", "crit"].includes(level(p))).length;
-  const best = topPeriod("day");
-
-  const card = (k, v, s, cls) =>
-    `<div class="kpi ${cls || ""}"><div class="k">${k}</div><div class="v">${v}</div>
-     <div class="s">${s || "&nbsp;"}</div></div>`;
-
-  $("kpis").innerHTML =
-    card("Revenue", money(revenue), `${sales.length} sales`) +
-    card("Units sold", String(units), `${products.length} products`) +
-    card("Needs attention", String(needAttention),
-         needAttention ? "low or critical" : "all healthy",
-         needAttention ? "alert" : "") +
-    card("Best day", best ? money(best.v.revenue) : "—",
-         best ? best.k : "no sales yet") +
-    card("Stock value", money(products.reduce((t, p) => t + p.stock * p.price, 0)),
-         "at current prices");
-
-  const byProduct = new Map();
-  for (const s of sales) {
-    const row = byProduct.get(s.productId) || { units: 0, revenue: 0 };
-    row.units += s.qty;
-    row.revenue += s.qty * s.unitPrice;
-    byProduct.set(s.productId, row);
+  const quickBtn = ev.target.closest("[data-quick]");
+  if (quickBtn) {
+    state.restockForm.qty = quickBtn.dataset.quick;
+    state.restockForm.error = "";
+    render();
+    return;
   }
 
-  const rows = [...byProduct.entries()].sort((a, b) => b[1].revenue - a[1].revenue);
-  const maxRev = rows.length ? rows[0][1].revenue : 0;
+  const stepBtn = ev.target.closest("[data-step]");
+  if (stepBtn) {
+    const cur = parseInt(state.sellForm.qty, 10) || 0;
+    const next = Math.max(0, cur + Number(stepBtn.dataset.step));
+    state.sellForm.qty = String(next);
+    state.sellForm.error = "";
+    render();
+    return;
+  }
 
-  $("topProducts").innerHTML = rows.length
-    ? rows.map(([id, v]) => {
-        const p = findById(id);
-        const name = p ? p.name : id + " (deleted)";
-        const share = revenue > 0 ? (v.revenue / revenue) * 100 : 0;
-        return `<tr><td>${esc(name)}</td><td class="n">${v.units}</td>
-          <td class="n">${money(v.revenue)}</td>
-          <td><div class="share"><i style="width:${maxRev ? (v.revenue / maxRev) * 100 : 0}%"></i></div>
-            <span class="meta">${share.toFixed(0)}%</span></td></tr>`;
-      }).join("")
-    : `<tr><td colspan="4" class="empty">No sales yet.</td></tr>`;
-}
+  const shiftBtn = ev.target.closest("[data-shift-day]");
+  if (shiftBtn) {
+    const d = new Date(state.salesDay);
+    d.setDate(d.getDate() + Number(shiftBtn.dataset.shiftDay));
+    state.salesDay = d.toISOString();
+    render();
+    return;
+  }
 
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+  if (ev.target.id === "deleteBackdrop") {
+    state.showDeleteModal = false;
+    render();
+    return;
+  }
 
-/* ---------------------------------------------------------------- errors */
-function showError(el, msg) {
-  el.textContent = msg;
-  el.classList.remove("hide");
-}
-function clearError(el) { el.classList.add("hide"); el.textContent = ""; }
+  const actBtn = ev.target.closest("[data-action]");
+  if (!actBtn) return;
+  const act = actBtn.dataset.action;
 
-/* ---------------------------------------------------------------- events */
-$("addBtn").addEventListener("click", () => {
-  const box = $("addError");
-  try {
-    addProduct($("fId").value, $("fName").value,
-               parseFloat($("fPrice").value), parseInt($("fCap").value, 10));
-    clearError(box);
-    ["fId","fName","fPrice","fCap"].forEach(k => $(k).value = "");
-    renderAll(); save();
-  } catch (e) { showError(box, e.message); }
-});
-
-$("productList").addEventListener("click", ev => {
-  const t = ev.target;
-  try {
-    if (t.dataset.restock) {
-      const id = t.dataset.restock;
-      const qty = parseInt(document.querySelector(`[data-qty="${id}"]`).value, 10);
-      restock(id, qty);
-    } else if (t.dataset.sell) {
-      const id = t.dataset.sell;
-      const qty = parseInt(document.querySelector(`[data-qty="${id}"]`).value, 10);
-      sell(id, qty);
-    } else if (t.dataset.setprice) {
-      const id = t.dataset.setprice;
-      const price = parseFloat(document.querySelector(`[data-price="${id}"]`).value);
-      changePrice(id, price);
-    } else if (t.dataset.del) {
-      const id = t.dataset.del;
-      const p = findById(id);
-      if (confirm(`Delete "${p.name}"?\n\nPast sales are kept — revenue is not rewritten.`)) {
-        deleteProduct(id);
+  if (act === "open-add") openAddForm();
+  else if (act === "open-sell") openSell();
+  else if (act === "open-edit") openEditForm(state.selectedId);
+  else if (act === "open-restock-detail") openRestock(state.selectedId, "detail");
+  else if (act === "back-from-detail") goTab(state.returnTo === "lowStock" ? "lowStock" : "list");
+  else if (act === "back-tab") goTab(state.lastTab);
+  else if (act === "cancel-form") {
+    if (state.form.mode === "edit") { state.screen = "detail"; render(); }
+    else goTab("list");
+  }
+  else if (act === "save-form") {
+    const f = state.form;
+    try {
+      if (f.mode === "add") {
+        const price = parseFloat(f.price);
+        const cap = Number(f.capacity);
+        const p = addProduct({ name: f.name, price, capacity: cap });
+        state.selectedId = p.id;
+        state.returnTo = "list";
+        state.screen = "detail";
+        showSnack(`Added "${p.name}".`);
+      } else {
+        const price = parseFloat(f.price);
+        changePrice({ productId: state.selectedId, newPrice: price });
+        state.screen = "detail";
+        showSnack("Price updated. Past sales keep their old price.");
       }
-    } else { return; }
-    clearError($("addError"));
-    renderAll(); save();
-  } catch (e) { showError($("addError"), e.message); }
+    } catch (e) {
+      f.error = e.message;
+      f.field = e.message.toLowerCase().includes("name") ? "name"
+        : e.message.toLowerCase().includes("capacity") ? "capacity" : "price";
+      render();
+    }
+  }
+  else if (act === "ask-delete") { state.showDeleteModal = true; render(); }
+  else if (act === "cancel-delete") { state.showDeleteModal = false; render(); }
+  else if (act === "confirm-delete") {
+    const removed = deleteProduct({ productId: state.selectedId });
+    state.showDeleteModal = false;
+    state.selectedId = null;
+    state.screen = "list";
+    state.lastTab = "list";
+    showSnack(`Deleted "${removed.name}". Past sales kept.`);
+  }
+  else if (act === "cancel-restock") {
+    state.screen = state.returnTo === "lowStock" ? "lowStock" : "detail";
+    render();
+  }
+  else if (act === "confirm-restock") {
+    try {
+      const qty = Number(state.restockForm.qty);
+      const dayIso = state.restockForm.day
+        ? fromDateInputValue(state.restockForm.day, new Date().getHours(), new Date().getMinutes())
+        : new Date().toISOString();
+      restock({ productId: state.selectedId, quantity: qty, day: dayIso });
+      state.screen = state.returnTo === "lowStock" ? "lowStock" : "detail";
+      showSnack(`Added +${qty} to stock.`);
+    } catch (e) {
+      state.restockForm.error = e.message;
+      render();
+    }
+  }
+  else if (act === "cancel-sell") {
+    goTab(state.returnTo === "dailySales" ? "dailySales" : "list");
+  }
+  else if (act === "confirm-sell") {
+    try {
+      const qty = Number(state.sellForm.qty);
+      const now = new Date();
+      const dayIso = state.sellForm.day
+        ? fromDateInputValue(state.sellForm.day, now.getHours(), now.getMinutes())
+        : now.toISOString();
+      const rec = sell({ productId: state.sellForm.productId, quantity: qty, day: dayIso });
+      state.salesDay = rec.day;
+      state.screen = "dailySales";
+      state.lastTab = "dailySales";
+      showSnack(`Sold ${rec.quantity} × ${rec.productName} ($${formatCents(rec.quantity * rec.unitPriceInCents)}).`);
+    } catch (e) {
+      state.sellForm.error = e.message;
+      render();
+    }
+  }
 });
 
-$("boardTabs").addEventListener("click", ev => {
-  const p = ev.target.dataset.p;
-  if (!p) return;
-  boardPeriod = p;
-  [...$("boardTabs").children].forEach(b => b.classList.toggle("on", b.dataset.p === p));
-  renderBoard();
+document.getElementById("resetSampleBtn").addEventListener("click", () => {
+  seedStore();
+  state.screen = "list";
+  state.lastTab = "list";
+  state.searchQuery = "";
+  state.salesDay = new Date().toISOString();
+  state.showDeleteModal = false;
+  showSnack("Sample data restored.");
 });
 
-$("histFilter").addEventListener("change", renderHistory);
-
-$("seedBtn").addEventListener("click", () => {
-  try {
-    products = []; sales = [];
-    addProduct("P1", "Coca-Cola Can", 1.50, 40);
-    addProduct("P2", "Lays Chips", 2.00, 24);
-    addProduct("P3", "Water Bottle", 1.00, 30);
-    // stocked to leave one healthy, one low, one critical after the sales below
-    restock("P1", 39); restock("P2", 12); restock("P3", 24);
-
-    // three weeks of sales so the board and dashboard have something to show
-    const base = new Date();
-    const at = (dAgo, hh) => {
-      const d = new Date(base);
-      d.setDate(d.getDate() - dAgo);
-      d.setHours(hh, 0, 0, 0);
-      return d.toISOString();
-    };
-    sell("P1", 6, at(21, 9));  sell("P2", 3, at(21, 11));
-    sell("P1", 9, at(14, 9));  sell("P3", 2, at(14, 10));
-    sell("P1", 12, at(7, 9));  sell("P2", 5, at(7, 12));
-    sell("P1", 4, at(0, 9));   sell("P3", 3, at(0, 10));
-    sell("P2", 2, at(0, 11));
-
-    clearError($("addError"));
-    renderAll(); save();
-  } catch (e) { showError($("addError"), "Sample data failed: " + e.message); }
-});
-
-$("resetBtn").addEventListener("click", () => {
+document.getElementById("clearAllBtn").addEventListener("click", () => {
   if (!confirm("Clear all products and sales?")) return;
-  products = []; sales = [];
-  renderAll(); save();
+  products = [];
+  sales = [];
+  saveStore();
+  state.screen = "list";
+  state.lastTab = "list";
+  state.showDeleteModal = false;
+  showSnack("Cleared all data.");
 });
 
-/* ------------------------------------------------------------------ boot */
-load();
-renderAll();
+/* Boot */
+if (!loadStore()) seedStore();
+render();
 </script>
 </body>
 </html>

@@ -185,7 +185,7 @@ const flows = {
       {
         label: 'Sale recorded → DailySalesScreen',
         screen: 'daily-sales-screen',
-        note: ['Stock is already reduced and dayTotalInCents() includes the sale.', 'Reached again later by tapping "Sales" in the bottom bar.'],
+        note: ['Stock is already reduced and dayTotalInCents() includes the sale.', 'Reached again later by tapping "Revenue" in the bottom bar.'],
         rules: ['SalesService.dayTotalInCents(day)', 'SaleRecord.totalInCents = quantity * unitPriceInCents'],
       },
       { end: 'stock down, revenue up', label: 'End' },

@@ -17,7 +17,8 @@ void main() {
     expect(find.text('8 of 40 on shelf · 20%'), findsOneWidget);
     expect(find.text('LOW STOCK'), findsNWidgets(3));
     expect(find.text('Water Bottle'), findsOneWidget);
-    expect(find.text('Sell'), findsOneWidget);
+    expect(find.text('Sell'), findsNothing);
+    expect(find.text('Record Sale'), findsNothing);
     expect(find.text('+  Add product'), findsOneWidget);
   });
 }

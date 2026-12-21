@@ -1,3 +1,4 @@
+import 'package:market_stall_manager/ui/low_stock_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'store/seed_data.dart';
@@ -8,7 +9,7 @@ void main() {
     MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Market Stall Manager',
-      home: ProductListScreen(inventory: seedInventory()),
+      home: LowStockScreen(inventory: seedInventory(),),
     ),
   );
 }

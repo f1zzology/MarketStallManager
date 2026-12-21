@@ -9,7 +9,7 @@ The repository has four parts:
 | Part                    | Where                    | State                                    |
 | ----------------------- | ------------------------ | ---------------------------------------- |
 | Dart model and services | `lib/model/`, `lib/service/`, `test/` | Working code, 50 unit tests  |
-| Flutter app             | `lib/main.dart`, `lib/ui/`, `lib/store/` | First screen working, 4 store tests + 1 widget test |
+| Flutter app             | `lib/main.dart`, `lib/ui/`, `lib/store/` | First screen working, 1 widget test |
 | UI specification        | `docs/milestone-3/`      | Markdown and SVG only — no Flutter code  |
 | Clickable demo          | `demo/index.html`        | Standalone HTML, opens without a server   |
 
@@ -42,14 +42,14 @@ MarketStallManager/
 │   │   ├── inventory_service.dart   # Products, restocking, stock deduction
 │   │   └── sales_service.dart       # Sales and daily revenue
 │   ├── store/
-│   │   ├── app_store.dart           # AppStore: the only API screens use
 │   │   └── seed_data.dart           # Demo seed data until persistence lands
 │   └── ui/
+│       ├── shared/                  # Reusable widgets (buttons, tiles, nav…)
 │       └── product_list_screen.dart # First screen (product list)
-├── test/                             # 50 unit + 4 store + 1 widget test
+├── test/                             # 50 unit + 1 widget test
 ├── docs/
 │   ├── model.md                      # Every class explained in plain English
-│   ├── flutter-architecture.md       # Layers, folders, owners, AppStore API
+│   ├── flutter-architecture.md       # Layers, folders, owners, service API
 │   ├── milestone-3/                  # UI spec, wireframes and flow sheets
 │   └── MILLESTONE-*.docx / *.pdf      # Submitted milestone reports
 ├── demo/index.html                   # Offline browser demo

@@ -6,9 +6,9 @@ import 'package:market_stall_manager/ui/product_list_screen.dart';
 
 void main() {
   testWidgets('the list shows the sample products', (tester) async {
-    final store = seedStore();
+    final inventory = seedInventory();
     await tester.pumpWidget(
-      MaterialApp(home: ProductListScreen(store: store)),
+      MaterialApp(home: ProductListScreen(inventory: inventory)),
     );
 
     expect(find.text('ALL PRODUCTS (3)'), findsOneWidget);

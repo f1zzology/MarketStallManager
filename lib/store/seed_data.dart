@@ -1,26 +1,27 @@
 import '../model/product.dart';
-import 'app_store.dart';
+import '../service/inventory_service.dart';
 
-AppStore seedStore() {
-  AppStore store = AppStore();
+InventoryService seedInventory() {
+  InventoryService inventory = InventoryService();
   DateTime day = DateTime.now();
 
-  Product coke = store.addProduct(
+  Product coke = inventory.addProduct(
     name: 'Coca-Cola Can',
-    capacity: 40,
+    shelfCapacity: 40,
     price: 1.50,
   );
-  Product chips = store.addProduct(
+  Product chips = inventory.addProduct(
     name: 'Lays Chips',
-    capacity: 24,
+    shelfCapacity: 24,
     price: 2.00,
   );
-  store.addProduct(
+  inventory.addProduct(
     name: 'Water Bottle',
-    capacity: 30,
+    shelfCapacity: 30,
     price: 1.00,
   );
-  store.restock(productId: coke.id, quantity: 8, day: day);
-  store.restock(productId: chips.id, quantity: 2, day: day);
-  return store;
+
+  inventory.restock(productId: coke.id, quantity: 8, day: day);
+  inventory.restock(productId: chips.id, quantity: 2, day: day);
+  return inventory;
 }

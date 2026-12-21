@@ -539,7 +539,7 @@ function esc(str) {
 }
 
 /* ============================================================================
-   2. AppStore (mirrors lib/store/app_store.dart + InventoryService + SalesService)
+   2. Services (mirrors InventoryService + SalesService)
    ============================================================================ */
 let products = []; // { id, name, priceInCents, stock:{capacity,quantity,lowStockPercentage}, restocks:[{day,quantity}] }
 let sales = [];    // { day, productId, productName, quantity, unitPriceInCents }

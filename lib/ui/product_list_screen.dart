@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../model/product.dart';
-import '../store/app_store.dart';
+import '../service/inventory_service.dart';
 import 'shared/app_bottom_navigation.dart';
 import 'shared/app_button.dart';
 import 'shared/app_text_field.dart';
 import 'shared/product_tile.dart';
 
 class ProductListScreen extends StatelessWidget {
-  const ProductListScreen({super.key, required this.store});
+  const ProductListScreen({super.key, required this.inventory});
 
-  final AppStore store;
+  final InventoryService inventory;
 
   @override
   Widget build(BuildContext context) {
-    List<Product> allProduct = store.products;
+    List<Product> allProduct = inventory.products;
 
     return Scaffold(
       appBar: AppBar(

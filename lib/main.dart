@@ -8,7 +8,7 @@ void main() {
     MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Market Stall Manager',
-      home: ProductListScreen(store: seedStore()),
+      home: ProductListScreen(inventory: seedInventory()),
     ),
   );
 }

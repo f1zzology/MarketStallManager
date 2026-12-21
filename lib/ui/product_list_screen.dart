@@ -8,28 +8,17 @@ import 'shared/app_text_field.dart';
 import 'shared/product_tile.dart';
 
 class ProductListScreen extends StatelessWidget {
-  const ProductListScreen({super.key, required this.inventory});
+  const ProductListScreen({super.key, required this.inventory, this.onRevenue});
 
   final InventoryService inventory;
+  final VoidCallback? onRevenue;
 
   @override
   Widget build(BuildContext context) {
     List<Product> allProduct = inventory.products;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Products'),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: AppButton(
-              label: 'Sell',
-              variant: AppButtonVariant.outlined,
-              onPressed: () {},
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Products')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -80,7 +69,11 @@ class ProductListScreen extends StatelessWidget {
       ),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 0,
-        onTap: (_) {},
+        onTap: (index) {
+          if (index == 1) {
+            onRevenue?.call();
+          }
+        },
       ),
     );
   }

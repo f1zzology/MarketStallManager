@@ -136,7 +136,7 @@ flowchart TB
     START(["START"]) --> LIST["ProductListScreen"]
 
     LIST -->|tap Sell| SELL["SellScreen<br/>product, quantity,<br/>sale date, live total"]
-    LIST -->|tap Sales| SALES["DailySalesScreen<br/>day total and<br/>sales list"]
+    LIST -->|tap Revenue| SALES["DailySalesScreen<br/>day total and<br/>sales list"]
 
     SELL -->|tap Confirm sale| QTY{"Quantity<br/>above 0?"}
     QTY -->|yes| STOCK{"Quantity at most<br/>stock on hand?"}
@@ -147,7 +147,7 @@ flowchart TB
     ERR2 -->|fix and retry| SELL
 
     STOCK -->|yes| OK["Sale recorded<br/>price captured,<br/>stock reduced"]
-    OK -->|tap Sales| SALES
+    OK -->|tap Revenue| SALES
     SALES -->|tap Back| END(["END"])
 ```
 

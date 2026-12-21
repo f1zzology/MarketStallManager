@@ -4,13 +4,14 @@ A small offline tool for a market stall, written in Dart. It keeps a product
 catalogue, stock levels, delivery history and daily sales in memory. Nothing
 uses the network: the only package is `uuid`, which makes product ids locally.
 
-The repository has three parts:
+The repository has four parts:
 
-| Part                    | Where                 | State                                    |
-| ----------------------- | --------------------- | ---------------------------------------- |
-| Dart model and services | `lib/`, `test/`   | Working code, 41 tests                   |
-| UI specification        | `docs/milestone-3/` | Markdown and SVG only — no Flutter code |
-| Clickable demo          | `demo/index.html`   | Standalone HTML, opens without a server  |
+| Part                    | Where                    | State                                    |
+| ----------------------- | ------------------------ | ---------------------------------------- |
+| Dart model and services | `lib/model/`, `lib/service/`, `test/` | Working code, 50 unit tests  |
+| Flutter app             | `lib/main.dart`, `lib/ui/`, `lib/store/` | First screen working, 1 widget test |
+| UI specification        | `docs/milestone-3/`      | Markdown and SVG only — no Flutter code  |
+| Clickable demo          | `demo/index.html`        | Standalone HTML, opens without a server   |
 
 ## Quick start
 
@@ -31,18 +32,24 @@ MarketStallManager/
 ├── bin/
 │   └── demo.dart                     # Console demo of the whole flow
 ├── lib/
-│   ├── main.dart                     # Flutter app entry point
+│   ├── main.dart                     # Entry point: store + MaterialApp
 │   ├── model/
 │   │   ├── product.dart             # Product: id, name, price, stock, deliveries
 │   │   ├── stock_item.dart          # Capacity, quantity, derived warn line
 │   │   ├── restock.dart             # One delivery: date and quantity
 │   │   └── sale_record.dart         # One sale: date, product, quantity, price
-│   └── service/
-│       ├── inventory_service.dart   # Products, restocking, stock deduction
-│       └── sales_service.dart       # Sales and daily revenue
-├── test/                             # 50 unit tests + 1 widget test
+│   ├── service/
+│   │   ├── inventory_service.dart   # Products, restocking, stock deduction
+│   │   └── sales_service.dart       # Sales and daily revenue
+│   ├── store/
+│   │   └── seed_data.dart           # Demo seed data until persistence lands
+│   └── ui/
+│       ├── shared/                  # Reusable widgets (buttons, tiles, nav…)
+│       └── product_list_screen.dart # First screen (product list)
+├── test/                             # 50 unit + 1 widget test
 ├── docs/
 │   ├── model.md                      # Every class explained in plain English
+│   ├── flutter-architecture.md       # Layers, folders, owners, service API
 │   ├── milestone-3/                  # UI spec, wireframes and flow sheets
 │   └── MILLESTONE-*.docx / *.pdf      # Submitted milestone reports
 ├── demo/index.html                   # Offline browser demo

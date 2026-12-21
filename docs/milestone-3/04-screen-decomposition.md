@@ -176,7 +176,7 @@ SellScreen
 ```text
 DailySalesScreen
 ├── AppBar
-│   └── Title ("Daily sales")
+│   └── Title ("Daily revenue")
 ├── DayPickerBar (previous / date / next)
 ├── RevenueCard
 │   ├── Label ("Total revenue")

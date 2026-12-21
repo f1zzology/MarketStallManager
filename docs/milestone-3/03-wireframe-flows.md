@@ -51,7 +51,7 @@ generated from one source, so a flow can never show an outdated screen.
 3. *tap "Confirm sale"* → the sale is recorded, stock drops, and
    **DailySalesScreen** shows the new total. The price was captured at the
    moment of sale, so a later price change cannot alter it.
-4. *tap "Sales"* in the bottom bar reaches the same screen for any other day.
+4. *tap "Revenue"* in the bottom bar reaches the same screen for any other day.
 
 ## Error and alternative paths covered
 

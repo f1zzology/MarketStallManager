@@ -5,14 +5,14 @@ from the screen folders (`lib/ui/screens/…`) and their screen-specific widgets
 
 ## Summary
 
-| Widget | Used in | Parameters |
-|---|---|---|
-| `AppButton` | `ProductListScreen`, `ProductDetailScreen`, `ProductFormScreen`, `DeleteProductDialog`, `RestockScreen`, `LowStockScreen`, `SellScreen`, `DailySalesScreen` | `label`, `onPressed`, `variant`, `isEnabled` |
-| `AppTextField` | `ProductListScreen`, `ProductFormScreen`, `RestockScreen`, `SellScreen` | `label`, `controller`, `errorText`, `keyboardType`, `isEnabled` |
-| `ProductTile` | `ProductListScreen`, `LowStockScreen`, `SellScreen` | `name`, `price`, `quantity`, `capacity`, `isLowStock`, `onTap`, `trailing` |
-| `ErrorBanner` | `ProductFormScreen`, `RestockScreen`, `SellScreen`, `DeleteProductDialog` | `message` |
-| `AppBottomNavigation` | `ProductListScreen`, `DailySalesScreen`, `LowStockScreen` | `currentIndex`, `onTap` |
-| `StockLevelBar` | `ProductListScreen`, `LowStockScreen`, `ProductDetailScreen` | `quantity`, `capacity`, `height` |
+| Widget                  | Used in                                                                                                                                                                     | Parameters                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `AppButton`           | `ProductListScreen`, `ProductDetailScreen`, `ProductFormScreen`, `DeleteProductDialog`, `RestockScreen`, `LowStockScreen`, `SellScreen`, `DailySalesScreen` | `label`, `onPressed`, `variant`, `isEnabled`                                     |
+| `AppTextField`        | `ProductListScreen`, `ProductFormScreen`, `RestockScreen`, `SellScreen`                                                                                             | `label`, `controller`, `errorText`, `keyboardType`, `isEnabled`                |
+| `ProductTile`         | `ProductListScreen`, `LowStockScreen`, `SellScreen`                                                                                                                   | `name`, `price`, `quantity`, `capacity`, `isLowStock`, `onTap`, `trailing` |
+| `ErrorBanner`         | `ProductFormScreen`, `RestockScreen`, `SellScreen`, `DeleteProductDialog`                                                                                           | `message`                                                                              |
+| `AppBottomNavigation` | `ProductListScreen`, `DailySalesScreen`, `LowStockScreen`                                                                                                             | `currentIndex`, `onTap`                                                              |
+| `StockLevelBar`       | `ProductListScreen`, `LowStockScreen`, `ProductDetailScreen`                                                                                                          | `quantity`, `capacity`, `height`                                                   |
 
 ## Folder layout
 
@@ -57,10 +57,10 @@ lib/ui/
 The single button used everywhere, so pressed, disabled and destructive states
 are defined once.
 
-|            |                                                                                                                                                                                           |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Used in    |  `ProductListScreen`, `ProductDetailScreen`, `ProductFormScreen`, `DeleteProductDialog`, `RestockScreen`, `LowStockScreen`, `SellScreen`, `DailySalesScreen` (day picker) |
-| Parameters | `label` (String), `onPressed` (VoidCallback?), `variant` (`primary` / `secondary` / `destructive` / `outlined`, default `primary`), `isEnabled` (bool, default true)    |
+|            |                                                                                                                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Used in    | `ProductListScreen`, `ProductDetailScreen`, `ProductFormScreen`, `DeleteProductDialog`, `RestockScreen`, `LowStockScreen`, `SellScreen`, `DailySalesScreen` (day picker) |
+| Parameters | `label` (String), `onPressed` (VoidCallback?), `variant` (`primary` / `secondary` / `destructive` / `outlined`, default `primary`), `isEnabled` (bool, default true)   |
 
 ### AppTextField
 
@@ -69,7 +69,7 @@ search. Shows its own validation message under the field.
 
 |            |                                                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Used in    | `ProductListScreen` (search), `ProductFormScreen` (three fields, two locked in edit mode), `RestockScreen` (quantity), `SellScreen` (quantity) |
+| Used in    | `ProductListScreen` (search), `ProductFormScreen` (three fields, two locked in edit mode), `RestockScreen` (quantity), `SellScreen` (quantity)                  |
 | Parameters | `label` (String), `controller` (TextEditingController), `errorText` (String?), `keyboardType` (TextInputType, default text), `isEnabled` (bool, default true) |
 
 ### ProductTile
@@ -92,9 +92,9 @@ The proportional bar on a product row: width = `quantity / capacity`, clamped
 at 100%. Shared by `ProductTile`, `LowStockTile` and the detail screen's stock
 card, so "how full is the shelf" looks the same everywhere.
 
-|            |                                                          |
-| ---------- | -------------------------------------------------------- |
-| Used in    | `ProductListScreen`, `LowStockScreen`, `ProductDetailScreen` |
+|            |                                                                        |
+| ---------- | ---------------------------------------------------------------------- |
+| Used in    | `ProductListScreen`, `LowStockScreen`, `ProductDetailScreen`     |
 | Parameters | `quantity` (int), `capacity` (int), `height` (double, default 6) |
 
 ### ErrorBanner

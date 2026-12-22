@@ -27,4 +27,12 @@ class StockItem {
       lowStockPercentage: _lowStockPercentage,
     );
   }
+
+  StockItem withLowStockPercentage(int lowStockPercentage) {
+    return StockItem(
+      _capacity,
+      quantity: _quantity,
+      lowStockPercentage: lowStockPercentage,
+    );
+  }
 }

@@ -39,6 +39,16 @@ class Product {
     );
   }
 
+  Product withName(String newName) {
+    return Product._copy(
+      id: _id,
+      name: newName,
+      priceInCents: _priceInCents,
+      stock: _stock,
+      restocks: _restocks,
+    );
+  }
+
   Product withStock(StockItem newStock) {
     return Product._copy(
       id: _id,

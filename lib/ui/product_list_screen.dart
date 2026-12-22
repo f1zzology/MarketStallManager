@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../model/product.dart';
 import '../service/inventory_service.dart';
 import 'add_product_screen.dart';
+import 'product_detail_screen.dart';
 import 'shared/app_bottom_navigation.dart';
 import 'shared/app_button.dart';
 import 'shared/app_text_field.dart';
@@ -51,7 +52,22 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 quantity: product.stock.quantity,
                 capacity: product.stock.capacity,
                 isLowStock: product.stock.isLowStock,
-                onTap: () {},
+                onTap: () async {
+                  final changed = await Navigator.of(context).push<bool>(
+                    MaterialPageRoute(
+                      builder: (_) => ProductDetailScreen(
+                        inventory: widget.inventory,
+                        productId: product.id,
+                        onChanged: () {
+                          if (mounted) setState(() {});
+                        },
+                      ),
+                    ),
+                  );
+                  if (changed == true && mounted) {
+                    setState(() {});
+                  }
+                },
               ),
               const SizedBox(height: 8),
             ],

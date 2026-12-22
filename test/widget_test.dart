@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:market_stall_manager/store/seed_data.dart';
+import 'package:market_stall_manager/ui/add_product_screen.dart';
 import 'package:market_stall_manager/ui/product_list_screen.dart';
 
 void main() {
@@ -20,5 +21,61 @@ void main() {
     expect(find.text('Sell'), findsNothing);
     expect(find.text('Record Sale'), findsNothing);
     expect(find.text('+  Add product'), findsOneWidget);
+  });
+
+  testWidgets('default add product values can be saved', (tester) async {
+    final inventory = seedInventory();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AddProductScreen(inventory: inventory),
+      ),
+    );
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(inventory.products.length, 4);
+    expect(inventory.findByName('Coke'), isNotNull);
+  });
+
+  testWidgets('editing a field clears a previous validation error',
+      (tester) async {
+    final inventory = seedInventory();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AddProductScreen(inventory: inventory),
+      ),
+    );
+
+    await tester.enterText(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField && widget.decoration?.labelText == 'Price',
+      ),
+      '0',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+
+    expect(
+      find.text('Product price must be greater than zero'),
+      findsOneWidget,
+    );
+
+    await tester.enterText(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField && widget.decoration?.labelText == 'Price',
+      ),
+      '2.00',
+    );
+    await tester.pump();
+
+    expect(
+      find.text('Product price must be greater than zero'),
+      findsNothing,
+    );
   });
 }

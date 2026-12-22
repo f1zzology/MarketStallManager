@@ -62,6 +62,36 @@ class InventoryService {
     return newProduct;
   }
 
+  Product changeName({required String productId, required String newName}) {
+    if (newName.trim().isEmpty) {
+      throw Exception('Product name must not be empty');
+    }
+    final duplicate = findByName(newName);
+    if (duplicate != null && duplicate.id != productId) {
+      throw Exception('A product named "$newName" already exists');
+    }
+    final index = indexOf(productId);
+    final newProduct = _products[index].withName(_cleanName(newName));
+    _products[index] = newProduct;
+    return newProduct;
+  }
+
+  Product changeLowStockPercentage({
+    required String productId,
+    required int lowStockPercentage,
+  }) {
+    if (lowStockPercentage < 0 || lowStockPercentage > 100) {
+      throw Exception('Low-stock percentage must be between 0 and 100');
+    }
+    final index = indexOf(productId);
+    final oldProduct = _products[index];
+    final newProduct = oldProduct.withStock(
+      oldProduct.stock.withLowStockPercentage(lowStockPercentage),
+    );
+    _products[index] = newProduct;
+    return newProduct;
+  }
+
   Restock restock({
     required String productId,
     required int quantity,

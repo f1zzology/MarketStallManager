@@ -1,6 +1,6 @@
 import 'package:market_stall_manager/service/sales_service.dart';
-import 'package:market_stall_manager/ui/revenue_list_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:market_stall_manager/ui/product_list_screen.dart';
 
 import 'store/seed_data.dart';
 
@@ -12,7 +12,7 @@ void main() {
     MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Market Stall Manager',
-      home: RevenueListScreen(inventory: inventory, sales: sales),
+      home: ProductListScreen(inventory: inventory),
     ),
   );
 }

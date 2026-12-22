@@ -2,20 +2,26 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/product.dart';
 import '../service/inventory_service.dart';
+import 'add_product_screen.dart';
 import 'shared/app_bottom_navigation.dart';
 import 'shared/app_button.dart';
 import 'shared/app_text_field.dart';
 import 'shared/product_tile.dart';
 
-class ProductListScreen extends StatelessWidget {
+class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key, required this.inventory, this.onRevenue});
 
   final InventoryService inventory;
   final VoidCallback? onRevenue;
 
   @override
+  State<ProductListScreen> createState() => _ProductListScreenState();
+}
+
+class _ProductListScreenState extends State<ProductListScreen> {
+  @override
   Widget build(BuildContext context) {
-    List<Product> allProduct = inventory.products;
+    List<Product> allProduct = widget.inventory.products;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Products')),
@@ -62,7 +68,17 @@ class ProductListScreen extends StatelessWidget {
             AppButton(
               label: '+  Add product',
               variant: AppButtonVariant.outlined,
-              onPressed: () {},
+              onPressed: () async {
+                final added = await Navigator.of(context).push<bool>(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        AddProductScreen(inventory: widget.inventory),
+                  ),
+                );
+                if (added == true && mounted) {
+                  setState(() {});
+                }
+              },
             ),
           ],
         ),
@@ -71,7 +87,7 @@ class ProductListScreen extends StatelessWidget {
         currentIndex: 0,
         onTap: (index) {
           if (index == 1) {
-            onRevenue?.call();
+            widget.onRevenue?.call();
           }
         },
       ),

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:market_stall_manager/store/seed_data.dart';
 import 'package:market_stall_manager/ui/add_product_screen.dart';
+import 'package:market_stall_manager/ui/edit_product_screen.dart';
 import 'package:market_stall_manager/ui/product_list_screen.dart';
 
 void main() {
@@ -77,5 +78,38 @@ void main() {
       find.text('Product price must be greater than zero'),
       findsNothing,
     );
+  });
+
+  testWidgets('invalid cents do not partially save an edit', (tester) async {
+    final inventory = seedInventory();
+    final product = inventory.products.first;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: EditProductScreen(inventory: inventory, product: product),
+      ),
+    );
+
+    await tester.enterText(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText == 'Product name',
+      ),
+      'Changed name',
+    );
+    await tester.enterText(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField && widget.decoration?.labelText == 'Price',
+      ),
+      '0.001',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+
+    expect(
+        find.text('Product price must be at least one cent'), findsOneWidget);
+    expect(inventory.findById(product.id)?.name, 'Coca-Cola Can');
   });
 }

@@ -86,6 +86,11 @@ class _EditProductScreenState extends State<EditProductScreen> {
           () => _validationError = 'Product price must be greater than zero');
       return;
     }
+    if (centsFromDollars(price) <= 0) {
+      setState(
+          () => _validationError = 'Product price must be at least one cent');
+      return;
+    }
     if (threshold == null || threshold < 0 || threshold > 100) {
       setState(() {
         _validationError = 'Low-stock percentage must be between 0 and 100';
@@ -155,10 +160,10 @@ class _EditProductScreenState extends State<EditProductScreen> {
                   const TextInputType.numberWithOptions(decimal: true),
             ),
             const SizedBox(height: 16),
-            const AppSectionHeader(label: 'LOW STOCK THRESHOLD'),
+            const AppSectionHeader(label: 'LOW STOCK (%)'),
             const SizedBox(height: 8),
             AppTextField(
-              label: 'Low stock threshold',
+              label: 'Low stock percentage',
               controller: _thresholdController,
               keyboardType: TextInputType.number,
             ),

@@ -9,6 +9,7 @@ class AppTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.isEnabled = true,
     this.prefixIcon,
+    this.onChanged,
   });
 
   final String label;
@@ -17,6 +18,7 @@ class AppTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final bool isEnabled;
   final IconData? prefixIcon;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +26,7 @@ class AppTextField extends StatelessWidget {
       controller: controller,
       enabled: isEnabled,
       keyboardType: keyboardType,
+      onChanged: onChanged,
       decoration: InputDecoration(
         labelText: prefixIcon == null ? label : null,
         hintText: prefixIcon != null ? label : null,

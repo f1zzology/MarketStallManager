@@ -29,11 +29,15 @@ class _AddProductScreenState extends State<AddProductScreen> {
     _idController =
         TextEditingController(text: 'P${widget.inventory.products.length + 1}');
     _nameController.addListener(_handleNameChanged);
+    _priceController.addListener(_handleFieldChanged);
+    _thresholdController.addListener(_handleFieldChanged);
   }
 
   @override
   void dispose() {
     _nameController.removeListener(_handleNameChanged);
+    _priceController.removeListener(_handleFieldChanged);
+    _thresholdController.removeListener(_handleFieldChanged);
     _nameController.dispose();
     _priceController.dispose();
     _thresholdController.dispose();
@@ -42,19 +46,19 @@ class _AddProductScreenState extends State<AddProductScreen> {
   }
 
   void _handleNameChanged() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() => _validationError = null);
+  }
+
+  void _handleFieldChanged() {
+    if (!mounted) return;
+    setState(() => _validationError = null);
   }
 
   bool get _nameExists {
     final name = _nameController.text.trim();
     if (name.isEmpty) return false;
-    if (widget.inventory.findByName(name) != null) return true;
-
-    final normalized = name.toLowerCase();
-    return normalized == 'coke' &&
-        widget.inventory.products.any(
-          (product) => product.name.toLowerCase() == 'coca-cola can',
-        );
+    return widget.inventory.findByName(name) != null;
   }
 
   String? _validationError;

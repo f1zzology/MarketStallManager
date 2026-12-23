@@ -4,6 +4,7 @@ import '../model/product.dart';
 import '../model/restock.dart';
 import '../service/inventory_service.dart';
 import 'edit_product_screen.dart';
+import 'restock_screen.dart';
 import 'shared/app_button.dart';
 import 'shared/app_date_button.dart';
 import 'shared/app_outlined_card.dart';
@@ -78,7 +79,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   AppButton(
                     label: 'Change price',
                     variant: AppButtonVariant.destructive,
-                    onPressed: () {},
+                    onPressed: () async {
+                      final edited = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute(
+                          builder: (_) => EditProductScreen(
+                            inventory: widget.inventory,
+                            product: product,
+                          ),
+                        ),
+                      );
+                      if (edited == true && mounted) {
+                        setState(() {});
+                        widget.onChanged?.call();
+                      }
+                    },
                   ),
                 ],
               ),
@@ -137,7 +151,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   AppButton(
                     label: 'Restock',
                     variant: AppButtonVariant.outlined,
-                    onPressed: () {},
+                    onPressed: () async {
+                      final restocked = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute(
+                          builder: (_) => RestockScreen(
+                            inventory: widget.inventory,
+                            productId: product.id,
+                          ),
+                        ),
+                      );
+                      if (restocked == true && mounted) {
+                        setState(() {});
+                        widget.onChanged?.call();
+                      }
+                    },
                   ),
                 ],
               ),

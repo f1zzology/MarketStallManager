@@ -12,11 +12,18 @@ import 'shared/app_outlined_card.dart';
 import 'shared/app_section_header.dart';
 
 class RevenueListScreen extends StatefulWidget {
-  const RevenueListScreen({super.key, required this.inventory, required this.sales, this.onProducts});
+  const RevenueListScreen({
+    super.key,
+    required this.inventory,
+    required this.sales,
+    this.onProducts,
+    this.onLowStock,
+  });
 
   final InventoryService inventory;
   final SalesService sales;
   final VoidCallback? onProducts;
+  final VoidCallback? onLowStock;
 
   @override
   State<RevenueListScreen> createState() => _RevenueListScreenState();
@@ -172,6 +179,8 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
         onTap: (index) {
           if (index == 0) {
             widget.onProducts?.call();
+          } else if (index == 2) {
+            widget.onLowStock?.call();
           }
         },
       ),

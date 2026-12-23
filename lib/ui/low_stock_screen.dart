@@ -2,18 +2,43 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/product.dart';
 import '../service/inventory_service.dart';
+import 'restock_screen.dart';
 import 'shared/app_bottom_navigation.dart';
 import 'shared/app_button.dart';
 import 'shared/stock_level_bar.dart';
 
-class LowStockScreen extends StatelessWidget {
-  const LowStockScreen({super.key, required this.inventory});
+class LowStockScreen extends StatefulWidget {
+  const LowStockScreen({
+    super.key,
+    required this.inventory,
+    this.onProducts,
+    this.onRevenue,
+  });
 
   final InventoryService inventory;
+  final VoidCallback? onProducts;
+  final VoidCallback? onRevenue;
+
+  @override
+  State<LowStockScreen> createState() => _LowStockScreenState();
+}
+
+class _LowStockScreenState extends State<LowStockScreen> {
+  Future<void> _openRestock(Product product) async {
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => RestockScreen(
+          inventory: widget.inventory,
+          productId: product.id,
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
-    List<Product> lowProducts = inventory.lowStockProducts();
+    List<Product> lowProducts = widget.inventory.lowStockProducts();
 
     return Scaffold(
       appBar: AppBar(
@@ -87,7 +112,7 @@ class LowStockScreen extends StatelessWidget {
                       AppButton(
                         label: 'Restock',
                         variant: AppButtonVariant.outlined,
-                        onPressed: () {},
+                        onPressed: () => _openRestock(product),
                       ),
                     ],
                   ),
@@ -100,7 +125,13 @@ class LowStockScreen extends StatelessWidget {
       ),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 2,
-        onTap: (_) {},
+        onTap: (index) {
+          if (index == 0) {
+            widget.onProducts?.call();
+          } else if (index == 1) {
+            widget.onRevenue?.call();
+          }
+        },
       ),
     );
   }

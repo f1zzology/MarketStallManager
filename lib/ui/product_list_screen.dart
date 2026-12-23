@@ -10,10 +10,16 @@ import 'shared/app_text_field.dart';
 import 'shared/product_tile.dart';
 
 class ProductListScreen extends StatefulWidget {
-  const ProductListScreen({super.key, required this.inventory, this.onRevenue});
+  const ProductListScreen({
+    super.key,
+    required this.inventory,
+    this.onRevenue,
+    this.onLowStock,
+  });
 
   final InventoryService inventory;
   final VoidCallback? onRevenue;
+  final VoidCallback? onLowStock;
 
   @override
   State<ProductListScreen> createState() => _ProductListScreenState();
@@ -104,6 +110,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
         onTap: (index) {
           if (index == 1) {
             widget.onRevenue?.call();
+          } else if (index == 2) {
+            widget.onLowStock?.call();
           }
         },
       ),

@@ -1,92 +1,67 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../model/stock_item.dart';
 import '../service/inventory_service.dart';
+import 'shared/app_button.dart';
+import 'shared/app_outlined_card.dart';
 import 'shared/app_section_header.dart';
 import 'shared/app_text_field.dart';
 import 'shared/error_banner.dart';
 
 class AddProductScreen extends StatefulWidget {
-  const AddProductScreen({super.key, required this.inventory});
+  const AddProductScreen({
+    super.key,
+    required this.inventory,
+    this.onChanged,
+  });
 
   final InventoryService inventory;
+  final VoidCallback? onChanged;
 
   @override
   State<AddProductScreen> createState() => _AddProductScreenState();
 }
 
 class _AddProductScreenState extends State<AddProductScreen> {
-  late final TextEditingController _nameController;
-  late final TextEditingController _priceController;
-  late final TextEditingController _thresholdController;
-  late final TextEditingController _idController;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameController = TextEditingController(text: 'Coke');
-    _priceController = TextEditingController(text: '1.50');
-    _thresholdController = TextEditingController(text: '5');
-    _idController =
-        TextEditingController(text: 'P${widget.inventory.products.length + 1}');
-    _nameController.addListener(_handleNameChanged);
-    _priceController.addListener(_handleFieldChanged);
-    _thresholdController.addListener(_handleFieldChanged);
-  }
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _priceController = TextEditingController();
+  final TextEditingController _capacityController = TextEditingController();
+  String _errorMessage = '';
 
   @override
   void dispose() {
-    _nameController.removeListener(_handleNameChanged);
-    _priceController.removeListener(_handleFieldChanged);
-    _thresholdController.removeListener(_handleFieldChanged);
     _nameController.dispose();
     _priceController.dispose();
-    _thresholdController.dispose();
-    _idController.dispose();
+    _capacityController.dispose();
     super.dispose();
   }
 
-  void _handleNameChanged() {
-    if (!mounted) return;
-    setState(() => _validationError = null);
+  void _clearError(String value) {
+    setState(() {
+      _errorMessage = '';
+    });
   }
-
-  void _handleFieldChanged() {
-    if (!mounted) return;
-    setState(() => _validationError = null);
-  }
-
-  bool get _nameExists {
-    final name = _nameController.text.trim();
-    if (name.isEmpty) return false;
-    return widget.inventory.findByName(name) != null;
-  }
-
-  String? _validationError;
 
   void _save() {
     final name = _nameController.text.trim();
     final price = double.tryParse(_priceController.text.trim());
-    final threshold = int.tryParse(_thresholdController.text.trim());
+    final capacity = int.tryParse(_capacityController.text.trim());
 
-    if (_nameExists) {
+    if (name.isEmpty) {
       setState(() {
-        _validationError =
-            'A product named "${_nameController.text.trim()}" already exists';
+        _errorMessage = 'Product name must not be empty';
       });
       return;
     }
-    if (name.isEmpty) {
-      setState(() => _validationError = 'Product name must not be empty');
-      return;
-    }
-    if (price == null || !price.isFinite || price <= 0) {
-      setState(
-          () => _validationError = 'Product price must be greater than zero');
-      return;
-    }
-    if (threshold == null || threshold < 0 || threshold > 100) {
+    if (price == null) {
       setState(() {
-        _validationError = 'Low-stock percentage must be between 0 and 100';
+        _errorMessage = 'Product price must be greater than zero';
+      });
+      return;
+    }
+    if (capacity == null) {
+      setState(() {
+        _errorMessage = 'Shelf capacity must be greater than zero';
       });
       return;
     }
@@ -95,52 +70,50 @@ class _AddProductScreenState extends State<AddProductScreen> {
       widget.inventory.addProduct(
         name: name,
         price: price,
-        shelfCapacity: 100,
-        lowStockPercentage: threshold,
+        shelfCapacity: capacity,
       );
+      widget.onChanged?.call();
       Navigator.of(context).pop(true);
     } catch (error) {
-      setState(() => _validationError = error.toString());
+      String message = error.toString();
+      if (message.startsWith('Exception: ')) {
+        message = message.substring('Exception: '.length);
+      }
+      setState(() {
+        _errorMessage = message;
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final capacity = int.tryParse(_capacityController.text.trim());
+    bool hasCapacity = false;
+    String warningText = 'Enter shelf capacity to see the low-stock warning';
+
+    if (capacity != null && capacity > 0) {
+      hasCapacity = true;
+      final threshold = StockItem(capacity).lowStockThreshold;
+      warningText = 'Low-stock warning: $threshold units or fewer';
+    }
+
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: const Text('Add Product'),
-      ),
+      appBar: AppBar(title: const Text('Add product')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_nameExists)
-              ErrorBanner(
-                message:
-                    '* A product named "${_nameController.text.trim()}" already exists',
-              )
-            else if (_validationError != null)
-              ErrorBanner(message: _validationError!),
-            if (_nameExists || _validationError != null)
+            if (_errorMessage != '')
+              ErrorBanner(message: _errorMessage),
+            if (_errorMessage != '')
               const SizedBox(height: 16),
-            const AppSectionHeader(label: 'PRODUCT ID'),
-            const SizedBox(height: 8),
-            AppTextField(
-              label: 'Product ID',
-              controller: _idController,
-              isEnabled: false,
-            ),
-            const SizedBox(height: 16),
             const AppSectionHeader(label: 'PRODUCT NAME'),
             const SizedBox(height: 8),
             AppTextField(
               label: 'Product name',
               controller: _nameController,
+              onChanged: _clearError,
             ),
             const SizedBox(height: 16),
             const AppSectionHeader(label: 'PRICE (\$)'),
@@ -150,30 +123,50 @@ class _AddProductScreenState extends State<AddProductScreen> {
               controller: _priceController,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
+              onChanged: _clearError,
             ),
             const SizedBox(height: 16),
-            const AppSectionHeader(label: 'LOW STOCK THRESHOLD'),
+            const AppSectionHeader(label: 'SHELF CAPACITY'),
             const SizedBox(height: 8),
             AppTextField(
-              label: 'Low stock threshold',
-              controller: _thresholdController,
+              label: 'Shelf capacity',
+              controller: _capacityController,
               keyboardType: TextInputType.number,
+              onChanged: _clearError,
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'How many units fit on the shelf',
+              style: TextStyle(fontSize: 12, color: Colors.black54),
             ),
             const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: _save,
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
+            AppOutlinedCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(warningText),
+                  if (hasCapacity)
+                    const SizedBox(height: 4),
+                  if (hasCapacity)
+                    const Text(
+                      'Calculated as 30% of shelf capacity',
+                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                    ),
+                ],
               ),
-              child: const Text('Save'),
             ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
-              ),
-              child: const Text('Cancel'),
+            const SizedBox(height: 24),
+            AppButton(
+              label: 'Save',
+              onPressed: _save,
+            ),
+            const SizedBox(height: 8),
+            AppButton(
+              label: 'Cancel',
+              variant: AppButtonVariant.secondary,
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
             ),
           ],
         ),

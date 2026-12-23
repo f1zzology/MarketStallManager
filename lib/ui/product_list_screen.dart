@@ -22,13 +22,57 @@ class ProductListScreen extends StatefulWidget {
   final VoidCallback? onLowStock;
 
   @override
-  State<ProductListScreen> createState() => _ProductListScreenState();
+  State<ProductListScreen> createState() {
+    return _ProductListScreenState();
+  }
 }
 
 class _ProductListScreenState extends State<ProductListScreen> {
+  String _searchText = '';
+
   @override
   Widget build(BuildContext context) {
     List<Product> allProduct = widget.inventory.products;
+    String query = _searchText.trim().toLowerCase();
+
+    List<Product> shownProducts = [];
+    for (Product product in allProduct) {
+      if (query == '' || product.name.toLowerCase().contains(query)) {
+        shownProducts.add(product);
+      }
+    }
+
+    String heading = 'ALL PRODUCTS (${shownProducts.length})';
+    if (query != '') {
+      heading = 'SEARCH RESULTS (${shownProducts.length})';
+    }
+
+    List<Widget> productTiles = [];
+    for (Product product in shownProducts) {
+      productTiles.add(
+        ProductTile(
+          name: product.name,
+          priceInCents: product.priceInCents,
+          quantity: product.stock.quantity,
+          capacity: product.stock.capacity,
+          isLowStock: product.stock.isLowStock,
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => ProductDetailScreen(
+                  inventory: widget.inventory,
+                  productId: product.id,
+                  onChanged: () {
+                    if (mounted) setState(() {});
+                  },
+                ),
+              ),
+            );
+          },
+        ),
+      );
+      productTiles.add(const SizedBox(height: 8));
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Products')),
@@ -37,13 +81,18 @@ class _ProductListScreenState extends State<ProductListScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const AppTextField(
+            AppTextField(
               label: 'Search products',
               prefixIcon: Icons.search,
+              onChanged: (value) {
+                setState(() {
+                  _searchText = value;
+                });
+              },
             ),
             const SizedBox(height: 16),
             Text(
-              'ALL PRODUCTS (${allProduct.length})',
+              heading,
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
@@ -51,32 +100,16 @@ class _ProductListScreenState extends State<ProductListScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            for (Product product in allProduct) ...[
-              ProductTile(
-                name: product.name,
-                priceInCents: product.priceInCents,
-                quantity: product.stock.quantity,
-                capacity: product.stock.capacity,
-                isLowStock: product.stock.isLowStock,
-                onTap: () async {
-                  final changed = await Navigator.of(context).push<bool>(
-                    MaterialPageRoute(
-                      builder: (_) => ProductDetailScreen(
-                        inventory: widget.inventory,
-                        productId: product.id,
-                        onChanged: () {
-                          if (mounted) setState(() {});
-                        },
-                      ),
-                    ),
-                  );
-                  if (changed == true && mounted) {
-                    setState(() {});
-                  }
-                },
+            if (shownProducts.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Text('No products found'),
+              )
+            else
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: productTiles,
               ),
-              const SizedBox(height: 8),
-            ],
             const SizedBox(height: 8),
             const Text(
               'Tap a product to open its detail screen',
@@ -90,16 +123,17 @@ class _ProductListScreenState extends State<ProductListScreen> {
             AppButton(
               label: '+  Add product',
               variant: AppButtonVariant.outlined,
-              onPressed: () async {
-                final added = await Navigator.of(context).push<bool>(
+              onPressed: () {
+                Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) =>
-                        AddProductScreen(inventory: widget.inventory),
+                    builder: (_) => AddProductScreen(
+                      inventory: widget.inventory,
+                      onChanged: () {
+                        if (mounted) setState(() {});
+                      },
+                    ),
                   ),
                 );
-                if (added == true && mounted) {
-                  setState(() {});
-                }
               },
             ),
           ],

@@ -208,7 +208,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const _SquareIconButton(icon: Icons.filter_list),
                       ],
                     ),
                     const SizedBox(height: 16),

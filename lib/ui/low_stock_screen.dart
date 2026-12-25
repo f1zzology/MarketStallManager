@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/product.dart';
 import '../service/inventory_service.dart';
+import '../service/sales_service.dart';
+import 'add_product_screen.dart';
+import 'record_sale_screen.dart';
 import 'restock_screen.dart';
 import 'shared/app_bottom_navigation.dart';
 import 'shared/app_button.dart';
@@ -11,11 +14,13 @@ class LowStockScreen extends StatefulWidget {
   const LowStockScreen({
     super.key,
     required this.inventory,
+    required this.sales,
     this.onProducts,
     this.onRevenue,
   });
 
   final InventoryService inventory;
+  final SalesService sales;
   final VoidCallback? onProducts;
   final VoidCallback? onRevenue;
 
@@ -31,6 +36,28 @@ class _LowStockScreenState extends State<LowStockScreen> {
           inventory: widget.inventory,
           productId: product.id,
         ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  void _openAddProduct() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AddProductScreen(
+          inventory: widget.inventory,
+          onChanged: () {
+            if (mounted) setState(() {});
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openRecordSale() async {
+    await Navigator.of(context).push<DateTime>(
+      MaterialPageRoute(
+        builder: (_) => RecordSaleScreen(sales: widget.sales),
       ),
     );
     if (mounted) setState(() {});
@@ -128,6 +155,9 @@ class _LowStockScreenState extends State<LowStockScreen> {
       ),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 2,
+        lowStockCount: lowProducts.length,
+        onAddProduct: _openAddProduct,
+        onSell: _openRecordSale,
         onTap: (index) {
           if (index == 0) {
             widget.onProducts?.call();

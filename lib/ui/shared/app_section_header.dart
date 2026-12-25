@@ -15,8 +15,9 @@ class AppSectionHeader extends StatelessWidget {
     return Text(
       label,
       style: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.bold,
+        fontSize: 11,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.6,
         color: color,
       ),
     );

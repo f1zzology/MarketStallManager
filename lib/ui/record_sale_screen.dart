@@ -97,6 +97,7 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
     final products = widget.sales.inventory.products;
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),

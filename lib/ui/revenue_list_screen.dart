@@ -70,7 +70,10 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
         daySales.isEmpty ? 0 : (totalCents / daySales.length).round();
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
         title: const Text('Daily Sales'),
         actions: [
           Padding(

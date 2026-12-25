@@ -41,7 +41,10 @@ class _LowStockScreenState extends State<LowStockScreen> {
     List<Product> lowProducts = widget.inventory.lowStockProducts();
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
         title: const Text('Low stock'),
       ),
       body: SingleChildScrollView(

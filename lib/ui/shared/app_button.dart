@@ -18,11 +18,25 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final VoidCallback? action = isEnabled ? onPressed : null;
+    VoidCallback? action = isEnabled ? onPressed : null;
 
     if (variant == AppButtonVariant.outlined) {
       return OutlinedButton(
         onPressed: action,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black,
+          side: const BorderSide(color: Colors.black26),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         child: Text(label),
       );
     }
@@ -30,6 +44,18 @@ class AppButton extends StatelessWidget {
     if (variant == AppButtonVariant.secondary) {
       return TextButton(
         onPressed: action,
+        style: TextButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          foregroundColor: Colors.black,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         child: Text(label),
       );
     }
@@ -38,8 +64,18 @@ class AppButton extends StatelessWidget {
       return ElevatedButton(
         onPressed: action,
         style: ElevatedButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           backgroundColor: Colors.red,
           foregroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         child: Text(label),
       );
@@ -47,6 +83,20 @@ class AppButton extends StatelessWidget {
 
     return ElevatedButton(
       onPressed: action,
+      style: ElevatedButton.styleFrom(
+        minimumSize: const Size(0, 46),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+        textStyle: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
       child: Text(label),
     );
   }

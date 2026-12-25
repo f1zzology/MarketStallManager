@@ -6,11 +6,13 @@ class StockLevelBar extends StatelessWidget {
     required this.quantity,
     required this.capacity,
     this.height = 6,
+    this.isLow = false,
   });
 
   final int quantity;
   final int capacity;
   final double height;
+  final bool isLow;
 
   @override
   Widget build(BuildContext context) {
@@ -19,16 +21,28 @@ class StockLevelBar extends StatelessWidget {
       ratio = (quantity / capacity).clamp(0.0, 1.0);
     }
 
+    Color fillColor = Colors.green;
+    if (isLow) {
+      fillColor = Colors.red;
+    }
+
     return Container(
-      width: 120,
+      width: double.infinity,
       height: height,
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey),
+        color: Colors.black12,
+        borderRadius: BorderRadius.circular(height),
       ),
+      clipBehavior: Clip.hardEdge,
       alignment: Alignment.centerLeft,
       child: FractionallySizedBox(
         widthFactor: ratio,
-        child: Container(color: Colors.grey.shade700),
+        child: Container(
+          decoration: BoxDecoration(
+            color: fillColor,
+            borderRadius: BorderRadius.circular(height),
+          ),
+        ),
       ),
     );
   }

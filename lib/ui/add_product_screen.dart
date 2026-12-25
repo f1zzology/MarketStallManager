@@ -98,16 +98,15 @@ class _AddProductScreenState extends State<AddProductScreen> {
     }
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(title: const Text('Add product')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_errorMessage != '')
-              ErrorBanner(message: _errorMessage),
-            if (_errorMessage != '')
-              const SizedBox(height: 16),
+            if (_errorMessage != '') ErrorBanner(message: _errorMessage),
+            if (_errorMessage != '') const SizedBox(height: 16),
             const AppSectionHeader(label: 'PRODUCT NAME'),
             const SizedBox(height: 8),
             AppTextField(
@@ -145,8 +144,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(warningText),
-                  if (hasCapacity)
-                    const SizedBox(height: 4),
+                  if (hasCapacity) const SizedBox(height: 4),
                   if (hasCapacity)
                     const Text(
                       'Calculated as 30% of shelf capacity',

@@ -20,6 +20,13 @@ class AppTextField extends StatelessWidget {
   final IconData? prefixIcon;
   final ValueChanged<String>? onChanged;
 
+  OutlineInputBorder _border(Color color) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(color: color),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return TextField(
@@ -27,13 +34,33 @@ class AppTextField extends StatelessWidget {
       enabled: isEnabled,
       keyboardType: keyboardType,
       onChanged: onChanged,
+      style: const TextStyle(
+        fontSize: 14,
+        color: Colors.black,
+      ),
       decoration: InputDecoration(
         labelText: prefixIcon == null ? label : null,
         hintText: prefixIcon != null ? label : null,
-        prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
+        prefixIcon: prefixIcon != null ? Icon(prefixIcon, size: 18) : null,
+        prefixIconColor: Colors.black54,
         errorText: errorText,
-        border: const OutlineInputBorder(),
+        filled: true,
+        fillColor: isEnabled ? Colors.white : Colors.black12,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 13,
+        ),
         isDense: true,
+        labelStyle: const TextStyle(color: Colors.black54),
+        floatingLabelStyle: const TextStyle(color: Colors.black),
+        hintStyle: const TextStyle(color: Colors.black54),
+        errorStyle: const TextStyle(color: Colors.red),
+        enabledBorder: _border(Colors.black26),
+        disabledBorder: _border(Colors.black12),
+        focusedBorder: _border(Colors.black),
+        errorBorder: _border(Colors.red),
+        focusedErrorBorder: _border(Colors.red),
+        border: _border(Colors.black26),
       ),
     );
   }

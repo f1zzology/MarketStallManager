@@ -142,6 +142,7 @@ class _LowStockScreenState extends State<LowStockScreen> {
                               StockLevelBar(
                                 quantity: product.stock.quantity,
                                 capacity: product.stock.capacity,
+                                isLow: true,
                               ),
                             ],
                           ),

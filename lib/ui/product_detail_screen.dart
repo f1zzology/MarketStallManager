@@ -171,6 +171,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   StockLevelBar(
                     quantity: product.stock.quantity,
                     capacity: product.stock.capacity,
+                    isLow: product.stock.isLowStock,
                   ),
                   const SizedBox(height: 8),
                   Text(

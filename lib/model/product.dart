@@ -15,7 +15,7 @@ class Product {
   String get name => _name;
   int get priceInCents => _priceInCents;
   StockItem get stock => _stock;
-  List<Restock> get restocks => _restocks;
+  List<Restock> get restocks => List.unmodifiable(_restocks);
 
   Product._copy({
     required String id,

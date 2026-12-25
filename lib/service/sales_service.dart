@@ -8,7 +8,7 @@ class SalesService {
 
   SalesService(this.inventory);
 
-  List<SaleRecord> get sales => _sales;
+  List<SaleRecord> get sales => List.unmodifiable(_sales);
 
   SaleRecord sell({
     required String productId,

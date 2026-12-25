@@ -34,12 +34,6 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
 
   String _formatMoney(int cents) => '\$${(cents / 100).toStringAsFixed(2)}';
 
-  String _displayName(String name) {
-    if (name == 'Coca-Cola Can') return 'Coke';
-    if (name == 'Lays Chips') return 'Chips';
-    return name;
-  }
-
   void _pickDay() {
     showDatePicker(
       context: context,
@@ -175,10 +169,7 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
             for (final sale in daySales.reversed)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: _SaleTile(
-                  sale: sale,
-                  displayName: _displayName(sale.productName),
-                ),
+                child: _SaleTile(sale: sale),
               ),
           ],
         ),
@@ -201,10 +192,9 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
 }
 
 class _SaleTile extends StatelessWidget {
-  const _SaleTile({required this.sale, required this.displayName});
+  const _SaleTile({required this.sale});
 
   final SaleRecord sale;
-  final String displayName;
 
   String _money(int cents) => '\$${(cents / 100).toStringAsFixed(2)}';
 
@@ -225,7 +215,7 @@ class _SaleTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  displayName,
+                  sale.productName,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w500,

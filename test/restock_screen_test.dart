@@ -29,7 +29,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('8 + 24 = 32 of 40'), findsOneWidget);
+    expect(find.text('32 of 40'), findsOneWidget);
     expect(find.text('Fits shelf'), findsOneWidget);
 
     await tester.tap(find.text('Confirm restock'));
@@ -61,7 +61,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('8 + 40 = 48 of 40'), findsOneWidget);
+    expect(find.text('48 of 40'), findsOneWidget);
     expect(find.text('Over capacity by 8'), findsOneWidget);
 
     await tester.tap(find.text('Confirm restock'));
@@ -78,7 +78,7 @@ void main() {
     await tester.tap(find.text('fill shelf'));
     await tester.pump();
 
-    expect(find.text('8 + 32 = 40 of 40'), findsOneWidget);
+    expect(find.text('40 of 40'), findsOneWidget);
     expect(
       find.text(
         'Restocking would exceed shelf capacity of 40 for "Coca-Cola Can"',

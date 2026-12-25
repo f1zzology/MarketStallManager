@@ -37,12 +37,6 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
 
   String _formatMoney(int cents) => '\$${(cents / 100).toStringAsFixed(2)}';
 
-  String _displayName(String name) {
-    if (name == 'Coca-Cola Can') return 'Coke';
-    if (name == 'Lays Chips') return 'Chips';
-    return name;
-  }
-
   void _pickDate() {
     showDatePicker(
       context: context,
@@ -173,7 +167,7 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                 for (final product in products)
                   DropdownMenuItem(
                     value: product,
-                    child: Text(_displayName(product.name)),
+                    child: Text(product.name),
                   ),
               ],
               onChanged: (product) {
@@ -205,7 +199,7 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
             if (hasStockError) const SizedBox(height: 8),
             if (hasStockError)
               Text(
-                'Not enough stock for "${_displayName(selectedProduct.name)}". '
+                'Not enough stock for "${selectedProduct.name}". '
                 '$quantity requested, $stock on hand.',
                 style: const TextStyle(color: Colors.red),
               ),

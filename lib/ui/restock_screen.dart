@@ -97,8 +97,7 @@ class _RestockScreenState extends State<RestockScreen> {
 
     if (enteredQuantity != null && enteredQuantity > 0) {
       newQuantity = currentQuantity + enteredQuantity;
-      previewLine =
-          ' $newQuantity of $capacity';
+      previewLine = '$newQuantity of $capacity';
       if (newQuantity > capacity) {
         previewStatus = 'Over capacity by ${newQuantity - capacity}';
         statusColor = Colors.red;

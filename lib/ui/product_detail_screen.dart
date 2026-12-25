@@ -5,11 +5,15 @@ import '../model/restock.dart';
 import '../service/inventory_service.dart';
 import 'edit_product_screen.dart';
 import 'restock_screen.dart';
-import 'shared/app_button.dart';
 import 'shared/app_date_button.dart';
-import 'shared/app_outlined_card.dart';
 import 'shared/app_section_header.dart';
 import 'shared/stock_level_bar.dart';
+
+const Color _navy = Color(0xFF0C1E40);
+const Color _ink = Color(0xFF111827);
+const Color _muted = Color(0xFF6B7280);
+const Color _border = Color(0xFF000000);
+const Color _coral = Color(0xFFE5484D);
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({
@@ -30,9 +34,22 @@ class ProductDetailScreen extends StatefulWidget {
 }
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  Widget _card({required Widget child}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _border),
+      ),
+      child: child,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    Product? product = widget.inventory.findById(widget.productId);
+    final Product? product = widget.inventory.findById(widget.productId);
 
     if (product == null) {
       return Scaffold(
@@ -44,7 +61,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(title: Text(product.name)),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: _ink,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(product.name),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -55,11 +81,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               style: const TextStyle(
                 fontSize: 10,
                 fontFamily: 'monospace',
-                color: Colors.black54,
+                color: _muted,
               ),
             ),
             const SizedBox(height: 12),
-            AppOutlinedCard(
+            _card(
               child: Row(
                 children: [
                   Expanded(
@@ -73,14 +99,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
+                            color: _ink,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  AppButton(
-                    label: 'Change price',
-                    variant: AppButtonVariant.destructive,
+                  OutlinedButton(
                     onPressed: () async {
                       final edited = await Navigator.of(context).push<bool>(
                         MaterialPageRoute(
@@ -95,12 +120,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         widget.onChanged?.call();
                       }
                     },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _ink,
+                      side: const BorderSide(color: _border),
+                    ),
+                    child: const Text('Change price'),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 12),
-            AppOutlinedCard(
+            _card(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -114,7 +144,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: Colors.red,
+                            color: _coral,
                           ),
                         ),
                     ],
@@ -128,13 +158,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
+                          color: _ink,
                         ),
                       ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
                           'of ${product.stock.capacity} shelf capacity',
-                          style: const TextStyle(color: Colors.black54),
+                          style: const TextStyle(color: _muted),
                         ),
                       ),
                     ],
@@ -147,14 +178,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   const SizedBox(height: 8),
                   Text(
                     'Warns at ${product.stock.lowStockThreshold} or fewer (${product.stock.lowStockPercentage}%)',
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    style: const TextStyle(fontSize: 12, color: _muted),
                   ),
                   const SizedBox(height: 12),
-                  AppButton(
-                    label: 'Restock',
-                    variant: AppButtonVariant.outlined,
+                  OutlinedButton(
                     onPressed: () async {
-                      final restocked = await Navigator.of(context).push<bool>(
+                      final restocked =
+                          await Navigator.of(context).push<bool>(
                         MaterialPageRoute(
                           builder: (_) => RestockScreen(
                             inventory: widget.inventory,
@@ -167,6 +197,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         widget.onChanged?.call();
                       }
                     },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _navy,
+                      side: const BorderSide(color: _border),
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    child: const Text('Restock'),
                   ),
                 ],
               ),
@@ -179,27 +215,36 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             if (product.restocks.isEmpty)
               const Text(
                 'No restocks yet',
-                style: TextStyle(color: Colors.black54),
+                style: TextStyle(color: _muted),
               ),
-            for (Restock restock in product.restocks) ...[
-              AppOutlinedCard(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(AppDateButton.formatDate(restock.day)),
+            if (product.restocks.isNotEmpty)
+              Column(
+                children: [
+                  for (Restock restock in product.restocks)
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: _border),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(AppDateButton.formatDate(restock.day)),
+                          ),
+                          Text('+${restock.quantity}'),
+                        ],
+                      ),
                     ),
-                    Text('+${restock.quantity}'),
-                  ],
-                ),
+                ],
               ),
-              const SizedBox(height: 8),
-            ],
             const SizedBox(height: 8),
-            AppButton(
-              label: 'Edit product',
-              variant: AppButtonVariant.outlined,
+            OutlinedButton(
               onPressed: () async {
                 final edited = await Navigator.of(context).push<bool>(
                   MaterialPageRoute(
@@ -214,11 +259,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   widget.onChanged?.call();
                 }
               },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _ink,
+                side: const BorderSide(color: _border),
+                minimumSize: const Size.fromHeight(48),
+              ),
+              child: const Text('Edit product'),
             ),
             const SizedBox(height: 8),
-            AppButton(
-              label: 'Delete product',
-              variant: AppButtonVariant.destructive,
+            OutlinedButton(
               onPressed: () async {
                 final confirmed = await showDialog<bool>(
                   context: context,
@@ -234,6 +283,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ),
                       TextButton(
                         onPressed: () => Navigator.of(dialogContext).pop(true),
+                        style: TextButton.styleFrom(foregroundColor: _coral),
                         child: const Text('Delete'),
                       ),
                     ],
@@ -245,6 +295,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Navigator.of(context).pop(true);
                 }
               },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _coral,
+                side: const BorderSide(color: Color(0xFFFCA5A5)),
+                minimumSize: const Size.fromHeight(48),
+              ),
+              child: const Text('Delete product'),
             ),
           ],
         ),

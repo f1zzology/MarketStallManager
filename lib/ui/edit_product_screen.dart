@@ -2,9 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/product.dart';
 import '../service/inventory_service.dart';
-import 'shared/app_section_header.dart';
 import 'shared/app_text_field.dart';
 import 'shared/error_banner.dart';
+
+const Color _navy = Color(0xFF0C1E40);
+const Color _ink = Color(0xFF111827);
+const Color _muted = Color(0xFF6B7280);
+const Color _border = Color(0xFF000000);
 
 class EditProductScreen extends StatefulWidget {
   const EditProductScreen({
@@ -21,10 +25,10 @@ class EditProductScreen extends StatefulWidget {
 }
 
 class _EditProductScreenState extends State<EditProductScreen> {
-  late final TextEditingController _idController;
-  late final TextEditingController _nameController;
-  late final TextEditingController _priceController;
-  late final TextEditingController _thresholdController;
+  late TextEditingController _idController;
+  late TextEditingController _nameController;
+  late TextEditingController _priceController;
+  late TextEditingController _thresholdController;
   String? _validationError;
 
   @override
@@ -117,11 +121,27 @@ class _EditProductScreenState extends State<EditProductScreen> {
     }
   }
 
+  Widget _fieldLabel(String label) {
+    return Text(
+      label,
+      style: const TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.4,
+        color: _muted,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final validationError = _validationError;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: _ink,
+        elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -133,27 +153,27 @@ class _EditProductScreenState extends State<EditProductScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_validationError != null) ...[
-              ErrorBanner(message: _validationError!),
+            if (validationError != null)
+              ErrorBanner(message: validationError),
+            if (validationError != null)
               const SizedBox(height: 16),
-            ],
-            const AppSectionHeader(label: 'PRODUCT ID'),
-            const SizedBox(height: 8),
+            _fieldLabel('PRODUCT ID'),
+            const SizedBox(height: 6),
             AppTextField(
               label: 'Product ID',
               controller: _idController,
               isEnabled: false,
             ),
             const SizedBox(height: 16),
-            const AppSectionHeader(label: 'PRODUCT NAME'),
-            const SizedBox(height: 8),
+            _fieldLabel('PRODUCT NAME'),
+            const SizedBox(height: 6),
             AppTextField(
               label: 'Product name',
               controller: _nameController,
             ),
             const SizedBox(height: 16),
-            const AppSectionHeader(label: 'PRICE (\$)'),
-            const SizedBox(height: 8),
+            _fieldLabel('PRICE (\$)'),
+            const SizedBox(height: 6),
             AppTextField(
               label: 'Price',
               controller: _priceController,
@@ -161,26 +181,36 @@ class _EditProductScreenState extends State<EditProductScreen> {
                   const TextInputType.numberWithOptions(decimal: true),
             ),
             const SizedBox(height: 16),
-            const AppSectionHeader(label: 'LOW STOCK (%)'),
-            const SizedBox(height: 8),
+            _fieldLabel('LOW STOCK (%)'),
+            const SizedBox(height: 6),
             AppTextField(
               label: 'Low stock percentage',
               controller: _thresholdController,
               keyboardType: TextInputType.number,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
             ElevatedButton(
               onPressed: _save,
               style: ElevatedButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
+                backgroundColor: _navy,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               child: const Text('Save'),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop(),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
+                foregroundColor: _ink,
+                side: const BorderSide(color: _border),
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               child: const Text('Cancel'),
             ),

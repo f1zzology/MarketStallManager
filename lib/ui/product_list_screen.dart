@@ -167,7 +167,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             height: 42,
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             decoration: BoxDecoration(
-                              color: const Color(0x0F000000),
+                              color: Colors.black12,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Row(
@@ -383,7 +383,7 @@ class _SummaryChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
       decoration: BoxDecoration(
-        color: const Color(0x0F000000),
+        color: Colors.black12,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -393,33 +393,6 @@ class _SummaryChip extends StatelessWidget {
           fontWeight: FontWeight.w600,
           color: Colors.black,
         ),
-      ),
-    );
-  }
-}
-
-class _SquareIconButton extends StatelessWidget {
-  const _SquareIconButton({
-    required this.icon,
-  });
-
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.black26),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      alignment: Alignment.center,
-      child: Icon(
-        icon,
-        size: 18,
-        color: Colors.black,
       ),
     );
   }

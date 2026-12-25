@@ -30,13 +30,7 @@ class RevenueListScreen extends StatefulWidget {
 }
 
 class _RevenueListScreenState extends State<RevenueListScreen> {
-  late DateTime selectedDay;
-
-  @override
-  void initState() {
-    super.initState();
-    selectedDay = DateTime.now();
-  }
+  DateTime selectedDay = DateTime.now();
 
   String _formatMoney(int cents) => '\$${(cents / 100).toStringAsFixed(2)}';
 
@@ -46,16 +40,17 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
     return name;
   }
 
-  Future<void> _pickDay() async {
-    final picked = await showDatePicker(
+  void _pickDay() {
+    showDatePicker(
       context: context,
       initialDate: selectedDay,
       firstDate: DateTime(2020),
       lastDate: DateTime(2100),
-    );
-    if (picked != null) {
-      setState(() => selectedDay = picked);
-    }
+    ).then((picked) {
+      if (picked != null && mounted) {
+        setState(() => selectedDay = picked);
+      }
+    });
   }
 
   void _openAddProduct() {
@@ -71,17 +66,20 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
     );
   }
 
-  Future<void> _openRecordSale() async {
-    final recordedDate = await Navigator.of(context).push<DateTime>(
+  void _openRecordSale() {
+    Navigator.of(context)
+        .push<DateTime>(
       MaterialPageRoute(
         builder: (_) => RecordSaleScreen(sales: widget.sales),
       ),
-    );
-    if (mounted) {
-      setState(() {
-        if (recordedDate != null) selectedDay = recordedDate;
-      });
-    }
+    )
+        .then((recordedDate) {
+      if (mounted) {
+        setState(() {
+          if (recordedDate != null) selectedDay = recordedDate;
+        });
+      }
+    });
   }
 
   @override
@@ -174,11 +172,14 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
               const AppOutlinedCard(
                 child: Text('No sales recorded on this day'),
               ),
-            for (final sale in daySales.reversed) ...[
-              _SaleTile(
-                  sale: sale, displayName: _displayName(sale.productName)),
-              const SizedBox(height: 8),
-            ],
+            for (final sale in daySales.reversed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: _SaleTile(
+                  sale: sale,
+                  displayName: _displayName(sale.productName),
+                ),
+              ),
           ],
         ),
       ),

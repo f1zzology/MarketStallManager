@@ -29,16 +29,19 @@ class LowStockScreen extends StatefulWidget {
 }
 
 class _LowStockScreenState extends State<LowStockScreen> {
-  Future<void> _openRestock(Product product) async {
-    await Navigator.of(context).push<bool>(
+  void _openRestock(Product product) {
+    Navigator.of(context)
+        .push<bool>(
       MaterialPageRoute(
         builder: (_) => RestockScreen(
           inventory: widget.inventory,
           productId: product.id,
         ),
       ),
-    );
-    if (mounted) setState(() {});
+    )
+        .then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   void _openAddProduct() {
@@ -54,13 +57,16 @@ class _LowStockScreenState extends State<LowStockScreen> {
     );
   }
 
-  Future<void> _openRecordSale() async {
-    await Navigator.of(context).push<DateTime>(
+  void _openRecordSale() {
+    Navigator.of(context)
+        .push<DateTime>(
       MaterialPageRoute(
         builder: (_) => RecordSaleScreen(sales: widget.sales),
       ),
-    );
-    if (mounted) setState(() {});
+    )
+        .then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -99,57 +105,58 @@ class _LowStockScreenState extends State<LowStockScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            for (Product product in lowProducts) ...[
-              Card(
-                elevation: 0,
-                margin: EdgeInsets.zero,
-                color: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                  side: const BorderSide(color: Colors.grey),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              product.name,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
+            for (Product product in lowProducts)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Card(
+                  elevation: 0,
+                  margin: EdgeInsets.zero,
+                  color: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                    side: const BorderSide(color: Colors.grey),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                product.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${product.stock.quantity} of ${product.stock.capacity} · ${((product.stock.quantity * 100) / product.stock.capacity).round()}% · warns at ${product.stock.lowStockThreshold}',
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: Colors.black54,
+                              const SizedBox(height: 4),
+                              Text(
+                                '${product.stock.quantity} of ${product.stock.capacity} · ${((product.stock.quantity * 100) / product.stock.capacity).round()}% · warns at ${product.stock.lowStockThreshold}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black54,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 6),
-                            StockLevelBar(
-                              quantity: product.stock.quantity,
-                              capacity: product.stock.capacity,
-                            ),
-                          ],
+                              const SizedBox(height: 6),
+                              StockLevelBar(
+                                quantity: product.stock.quantity,
+                                capacity: product.stock.capacity,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      AppButton(
-                        label: 'Restock',
-                        variant: AppButtonVariant.outlined,
-                        onPressed: () => _openRestock(product),
-                      ),
-                    ],
+                        const SizedBox(width: 8),
+                        AppButton(
+                          label: 'Restock',
+                          variant: AppButtonVariant.outlined,
+                          onPressed: () => _openRestock(product),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
-            ],
           ],
         ),
       ),

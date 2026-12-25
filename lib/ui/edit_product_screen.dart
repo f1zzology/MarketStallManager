@@ -5,11 +5,6 @@ import '../service/inventory_service.dart';
 import 'shared/app_text_field.dart';
 import 'shared/error_banner.dart';
 
-const Color _navy = Color(0xFF0C1E40);
-const Color _ink = Color(0xFF111827);
-const Color _muted = Color(0xFF6B7280);
-const Color _border = Color(0xFF000000);
-
 class EditProductScreen extends StatefulWidget {
   const EditProductScreen({
     super.key,
@@ -25,10 +20,10 @@ class EditProductScreen extends StatefulWidget {
 }
 
 class _EditProductScreenState extends State<EditProductScreen> {
-  late TextEditingController _idController;
-  late TextEditingController _nameController;
-  late TextEditingController _priceController;
-  late TextEditingController _thresholdController;
+  final TextEditingController _idController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _priceController = TextEditingController();
+  final TextEditingController _thresholdController = TextEditingController();
   String? _validationError;
 
   @override
@@ -37,14 +32,10 @@ class _EditProductScreenState extends State<EditProductScreen> {
     final index = widget.inventory.products.indexWhere(
       (product) => product.id == widget.product.id,
     );
-    _idController = TextEditingController(text: 'P${index + 1}');
-    _nameController = TextEditingController(text: widget.product.name);
-    _priceController = TextEditingController(
-      text: formatCents(widget.product.priceInCents),
-    );
-    _thresholdController = TextEditingController(
-      text: '${widget.product.stock.lowStockPercentage}',
-    );
+    _idController.text = 'P${index + 1}';
+    _nameController.text = widget.product.name;
+    _priceController.text = formatCents(widget.product.priceInCents);
+    _thresholdController.text = '${widget.product.stock.lowStockPercentage}';
     _nameController.addListener(_clearError);
     _priceController.addListener(_clearError);
     _thresholdController.addListener(_clearError);
@@ -128,7 +119,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
         fontSize: 11,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.4,
-        color: _muted,
+        color: Colors.black54,
       ),
     );
   }
@@ -140,7 +131,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        foregroundColor: _ink,
+        foregroundColor: Colors.black,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -153,10 +144,8 @@ class _EditProductScreenState extends State<EditProductScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (validationError != null)
-              ErrorBanner(message: validationError),
-            if (validationError != null)
-              const SizedBox(height: 16),
+            if (validationError != null) ErrorBanner(message: validationError),
+            if (validationError != null) const SizedBox(height: 16),
             _fieldLabel('PRODUCT ID'),
             const SizedBox(height: 6),
             AppTextField(
@@ -192,7 +181,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
             ElevatedButton(
               onPressed: _save,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _navy,
+                backgroundColor: Colors.black,
                 foregroundColor: Colors.white,
                 minimumSize: const Size.fromHeight(48),
                 shape: RoundedRectangleBorder(
@@ -205,8 +194,8 @@ class _EditProductScreenState extends State<EditProductScreen> {
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop(),
               style: OutlinedButton.styleFrom(
-                foregroundColor: _ink,
-                side: const BorderSide(color: _border),
+                foregroundColor: Colors.black,
+                side: const BorderSide(color: Colors.black),
                 minimumSize: const Size.fromHeight(48),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),

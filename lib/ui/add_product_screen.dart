@@ -5,13 +5,6 @@ import '../service/inventory_service.dart';
 import 'shared/app_text_field.dart';
 import 'shared/error_banner.dart';
 
-const Color _navy = Color(0xFF0C1E40);
-const Color _ink = Color(0xFF111827);
-const Color _muted = Color(0xFF6B7280);
-const Color _border = Color.fromARGB(255, 0, 0, 0);
-const Color _coral = Color(0xFFE5484D);
-const Color _green = Color(0xFF16A34A);
-
 class AddProductScreen extends StatefulWidget {
   const AddProductScreen({
     super.key,
@@ -105,7 +98,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        foregroundColor: _ink,
+        foregroundColor: Colors.black,
         elevation: 0,
         title: const Text('Add product'),
       ),
@@ -114,17 +107,15 @@ class _AddProductScreenState extends State<AddProductScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_errorMessage != '')
-              ErrorBanner(message: _errorMessage),
-            if (_errorMessage != '')
-              const SizedBox(height: 16),
+            if (_errorMessage != '') ErrorBanner(message: _errorMessage),
+            if (_errorMessage != '') const SizedBox(height: 16),
             const Text(
               'PRODUCT NAME',
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.4,
-                color: _muted,
+                color: Colors.black54,
               ),
             ),
             const SizedBox(height: 6),
@@ -140,7 +131,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.4,
-                color: _muted,
+                color: Colors.black54,
               ),
             ),
             const SizedBox(height: 6),
@@ -158,7 +149,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.4,
-                color: _muted,
+                color: Colors.black54,
               ),
             ),
             const SizedBox(height: 6),
@@ -171,7 +162,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             const SizedBox(height: 4),
             const Text(
               'How many units fit on the shelf',
-              style: TextStyle(fontSize: 12, color: _muted),
+              style: TextStyle(fontSize: 12, color: Colors.black54),
             ),
             const SizedBox(height: 16),
             Stack(
@@ -180,9 +171,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: hasCapacity
-                        ? const Color(0xFFF0FDF4)
-                        : const Color(0xFFFFF7F7),
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
@@ -191,16 +180,15 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       Text(
                         warningText,
                         style: TextStyle(
-                          color: hasCapacity ? _green : _coral,
+                          color: hasCapacity ? Colors.green : Colors.red,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      if (hasCapacity)
-                        const SizedBox(height: 4),
+                      if (hasCapacity) const SizedBox(height: 4),
                       if (hasCapacity)
                         const Text(
                           'Calculated as 30% of shelf capacity',
-                          style: TextStyle(fontSize: 12, color: _muted),
+                          style: TextStyle(fontSize: 12, color: Colors.black54),
                         ),
                     ],
                   ),
@@ -209,9 +197,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   child: IgnorePointer(
                     child: CustomPaint(
                       painter: _DashedBorderPainter(
-                        color: hasCapacity
-                            ? const Color(0xFF86EFAC)
-                            : _coral,
+                        color: hasCapacity ? Colors.green : Colors.red,
                       ),
                     ),
                   ),
@@ -222,7 +208,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             ElevatedButton(
               onPressed: _save,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _navy,
+                backgroundColor: Colors.black,
                 foregroundColor: Colors.white,
                 minimumSize: const Size.fromHeight(48),
                 shape: RoundedRectangleBorder(
@@ -235,8 +221,8 @@ class _AddProductScreenState extends State<AddProductScreen> {
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop(),
               style: OutlinedButton.styleFrom(
-                foregroundColor: _ink,
-                side: const BorderSide(color: _border),
+                foregroundColor: Colors.black,
+                side: const BorderSide(color: Colors.black),
                 minimumSize: const Size.fromHeight(48),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),

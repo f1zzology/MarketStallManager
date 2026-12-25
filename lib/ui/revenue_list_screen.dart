@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../model/sale_record.dart';
 import '../service/inventory_service.dart';
 import '../service/sales_service.dart';
+import 'add_product_screen.dart';
 import 'record_sale_screen.dart';
 import 'shared/app_bottom_navigation.dart';
-import 'shared/app_button.dart';
 import 'shared/app_date_button.dart';
 import 'shared/app_metric_card.dart';
 import 'shared/app_outlined_card.dart';
@@ -58,6 +58,32 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
     }
   }
 
+  void _openAddProduct() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AddProductScreen(
+          inventory: widget.inventory,
+          onChanged: () {
+            if (mounted) setState(() {});
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openRecordSale() async {
+    final recordedDate = await Navigator.of(context).push<DateTime>(
+      MaterialPageRoute(
+        builder: (_) => RecordSaleScreen(sales: widget.sales),
+      ),
+    );
+    if (mounted) {
+      setState(() {
+        if (recordedDate != null) selectedDay = recordedDate;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final daySales = widget.sales.sales
@@ -75,27 +101,6 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         title: const Text('Daily Sales'),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: AppButton(
-              label: 'Record Sale',
-              variant: AppButtonVariant.outlined,
-              onPressed: () async {
-                final recordedDate = await Navigator.of(context).push<DateTime>(
-                  MaterialPageRoute(
-                    builder: (_) => RecordSaleScreen(sales: widget.sales),
-                  ),
-                );
-                if (mounted) {
-                  setState(() {
-                    if (recordedDate != null) selectedDay = recordedDate;
-                  });
-                }
-              },
-            ),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -114,7 +119,7 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
                 children: [
                   const Text(
                     'TOTAL REVENUE',
-                    style: TextStyle(color: Colors.black54),
+                    style: TextStyle(color: Colors.black),
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -130,7 +135,7 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
                       ),
                       Text(
                         '${daySales.length} ${daySales.length == 1 ? 'sale' : 'sales'}',
-                        style: const TextStyle(color: Colors.black54),
+                        style: const TextStyle(color: Colors.black),
                       ),
                     ],
                   ),
@@ -179,6 +184,9 @@ class _RevenueListScreenState extends State<RevenueListScreen> {
       ),
       bottomNavigationBar: AppBottomNavigation(
         currentIndex: 1,
+        lowStockCount: widget.inventory.lowStockProducts().length,
+        onAddProduct: _openAddProduct,
+        onSell: _openRecordSale,
         onTap: (index) {
           if (index == 0) {
             widget.onProducts?.call();
@@ -225,7 +233,7 @@ class _SaleTile extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   '${sale.quantity} x ${_money(sale.unitPriceInCents)} · ${_time(sale.day)}',
-                  style: const TextStyle(color: Colors.black54),
+                  style: const TextStyle(color: Colors.black),
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

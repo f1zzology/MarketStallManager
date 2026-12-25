@@ -20,7 +20,7 @@ class AppOutlinedCard extends StatelessWidget {
       color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Colors.black12),
+        side: const BorderSide(color: Colors.black),
       ),
       child: InkWell(
         onTap: onTap,

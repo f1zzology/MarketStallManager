@@ -54,6 +54,7 @@ class _MarketStallManagerAppState extends State<MarketStallManagerApp> {
           ),
           LowStockScreen(
             inventory: inventory,
+            sales: sales,
             onProducts: () => _showScreen(0),
             onRevenue: () => _showScreen(1),
           ),

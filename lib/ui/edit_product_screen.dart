@@ -29,10 +29,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
   @override
   void initState() {
     super.initState();
-    final index = widget.inventory.products.indexWhere(
-      (product) => product.id == widget.product.id,
-    );
-    _idController.text = 'P${index + 1}';
+    _idController.text = widget.product.id;
     _nameController.text = widget.product.name;
     _priceController.text = formatCents(widget.product.priceInCents);
     _thresholdController.text = '${widget.product.stock.lowStockPercentage}';

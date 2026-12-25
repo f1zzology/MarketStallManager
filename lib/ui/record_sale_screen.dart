@@ -3,8 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../model/product.dart';
 import '../service/sales_service.dart';
 import 'shared/app_date_button.dart';
-import 'shared/app_outlined_card.dart';
 import 'shared/app_section_header.dart';
+
+const Color _navy = Color(0xFF0C1E40);
+const Color _ink = Color(0xFF111827);
+const Color _muted = Color(0xFF6B7280);
+const Color _border = Color(0xFF000000);
+const Color _coral = Color(0xFFE5484D);
 
 class RecordSaleScreen extends StatefulWidget {
   const RecordSaleScreen({
@@ -97,7 +102,11 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
     final products = widget.sales.inventory.products;
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: _ink,
+        elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -137,7 +146,7 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
             const SizedBox(height: 8),
             Text(
               'In stock: ${selectedProduct.stock.quantity} - ${_formatMoney(selectedProduct.priceInCents)} each',
-              style: const TextStyle(color: Colors.black54),
+              style: const TextStyle(color: _muted),
             ),
             const SizedBox(height: 16),
             const AppSectionHeader(label: 'QUANTITY'),
@@ -156,7 +165,7 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
               Text(
                 'Not enough stock for "${_displayName(selectedProduct.name)}". '
                 '$quantity requested, $stock on hand.',
-                style: const TextStyle(color: Colors.red),
+                style: const TextStyle(color: _coral),
               ),
             ],
             const SizedBox(height: 8),
@@ -166,7 +175,8 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                   onPressed: () => _changeQuantity(-1),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(78, 56),
-                    side: const BorderSide(color: Colors.grey),
+                    foregroundColor: _ink,
+                    side: const BorderSide(color: _border),
                   ),
                   child: const Text('-'),
                 ),
@@ -175,7 +185,8 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                   onPressed: () => _changeQuantity(1),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(78, 56),
-                    side: const BorderSide(color: Colors.grey),
+                    foregroundColor: _ink,
+                    side: const BorderSide(color: _border),
                   ),
                   child: const Text('+'),
                 ),
@@ -189,13 +200,24 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
               onPressed: _pickDate,
             ),
             const SizedBox(height: 16),
-            AppOutlinedCard(
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF8FAFC),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: _border),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
                     'TOTAL',
-                    style: TextStyle(color: Colors.black54),
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: _muted,
+                    ),
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -206,13 +228,14 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                           style: const TextStyle(
                             fontSize: 38,
                             fontWeight: FontWeight.bold,
+                            color: _navy,
                           ),
                         ),
                       ),
                       if (quantity > 0)
                         Text(
                           '$quantity x ${_formatMoney(selectedProduct.priceInCents)}',
-                          style: const TextStyle(color: Colors.black54),
+                          style: const TextStyle(color: _muted),
                         ),
                     ],
                   ),
@@ -223,7 +246,12 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
             ElevatedButton(
               onPressed: quantity > 0 && !hasStockError ? _confirmSale : null,
               style: ElevatedButton.styleFrom(
+                backgroundColor: _navy,
+                foregroundColor: Colors.white,
                 minimumSize: const Size.fromHeight(56),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               child: const Text('Confirm sale'),
             ),
@@ -231,7 +259,12 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop(),
               style: OutlinedButton.styleFrom(
+                foregroundColor: _ink,
+                side: const BorderSide(color: _border),
                 minimumSize: const Size.fromHeight(56),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               child: const Text('Cancel'),
             ),

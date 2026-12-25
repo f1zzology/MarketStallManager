@@ -302,11 +302,9 @@ class _BrandHeader extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           const Text(
-            'STALL',
+            'Stall',
             style: TextStyle(
               fontSize: 22,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.6,
               color: Colors.black,
             ),
           ),

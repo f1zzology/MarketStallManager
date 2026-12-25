@@ -35,25 +35,40 @@ class AppDateButton extends StatelessWidget {
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(56),
+        minimumSize: const Size.fromHeight(44),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
-        side: const BorderSide(color: Colors.grey),
+        foregroundColor: Colors.black,
+        side: const BorderSide(color: Colors.black26),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(10),
         ),
       ),
       child: Row(
         children: [
-          if (leadingIcon != null) Icon(leadingIcon),
+          if (leadingIcon != null)
+            Icon(
+              leadingIcon,
+              size: 18,
+              color: Colors.black,
+            ),
           Expanded(
             child: Text(
               formatDate(date),
               textAlign:
                   leadingIcon == null ? TextAlign.start : TextAlign.center,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
+              ),
             ),
           ),
-          const Icon(Icons.calendar_today_outlined),
+          const Icon(
+            Icons.calendar_today_outlined,
+            size: 18,
+            color: Colors.black54,
+          ),
         ],
       ),
     );

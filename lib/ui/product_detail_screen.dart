@@ -53,6 +53,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
     if (product == null) {
       return Scaffold(
+        backgroundColor: Colors.white,
         appBar: AppBar(title: const Text('Product')),
         body: const Center(child: Text('Product not found')),
       );

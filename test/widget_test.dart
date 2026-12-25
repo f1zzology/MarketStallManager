@@ -19,9 +19,10 @@ void main() {
     expect(find.text('8 of 40 on shelf · 20%'), findsOneWidget);
     expect(find.text('LOW STOCK'), findsNWidgets(3));
     expect(find.text('Water Bottle'), findsOneWidget);
-    expect(find.text('Sell'), findsNothing);
+    expect(find.text('Sell'), findsOneWidget);
     expect(find.text('Record Sale'), findsNothing);
-    expect(find.text('+  Add product'), findsOneWidget);
+    expect(find.text('Add product'), findsOneWidget);
+    expect(find.text('+  Add product'), findsNothing);
   });
 
   testWidgets('search filters products by name', (tester) async {
@@ -83,9 +84,7 @@ void main() {
       MaterialApp(home: ProductListScreen(inventory: inventory)),
     );
 
-    await tester.ensureVisible(find.text('+  Add product'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('+  Add product'));
+    await tester.tap(find.text('Add product'));
     await tester.pumpAndSettle();
 
     await tester.enterText(

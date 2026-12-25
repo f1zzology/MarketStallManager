@@ -19,12 +19,12 @@ class AppOutlinedCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       color: Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-        side: const BorderSide(color: Colors.grey),
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: Colors.black12),
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: padding,
           child: child,

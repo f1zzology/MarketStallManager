@@ -80,6 +80,7 @@ class _RestockScreenState extends State<RestockScreen> {
 
     if (product == null) {
       return Scaffold(
+        backgroundColor: Colors.white,
         appBar: AppBar(title: const Text('Restock')),
         body: const Center(child: Text('Product not found')),
       );
@@ -152,10 +153,8 @@ class _RestockScreenState extends State<RestockScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            if (_errorMessage != '')
-              ErrorBanner(message: _errorMessage),
-            if (_errorMessage != '')
-              const SizedBox(height: 12),
+            if (_errorMessage != '') ErrorBanner(message: _errorMessage),
+            if (_errorMessage != '') const SizedBox(height: 12),
             AppTextField(
               label: 'Quantity received',
               controller: _quantityController,

@@ -15,12 +15,16 @@ class ErrorBanner extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.red.shade50,
-        border: Border.all(color: Colors.red),
-        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: Colors.red.shade200),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
         message,
-        style: TextStyle(color: Colors.red.shade900),
+        style: const TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+          color: Colors.red,
+        ),
       ),
     );
   }

@@ -42,6 +42,7 @@ class _MarketStallManagerAppState extends State<MarketStallManagerApp> {
         children: [
           ProductListScreen(
             inventory: inventory,
+            sales: sales,
             onRevenue: () => _showScreen(1),
             onLowStock: () => _showScreen(2),
           ),

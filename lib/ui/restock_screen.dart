@@ -2,12 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/product.dart';
 import '../service/inventory_service.dart';
-import 'shared/app_button.dart';
 import 'shared/app_date_button.dart';
 import 'shared/app_outlined_card.dart';
 import 'shared/app_section_header.dart';
 import 'shared/app_text_field.dart';
 import 'shared/error_banner.dart';
+
+const Color _navy = Color(0xFF0C1E40);
+const Color _ink = Color(0xFF111827);
+const Color _muted = Color(0xFF6B7280);
+const Color _border = Color(0xFF000000);
+const Color _coral = Color(0xFFE5484D);
 
 class RestockScreen extends StatefulWidget {
   const RestockScreen({
@@ -88,28 +93,41 @@ class _RestockScreenState extends State<RestockScreen> {
     int newQuantity = currentQuantity;
     String previewLine = 'Enter a quantity to preview the new stock';
     String previewStatus = '';
-    Color statusColor = Colors.black54;
+    Color statusColor = _muted;
 
     if (enteredQuantity != null && enteredQuantity > 0) {
       newQuantity = currentQuantity + enteredQuantity;
       previewLine =
-          '$newQuantity of $capacity';
+          '$currentQuantity + $enteredQuantity = $newQuantity of $capacity';
       if (newQuantity > capacity) {
         previewStatus = 'Over capacity by ${newQuantity - capacity}';
-        statusColor = Colors.red;
+        statusColor = _coral;
       } else {
         previewStatus = 'Fits shelf';
       }
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Restock')),
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: _ink,
+        elevation: 0,
+        title: const Text('Restock'),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppOutlinedCard(
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: _border),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -121,9 +139,15 @@ class _RestockScreenState extends State<RestockScreen> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text('$currentQuantity of $capacity on shelf'),
+                  Text(
+                    '$currentQuantity of $capacity on shelf',
+                    style: const TextStyle(color: _muted),
+                  ),
                   const SizedBox(height: 2),
-                  Text('warns at ${product.stock.lowStockThreshold}'),
+                  Text(
+                    'warns at ${product.stock.lowStockThreshold}',
+                    style: const TextStyle(color: _muted),
+                  ),
                 ],
               ),
             ),
@@ -146,33 +170,46 @@ class _RestockScreenState extends State<RestockScreen> {
             Row(
               children: [
                 Expanded(
-                  child: AppButton(
-                    label: '+12',
-                    variant: AppButtonVariant.outlined,
+                  child: OutlinedButton(
                     onPressed: () {
                       _setQuantity(12);
                     },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _ink,
+                      side: const BorderSide(color: _border),
+                    ),
+                    child: const Text('+12'),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: AppButton(
-                    label: 'fill shelf',
-                    variant: AppButtonVariant.outlined,
-                    isEnabled: remaining > 0,
-                    onPressed: () {
-                      _setQuantity(remaining);
-                    },
-                  ),
+                  child: remaining > 0
+                      ? OutlinedButton(
+                          onPressed: () {
+                            _setQuantity(remaining);
+                          },
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: _ink,
+                            side: const BorderSide(color: _border),
+                          ),
+                          child: const Text('fill shelf'),
+                        )
+                      : const OutlinedButton(
+                          onPressed: null,
+                          child: Text('fill shelf'),
+                        ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: AppButton(
-                    label: '+24',
-                    variant: AppButtonVariant.outlined,
+                  child: OutlinedButton(
                     onPressed: () {
                       _setQuantity(24);
                     },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _ink,
+                      side: const BorderSide(color: _border),
+                    ),
+                    child: const Text('+24'),
                   ),
                 ),
               ],
@@ -186,39 +223,123 @@ class _RestockScreenState extends State<RestockScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            AppOutlinedCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const AppSectionHeader(label: 'NEW STOCK'),
-                  const SizedBox(height: 4),
-                  Text(previewLine),
-                  if (previewStatus != '')
-                    Text(
-                      previewStatus,
-                      style: TextStyle(color: statusColor),
+            Stack(
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: previewStatus == ''
+                        ? Colors.white
+                        : const Color(0xFFFFF7F7),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'NEW STOCK',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: _muted,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        previewLine,
+                        style: const TextStyle(color: _ink),
+                      ),
+                      if (previewStatus != '')
+                        Text(
+                          previewStatus,
+                          style: TextStyle(
+                            color: statusColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _DashedBorderPainter(
+                        color: previewStatus == ''
+                            ? const Color(0xFF86EFAC)
+                            : _coral,
+                      ),
                     ),
-                ],
-              ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 24),
-            AppButton(
-              label: 'Confirm restock',
+            ElevatedButton(
               onPressed: () {
                 _confirmRestock(product);
               },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _navy,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: const Text('Confirm restock'),
             ),
             const SizedBox(height: 8),
-            AppButton(
-              label: 'Cancel',
-              variant: AppButtonVariant.secondary,
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).pop(),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _ink,
+                side: const BorderSide(color: _border),
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: const Text('Cancel'),
             ),
           ],
         ),
       ),
     );
+  }
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    final rect = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      const Radius.circular(12),
+    );
+    final path = Path()..addRRect(rect);
+    for (final metric in path.computeMetrics()) {
+      double distance = 0;
+      while (distance < metric.length) {
+        final end = (distance + 5).clamp(0, metric.length);
+        canvas.drawPath(
+          metric.extractPath(distance, end.toDouble()),
+          paint,
+        );
+        distance += 8;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) {
+    return oldDelegate.color != color;
   }
 }

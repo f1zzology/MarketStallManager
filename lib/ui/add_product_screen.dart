@@ -2,11 +2,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../model/stock_item.dart';
 import '../service/inventory_service.dart';
-import 'shared/app_button.dart';
-import 'shared/app_outlined_card.dart';
-import 'shared/app_section_header.dart';
 import 'shared/app_text_field.dart';
 import 'shared/error_banner.dart';
+
+const Color _navy = Color(0xFF0C1E40);
+const Color _ink = Color(0xFF111827);
+const Color _muted = Color(0xFF6B7280);
+const Color _border = Color.fromARGB(255, 0, 0, 0);
+const Color _coral = Color(0xFFE5484D);
+const Color _green = Color(0xFF16A34A);
 
 class AddProductScreen extends StatefulWidget {
   const AddProductScreen({
@@ -98,7 +102,13 @@ class _AddProductScreenState extends State<AddProductScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Add product')),
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: _ink,
+        elevation: 0,
+        title: const Text('Add product'),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -108,16 +118,32 @@ class _AddProductScreenState extends State<AddProductScreen> {
               ErrorBanner(message: _errorMessage),
             if (_errorMessage != '')
               const SizedBox(height: 16),
-            const AppSectionHeader(label: 'PRODUCT NAME'),
-            const SizedBox(height: 8),
+            const Text(
+              'PRODUCT NAME',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+                color: _muted,
+              ),
+            ),
+            const SizedBox(height: 6),
             AppTextField(
               label: 'Product name',
               controller: _nameController,
               onChanged: _clearError,
             ),
             const SizedBox(height: 16),
-            const AppSectionHeader(label: 'PRICE (\$)'),
-            const SizedBox(height: 8),
+            const Text(
+              'PRICE (\$)',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+                color: _muted,
+              ),
+            ),
+            const SizedBox(height: 6),
             AppTextField(
               label: 'Price',
               controller: _priceController,
@@ -126,8 +152,16 @@ class _AddProductScreenState extends State<AddProductScreen> {
               onChanged: _clearError,
             ),
             const SizedBox(height: 16),
-            const AppSectionHeader(label: 'SHELF CAPACITY'),
-            const SizedBox(height: 8),
+            const Text(
+              'SHELF CAPACITY',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+                color: _muted,
+              ),
+            ),
+            const SizedBox(height: 6),
             AppTextField(
               label: 'Shelf capacity',
               controller: _capacityController,
@@ -137,40 +171,118 @@ class _AddProductScreenState extends State<AddProductScreen> {
             const SizedBox(height: 4),
             const Text(
               'How many units fit on the shelf',
-              style: TextStyle(fontSize: 12, color: Colors.black54),
+              style: TextStyle(fontSize: 12, color: _muted),
             ),
             const SizedBox(height: 16),
-            AppOutlinedCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(warningText),
-                  if (hasCapacity)
-                    const SizedBox(height: 4),
-                  if (hasCapacity)
-                    const Text(
-                      'Calculated as 30% of shelf capacity',
-                      style: TextStyle(fontSize: 12, color: Colors.black54),
+            Stack(
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: hasCapacity
+                        ? const Color(0xFFF0FDF4)
+                        : const Color(0xFFFFF7F7),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        warningText,
+                        style: TextStyle(
+                          color: hasCapacity ? _green : _coral,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (hasCapacity)
+                        const SizedBox(height: 4),
+                      if (hasCapacity)
+                        const Text(
+                          'Calculated as 30% of shelf capacity',
+                          style: TextStyle(fontSize: 12, color: _muted),
+                        ),
+                    ],
+                  ),
+                ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _DashedBorderPainter(
+                        color: hasCapacity
+                            ? const Color(0xFF86EFAC)
+                            : _coral,
+                      ),
                     ),
-                ],
-              ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 24),
-            AppButton(
-              label: 'Save',
+            ElevatedButton(
               onPressed: _save,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _navy,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: const Text('Save'),
             ),
             const SizedBox(height: 8),
-            AppButton(
-              label: 'Cancel',
-              variant: AppButtonVariant.secondary,
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).pop(),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _ink,
+                side: const BorderSide(color: _border),
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: const Text('Cancel'),
             ),
           ],
         ),
       ),
     );
+  }
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    final rect = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      const Radius.circular(12),
+    );
+    final path = Path()..addRRect(rect);
+    final metrics = path.computeMetrics();
+    for (final metric in metrics) {
+      double distance = 0;
+      while (distance < metric.length) {
+        final end = (distance + 5).clamp(0, metric.length);
+        canvas.drawPath(
+          metric.extractPath(distance, end.toDouble()),
+          paint,
+        );
+        distance += 8;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) {
+    return oldDelegate.color != color;
   }
 }

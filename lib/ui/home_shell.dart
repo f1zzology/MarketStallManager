@@ -17,40 +17,57 @@ class HomeShell extends StatefulWidget {
   final SalesService sales;
 
   @override
-  State<HomeShell> createState() => _HomeShellState();
+  State<HomeShell> createState() {
+    return _HomeShellState();
+  }
 }
 
 class _HomeShellState extends State<HomeShell> {
   int _selectedIndex = 0;
 
-  void _showScreen(int index) {
-    setState(() => _selectedIndex = index);
+  void _goToTab(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return IndexedStack(
-      index: _selectedIndex,
-      children: [
-        ProductListScreen(
-          inventory: widget.inventory,
-          sales: widget.sales,
-          onRevenue: () => _showScreen(1),
-          onLowStock: () => _showScreen(2),
-        ),
-        RevenueListScreen(
-          inventory: widget.inventory,
-          sales: widget.sales,
-          onProducts: () => _showScreen(0),
-          onLowStock: () => _showScreen(2),
-        ),
-        LowStockScreen(
-          inventory: widget.inventory,
-          sales: widget.sales,
-          onProducts: () => _showScreen(0),
-          onRevenue: () => _showScreen(1),
-        ),
-      ],
+    if (_selectedIndex == 1) {
+      return RevenueListScreen(
+        inventory: widget.inventory,
+        sales: widget.sales,
+        onProducts: () {
+          _goToTab(0);
+        },
+        onLowStock: () {
+          _goToTab(2);
+        },
+      );
+    }
+
+    if (_selectedIndex == 2) {
+      return LowStockScreen(
+        inventory: widget.inventory,
+        sales: widget.sales,
+        onProducts: () {
+          _goToTab(0);
+        },
+        onRevenue: () {
+          _goToTab(1);
+        },
+      );
+    }
+
+    return ProductListScreen(
+      inventory: widget.inventory,
+      sales: widget.sales,
+      onRevenue: () {
+        _goToTab(1);
+      },
+      onLowStock: () {
+        _goToTab(2);
+      },
     );
   }
 }

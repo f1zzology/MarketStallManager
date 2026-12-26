@@ -167,7 +167,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             height: 42,
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             decoration: BoxDecoration(
-                              color: Colors.black12,
+                              color: Colors.white,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Row(

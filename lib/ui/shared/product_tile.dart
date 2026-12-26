@@ -44,20 +44,12 @@ class ProductTile extends StatelessWidget {
     if (isLowStock) {
       rightChildren.add(const SizedBox(height: 6));
       rightChildren.add(
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: Colors.red.shade50,
-            border: Border.all(color: Colors.red.shade200),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          child: const Text(
-            'LOW STOCK',
-            style: TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w800,
-              color: Colors.red,
-            ),
+        const Text(
+          'LOW STOCK',
+          style: TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.w800,
+            color: Colors.red,
           ),
         ),
       );

@@ -276,4 +276,55 @@ void main() {
       expect(sales.dayTotalInCents(day), 0);
     });
   });
+
+  group('revenue summaries', () {
+    test('totalRevenue sums every sale', () {
+      SalesService sales = stall();
+
+      expect(sales.totalRevenueInCents, 0);
+      expect(sales.totalRevenueInDollars, 0);
+
+      sales.sell(productId: idAt(sales, 0), quantity: 3, day: day);
+      sales.sell(productId: idAt(sales, 1), quantity: 2, day: nextDay);
+
+      expect(sales.totalRevenueInCents, 850);
+      expect(sales.totalRevenueInDollars, 8.5);
+    });
+
+    test('revenueByDay groups totals under each date', () {
+      SalesService sales = stall();
+
+      expect(sales.revenueByDay(), isEmpty);
+
+      sales.sell(productId: idAt(sales, 0), quantity: 2, day: day);
+      sales.sell(productId: idAt(sales, 1), quantity: 1, day: day);
+      sales.sell(productId: idAt(sales, 1), quantity: 1, day: nextDay);
+
+      Map<DateTime, int> totals = sales.revenueByDay();
+
+      expect(totals.length, 2);
+      expect(totals[DateTime(2026, 11, 9)], 500);
+      expect(totals[DateTime(2026, 11, 10)], 200);
+    });
+
+    test('bestDay returns null when nothing was sold', () {
+      SalesService sales = stall();
+
+      expect(sales.bestDay(), isNull);
+      expect(sales.bestSalesDay(), isNull);
+      expect(sales.bestDayTotal(), 0);
+      expect(sales.bestSalesDayTotalCents(), 0);
+    });
+
+    test('bestDay picks the day with the highest total', () {
+      SalesService sales = stall();
+      sales.sell(productId: idAt(sales, 0), quantity: 1, day: day);
+      sales.sell(productId: idAt(sales, 1), quantity: 2, day: nextDay);
+
+      expect(sales.bestDay(), DateTime(2026, 11, 10));
+      expect(sales.bestSalesDay(), DateTime(2026, 11, 10));
+      expect(sales.bestDayTotal(), 400);
+      expect(sales.bestSalesDayTotalCents(), 400);
+    });
+  });
 }

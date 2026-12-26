@@ -322,6 +322,182 @@ void main() {
     });
   });
 
+  group('changeName', () {
+    test('renames a product and keeps its other details', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+      inventory.restock(productId: productId, quantity: 5, day: day);
+
+      Product updated =
+          inventory.changeName(productId: productId, newName: 'Coke Zero');
+
+      expect(updated.id, productId);
+      expect(updated.name, 'Coke Zero');
+      expect(updated.priceInCents, 75);
+      expect(updated.stock.quantity, 5);
+      expect(updated.restocks.length, 1);
+      expect(inventory.findById(productId)!.name, 'Coke Zero');
+    });
+
+    test('trims extra spaces from the new name', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      Product updated = inventory.changeName(
+        productId: productId,
+        newName: '  Coke   Zero  ',
+      );
+
+      expect(updated.name, 'Coke Zero');
+    });
+
+    test('allows changing the case of the same product name', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      Product updated = inventory.changeName(
+        productId: productId,
+        newName: 'coca-cola can',
+      );
+
+      expect(updated.name, 'coca-cola can');
+      expect(inventory.products.length, 1);
+    });
+
+    test('rejects an empty name and keeps the old one', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      expect(
+        () => inventory.changeName(productId: productId, newName: '   '),
+        throwsException,
+      );
+      expect(inventory.findById(productId)!.name, 'Coca-Cola Can');
+    });
+
+    test('rejects a name already used by another product', () {
+      InventoryService inventory = serviceWithCoke();
+      Product chips = inventory.addProduct(
+        name: 'Lays Chips',
+        price: 2.00,
+        shelfCapacity: 20,
+      );
+      String cokeId = inventory.products[0].id;
+
+      expect(
+        () => inventory.changeName(
+          productId: cokeId,
+          newName: '  lays   chips ',
+        ),
+        throwsException,
+      );
+      expect(inventory.findById(cokeId)!.name, 'Coca-Cola Can');
+      expect(inventory.findById(chips.id)!.name, 'Lays Chips');
+    });
+
+    test('rejects an unknown product', () {
+      InventoryService inventory = serviceWithCoke();
+
+      expect(
+        () => inventory.changeName(productId: 'unknown', newName: 'Pepsi'),
+        throwsException,
+      );
+    });
+  });
+
+  group('findByName', () {
+    test('finds a product by name', () {
+      InventoryService inventory = serviceWithCoke();
+
+      expect(inventory.findByName('Coca-Cola Can')?.name, 'Coca-Cola Can');
+    });
+
+    test('finds the right product ignoring case and extra spaces', () {
+      InventoryService inventory = serviceWithCoke();
+      Product chips = inventory.addProduct(
+        name: 'Lays Chips',
+        price: 2.00,
+        shelfCapacity: 20,
+      );
+
+      expect(inventory.findByName('  lays   chips  ')?.id, chips.id);
+    });
+
+    test('returns null for an unknown name', () {
+      InventoryService inventory = serviceWithCoke();
+
+      expect(inventory.findByName('Pepsi Can'), isNull);
+    });
+  });
+
+  group('changeLowStockPercentage', () {
+    test('updates the warning line and keeps the stock', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+      inventory.restock(productId: productId, quantity: 15, day: day);
+
+      Product updated = inventory.changeLowStockPercentage(
+        productId: productId,
+        lowStockPercentage: 50,
+      );
+
+      expect(updated.id, productId);
+      expect(updated.stock.quantity, 15);
+      expect(updated.stock.lowStockPercentage, 50);
+      expect(updated.stock.lowStockThreshold, 20);
+      expect(updated.stock.isLowStock, isTrue);
+      expect(inventory.findById(productId)!.stock.lowStockThreshold, 20);
+    });
+
+    test('accepts the edge values zero and one hundred', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      Product zero = inventory.changeLowStockPercentage(
+        productId: productId,
+        lowStockPercentage: 0,
+      );
+      expect(zero.stock.lowStockPercentage, 0);
+      expect(zero.stock.lowStockThreshold, 0);
+
+      Product hundred = inventory.changeLowStockPercentage(
+        productId: productId,
+        lowStockPercentage: 100,
+      );
+      expect(hundred.stock.lowStockPercentage, 100);
+      expect(hundred.stock.lowStockThreshold, 39);
+    });
+
+    test('rejects percentages outside 0 to 100 and keeps the old one', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+
+      for (int percentage in [-1, 101]) {
+        expect(
+          () => inventory.changeLowStockPercentage(
+            productId: productId,
+            lowStockPercentage: percentage,
+          ),
+          throwsException,
+        );
+      }
+      expect(inventory.findById(productId)!.stock.lowStockPercentage, 30);
+      expect(inventory.findById(productId)!.stock.lowStockThreshold, 12);
+    });
+
+    test('rejects an unknown product', () {
+      InventoryService inventory = serviceWithCoke();
+
+      expect(
+        () => inventory.changeLowStockPercentage(
+          productId: 'unknown',
+          lowStockPercentage: 50,
+        ),
+        throwsException,
+      );
+    });
+  });
+
   group('restock', () {
     test('increases stock and records the delivery', () {
       InventoryService inventory = serviceWithCoke();
@@ -391,6 +567,71 @@ void main() {
 
       expect(
         () => inventory.restock(productId: 'unknown', quantity: 5, day: day),
+        throwsException,
+      );
+    });
+  });
+
+  group('takeFromStock', () {
+    test('reduces stock and keeps the restock history', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+      inventory.restock(productId: productId, quantity: 10, day: day);
+
+      Product updated =
+          inventory.takeFromStock(productId: productId, quantity: 3);
+
+      expect(updated.id, productId);
+      expect(updated.stock.quantity, 7);
+      expect(updated.restocks.length, 1);
+      expect(inventory.findById(productId)!.stock.quantity, 7);
+    });
+
+    test('can take exactly the remaining stock', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+      inventory.restock(productId: productId, quantity: 4, day: day);
+
+      Product updated =
+          inventory.takeFromStock(productId: productId, quantity: 4);
+
+      expect(updated.stock.quantity, 0);
+    });
+
+    test('rejects taking more than the stock on hand', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+      inventory.restock(productId: productId, quantity: 4, day: day);
+
+      expect(
+        () => inventory.takeFromStock(productId: productId, quantity: 5),
+        throwsException,
+      );
+      expect(inventory.findById(productId)!.stock.quantity, 4);
+    });
+
+    test('rejects zero and negative quantities', () {
+      InventoryService inventory = serviceWithCoke();
+      String productId = inventory.products.single.id;
+      inventory.restock(productId: productId, quantity: 4, day: day);
+
+      for (int quantity in [0, -2]) {
+        expect(
+          () => inventory.takeFromStock(
+            productId: productId,
+            quantity: quantity,
+          ),
+          throwsException,
+        );
+      }
+      expect(inventory.findById(productId)!.stock.quantity, 4);
+    });
+
+    test('rejects an unknown product', () {
+      InventoryService inventory = serviceWithCoke();
+
+      expect(
+        () => inventory.takeFromStock(productId: 'unknown', quantity: 1),
         throwsException,
       );
     });

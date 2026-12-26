@@ -61,7 +61,10 @@ class _LowStockScreenState extends State<LowStockScreen> {
     Navigator.of(context)
         .push<DateTime>(
       MaterialPageRoute(
-        builder: (_) => RecordSaleScreen(sales: widget.sales),
+        builder: (_) => RecordSaleScreen(
+          sales: widget.sales,
+          onSaleConfirmed: widget.onRevenue,
+        ),
       ),
     )
         .then((_) {

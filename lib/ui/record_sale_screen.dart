@@ -9,9 +9,11 @@ class RecordSaleScreen extends StatefulWidget {
   const RecordSaleScreen({
     super.key,
     required this.sales,
+    this.onSaleConfirmed,
   });
 
   final SalesService sales;
+  final VoidCallback? onSaleConfirmed;
 
   @override
   State<RecordSaleScreen> createState() => _RecordSaleScreenState();
@@ -73,6 +75,7 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
         ),
       );
       Navigator.of(context).pop(saleDate);
+      widget.onSaleConfirmed?.call();
     } catch (error) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(error.toString())),

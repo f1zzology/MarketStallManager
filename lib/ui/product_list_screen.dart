@@ -56,7 +56,10 @@ class _ProductListScreenState extends State<ProductListScreen> {
     Navigator.of(context)
         .push(
       MaterialPageRoute(
-        builder: (_) => RecordSaleScreen(sales: sales),
+        builder: (_) => RecordSaleScreen(
+          sales: sales,
+          onSaleConfirmed: widget.onRevenue,
+        ),
       ),
     )
         .then((_) {

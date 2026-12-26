@@ -205,27 +205,33 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
               ),
             const SizedBox(height: 8),
             Row(
-              children: [
-                OutlinedButton(
-                  onPressed: () => _changeQuantity(-1),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(78, 56),
-                    foregroundColor: Colors.black,
-                    side: const BorderSide(color: Colors.black),
-                  ),
-                  child: const Text('-'),
-                ),
-                const SizedBox(width: 16),
-                OutlinedButton(
-                  onPressed: () => _changeQuantity(1),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(78, 56),
-                    foregroundColor: Colors.black,
-                    side: const BorderSide(color: Colors.black),
-                  ),
-                  child: const Text('+'),
-                ),
-              ],
+             children: [
+  IconButton(
+    onPressed: () => _changeQuantity(-1),
+    style: IconButton.styleFrom(
+      backgroundColor: Colors.grey.shade100,
+      foregroundColor: Colors.black87,
+      fixedSize: const Size(48, 48),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+    ),
+    icon: const Icon(Icons.remove),
+  ),
+  const SizedBox(width: 20),
+  IconButton(
+    onPressed: () => _changeQuantity(1),
+    style: IconButton.styleFrom(
+      backgroundColor: const Color(0xFF245C45),
+      foregroundColor: Colors.white,
+      fixedSize: const Size(48, 48),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+    ),
+    icon: const Icon(Icons.add),
+  ),
+],
             ),
             const SizedBox(height: 16),
             const AppSectionHeader(label: 'SALE DATE'),
